@@ -1378,13 +1378,13 @@ function vSoldi() {
     </section>
     <section class="sec row">
       <div class="card pad"><div class="eyebrow">Previsione di cassa</div><h2 class="s" style="margin-top:6px">I prossimi tre mesi</h2>
-        <p class="sub">Partendo dal saldo di ${eur(S.par.saldo)} e ipotizzando che si ripeta l'anno scorso. La forchetta va da un ${"−20%"} a un ${"+10%"} di entrate.</p>
+        <p class="sub">Partendo dal saldo di ${eur(S.par.saldo)} e ipotizzando che si ripeta l'anno scorso. Nella colonna «Se va peggio» le entrate sono più basse del 20%.</p>
         <div class="tbox" style="margin-top:12px"><table><thead><tr><th>Fra</th><th>Mese</th><th class="r">Entra</th><th class="r">Esce</th><th class="r">Saldo atteso</th><th class="r">Se va peggio</th></tr></thead><tbody>
           ${fc.map(r => `<tr><td class="t-mut">${r.gg} giorni</td><td><strong>${MESI_L[r.m]}</strong></td><td class="r">${eur(r.in)}</td><td class="r">${eur(r.out)}</td><td class="r"><strong>${eur(r.saldo)}</strong></td><td class="r ${r.basso < r.soglia ? "t-bad" : ""}">${eur(r.basso)}</td></tr>`).join("")}
         </tbody></table></div>
         ${fc.some(r => r.out > r.in) ? `<p class="note n-warn" style="margin-top:12px">${fc.filter(r => r.out > r.in).map(r => MESI_L[r.m]).join(" e ")}: le uscite superano le entrate. ${fc.some(r => r.m === 11) ? "A dicembre si pagano gli eventi del solstizio prima di incassarli." : ""} Il saldo regge, ma conviene non anticipare altre spese in quel mese.</p>` : `<p class="note n-ok" style="margin-top:12px">Nessun mese con più uscite che entrate nei prossimi novanta giorni.</p>`}
       </div>
-      <div class="card pad dark"><div class="eyebrow" style="color:var(--sand)">Dove si va in difficoltà</div><h2 class="s" style="margin-top:6px;color:#fff">I mesi in perdita della ${PREV}</h2>
+      <div class="card pad dark"><div class="eyebrow" style="color:var(--sand)">Dove si va in difficoltà</div><h2 class="s" style="margin-top:6px;color:#fff">I mesi in perdita</h2>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">${D.mensili.filter(r => r.in - r.out < 0).sort((a, b) => (a.in - a.out) - (b.in - b.out)).slice(0, 6).map(r => `<div style="display:flex;justify-content:space-between;gap:10px;color:var(--nav-ink);font-size:14px"><span>${MESI_L[+r.m.slice(5) - 1]} ${r.m.slice(0, 4)}</span><strong class="num" style="color:#F2A595">${seur(r.in - r.out)}</strong></div>`).join("")}</div>
         <p style="margin-top:14px;font-size:13.5px;line-height:1.6">Dicembre paga gli eventi in anticipo. Da maggio ad agosto le lezioni si fermano ma affitti, programmi e sponsorizzate no. Serve una riserva accantonata in autunno.</p></div>
     </section>
@@ -1543,7 +1543,7 @@ const OBIETTIVI = {
 };
 function vSocial() {
   const So = D.social, u = UI.soc;
-  if (!So) return head("Social", "Come cresce Yoga Tribe", "") + `<p class="note n-warn">Il file dei dati social non c'è ancora: arriva con l'aggiornamento del lunedì.</p>`;
+  if (!So) return head("Social", "Come cresce Yoga Tribe", "") + `<p class="note n-warn">Il file dei dati social non c'è ancora: arriva con il prossimo aggiornamento dei dati.</p>`;
   const C = (So.contenuti || []).slice();
   const prof = So.profilo || [], pU = prof[prof.length - 1] || {}, pP = prof.find(x => x.ig_follower && x.data < pU.data) || {};
   const gg = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
@@ -1557,15 +1557,15 @@ function vSocial() {
   const ord = u.ob === "contatti" ? C : C.slice().sort((a, b) => (ob[2](b) ?? -1) - (ob[2](a) ?? -1));
   const conBrand = ultimi.filter(c => c.pct_follower != null), conVis = ultimi.filter(c => c.visite_profilo != null);
   const fonti = [
-    ["Instagram", C.length && (TODAY - new Date(C.map(c => c.data).sort().slice(-1)[0])) / 864e5 > 14 ? "warn" : "ok", `profilo e account al ${dIt(So.aggiornato)}; insight dei singoli contenuti fino al ${C.length ? dIt(C.map(c => c.data).sort().slice(-1)[0]) : "—"}`, "profilo ogni lunedì; i contenuti si leggono a mano dalla Dashboard per professionisti"],
+    ["Instagram", C.length && (TODAY - new Date(C.map(c => c.data).sort().slice(-1)[0])) / 864e5 > 14 ? "warn" : "ok", `profilo e account al ${dIt(So.aggiornato)}; insight dei singoli contenuti fino al ${C.length ? dIt(C.map(c => c.data).sort().slice(-1)[0]) : "—"}`, "profilo a ogni aggiornamento dei dati; i contenuti si leggono a mano dalla Dashboard per professionisti"],
     ["Facebook", "ok", `follower della Pagina al ${dIt(So.aggiornato)}, viste dei contenuti condivisi da Instagram`, "da Meta Business Suite"],
-    ["Newsletter", (So.newsletter || []).length && (TODAY - new Date(So.newsletter[So.newsletter.length - 1].data)) / 864e5 <= 14 ? "ok" : "warn", (So.newsletter || []).length ? `contatti e aperture, al ${dIt(So.newsletter[So.newsletter.length - 1].data)}` : "nessun dato", "da Mailchimp, letto ogni lunedì"],
+    ["Newsletter", (So.newsletter || []).length && (TODAY - new Date(So.newsletter[So.newsletter.length - 1].data)) / 864e5 <= 14 ? "ok" : "warn", (So.newsletter || []).length ? `contatti e aperture, al ${dIt(So.newsletter[So.newsletter.length - 1].data)}` : "nessun dato", "da Mailchimp, a ogni aggiornamento dei dati"],
     ["Sito e negozio", "warn", "ordini e visite non ancora dentro il cruscotto", "l'accesso a WordPress c'è: va collegato"],
     ["Richieste di contatto", CONTATTI.length ? "ok" : "warn", CONTATTI.length ? `${CONTATTI.length} registrate in Percorsi` : "nessuna registrata", "si segnano in Percorsi, in 10 secondi"]
   ];
   const vtd = (So.eventi || [])[0];
   return head("Instagram · Facebook · newsletter · sito", "Come cresce Yoga Tribe", "Cosa porta ogni contenuto: brand (chi ci scopre), engagement (chi si ferma), persone (chi passa al profilo e ci segue), richieste (chi scrive o prenota). Ogni numero porta la sua data.") +
-    `<section class="card pad"><div class="sec-h"><div><h2 class="s">Fonti e aggiornamenti</h2><p class="sub">I dati Instagram si aggiornano da soli ogni lunedì mattina insieme al resto del cruscotto.</p></div></div>
+    `<section class="card pad"><div class="sec-h"><div><h2 class="s">Fonti e aggiornamenti</h2><p class="sub">I dati Instagram arrivano con ogni aggiornamento del cruscotto. Per ora l'aggiornamento si fa a mano: quello automatico del lunedì non è ancora attivo.</p></div></div>
       <div class="tbox" style="margin-top:6px"><table><tbody>${fonti.map(f => `<tr><td><strong>${f[0]}</strong></td><td><span class="chip ${f[1] === "ok" ? "c-ok" : "c-warn"}">${f[1] === "ok" ? "collegato" : "parziale"}</span></td><td style="font-size:13px">${f[2]}</td><td class="t-mut" style="font-size:12.5px">${f[3]}</td></tr>`).join("")}</tbody></table></div></section>
     <div class="grid g4 sec">
       ${kpi("Brand · follower Instagram", fmt(pU.ig_follower || 0), pP.ig_follower ? `<span class="chip c-ok">${seur(pU.ig_follower - pP.ig_follower).replace(" €", "")} dal ${dIt(pP.data)}</span>` : "")}
@@ -2294,7 +2294,7 @@ function vDoposcuola() {
       <div class="tbox"><table><thead><tr><th>Giorno e scuola</th><th>Collaboratrice</th><th class="r">Iscritti</th><th class="r">Lezioni</th><th class="r">Quote</th><th class="r">Incassate</th><th class="r">Compenso</th><th class="r">Margine</th><th class="r">Sopra il costo</th></tr></thead><tbody>${righe}</tbody></table></div></div>`
     + `<div class="sec"><div class="sec-h"><div><h2 class="s">Quote da incassare</h2><p class="sub">Mesi fino a ${dopCap(corr)} con quota dovuta e cella non verde nel foglio. Il verde dice che è pagata, non quando: per questo qui non ci sono date di pagamento.</p></div></div>
       ${aperti.length ? `<div class="tbox"><table><thead><tr><th>Bambino</th><th>Attività</th><th>Mese</th><th class="r">Quota</th><th>Stato</th><th>Azioni</th></tr></thead><tbody>${aperti.map(rigaQ).join("")}</tbody></table></div>` : '<div class="note n-ok">Tutte le quote fino al mese in corso risultano pagate.</div>'}</div>`
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Documenti da completare</h2><p class="sub">Bambini iscritti senza la domanda di ammissione a socio e il modulo di iscrizione (nome non rosa nel foglio). Servono per la fatturazione.</p></div></div>
+    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Documenti da completare</h2><p class="sub">Bambini iscritti senza la domanda di ammissione a socio e il modulo di iscrizione . Valgono come consegnati il modulo online «Domanda di ammissione a socio e Iscrizione» oppure il nome in rosa nel registro. Servono per la fatturazione.</p></div></div>
       ${senzaDoc.length ? `<div class="tbox"><table><thead><tr><th>Bambino</th><th>Attività</th><th>Azioni</th></tr></thead><tbody>${senzaDoc.map(b => `<tr><td><strong>${esc(dopNome(b.nome))}</strong></td><td>${I.filter(i => i.key === b.key && !i.ritiro_dal).map(i => dopGG[dopAtt(i.att).gg] + " · " + esc(dopAtt(i.att).scuola)).join("<br>")}</td><td><button class="btn sm main" type="button" data-a="fatto" data-v="${esc("ddoc:" + b.key)}">Documenti consegnati</button></td></tr>`).join("")}</tbody></table></div>` : '<div class="note n-ok">Documenti completi per tutti.</div>'}</div>`
     + `<div class="sec"><div class="sec-h"><div><h2 class="s">Compensi delle collaboratrici, ${dopCap(m)}</h2><p class="sub">Previsto = lezioni del mese × ${eur(R.tariffa_lezione)}. Registrato = quello scritto nel foglio, che è il riferimento da verificare. Il verde nel foglio dice che è stato pagato.</p></div></div>
       <div class="tbox"><table><thead><tr><th>Collaboratrice</th><th class="r">Lezioni previste</th><th class="r">Previsto</th><th class="r">Registrato</th><th>Pagamento</th><th>Sostituzioni</th></tr></thead><tbody>${collab}</tbody></table></div>
@@ -2815,6 +2815,7 @@ const IS_FONTI = {
   sib: () => ["Sibill", `movimenti di banca, PayPal e Stripe dal ${dIt((D.copertura || {}).sibill)} al ${dIt(D.generato)}. I giroconti tra un conto e l'altro sono esclusi, per non contarli due volte.`],
   cal: () => ["Google Calendar di Francesca", `calendari info@yogatribe.it e francesca.yogatribe@gmail.com, eventi ${isRange()}${(D.calendari || {}).estratto ? `, letti il ${dIt(D.calendari.estratto)}` : ""}.`],
   dop: () => ["Foglio «Yoga nelle scuole 2026-2027» su Drive", D.dop ? `registro letto il ${dIt(D.dop.oggi)}. Il verde nel foglio vuol dire pagato, il rosso ritirato.` : "registro non caricato."],
+  modulo: () => ["Modulo «Doposcuola Domanda di ammissione a socio e Iscrizione»", "risposte del modulo Google, lette il 05/12/2026."],
   dopf: () => ["Foglio doposcuola su Drive", "numero di bambini iscritti a ogni corso di doposcuola."],
   costi: () => ["Foglio costi su Drive", "valori di partenza di spese fisse e compensi del doposcuola; poi si cambiano in Impostazioni."],
   inc24: () => ["Foglio incassi 2024/25 su Drive", "entrate mese per mese della stagione 2024/25, quando Sibill non c'era ancora."],
@@ -2869,7 +2870,7 @@ const IS_INFO = {
   "dop.comp": { t: "Compensi del mese", f: ["dop"], c: "Compensi delle collaboratrici scritti nel registro per quel mese, sostituzioni comprese. Il lunedì a San Martino insegna Francesca: nel foglio non c'è compenso." },
   "dop.margine": { t: "Margine diretto del mese", f: ["dop"], c: "Quote dovute del mese meno compensi del mese. Copertura = quote diviso compensi. Non comprende altri costi (materiali, spostamenti, lavoro di gestione)." },
   "dop.dainc": { t: "Quote da incassare", f: ["dop", "fatti"], c: "Tutte le quote dovute dall'inizio dell'anno fino al mese in corso che non sono verdi nel registro e non sono segnate «Ha pagato»." },
-  "dop.doc": { t: "Documenti da completare", f: ["dop", "fatti"], c: "Bambini non ritirati senza domanda di socio e modulo di iscrizione (nome non rosa nel foglio), esclusi quelli segnati a mano come completati." },
+  "dop.doc": { t: "Documenti da completare", f: ["modulo", "dop", "fatti"], c: "Bambini non ritirati per cui non risultano i documenti. Valgono come consegnati: il modulo online «Domanda di ammissione a socio e Iscrizione» con il nome del bambino, oppure il nome in rosa nel registro, oppure il tasto «Documenti consegnati» premuto qui. I moduli delle famiglie già socie non hanno il nome del bambino: sono abbinati quando il cognome del genitore o la scuola lo rendono certo, gli altri sono in «Da verificare»." },
   "dop.ritirati": { t: "Ritirati", f: ["dop"], c: "Iscrizioni chiuse, in rosso nel foglio. La quota del mese del ritiro resta dovuta, dal mese dopo no." },
   "dop.verifica": { t: "Da verificare", f: ["dop"], c: "Attività del registro in cui il controllo ha trovato dati da chiarire. Le quote di ogni bambino sono state confrontate con i totali del foglio." },
   "dop.anomalia": { t: "Punto da verificare", f: ["dop"], c: "Dati di questa attività che nel foglio non tornano o mancano. Va corretto il foglio, poi il cruscotto si aggiorna." },
