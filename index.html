@@ -622,7 +622,7 @@ function vOggi() {
       : { c: "c-warn", t: "Da controllare", n: fmt(s.crediti_residui), h: "Lezioni già pagate da fare", p: `Circa ${eur(s.crediti_residui * S.par.credito)} incassati e non ancora guadagnati. ${rischio === 1 ? "1 persona non riuscirà" : rischio + " persone non riusciranno"} a usarli prima della scadenza.`, b: `<button class="btn" type="button" data-a="scadOpen">Vedi le scadenze</button>` }
   ];
   const R = richFiltrati();
-  return head(TODAY.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }),
+  return head(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) + (isoD(new Date()) !== D.generato ? " · numeri al " + TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long" }) : ""),
     "Buongiorno, " + ((window.YT_ME && window.YT_ME.nome) || "Francesca"), "Le cose che meritano attenzione questa settimana. Il resto può aspettare.",
     `<span class="chip c-sand">Stagione ${SN} · settimana ${Math.floor(OFFSET_DAYS / 7) + 1}</span>`) +
     `<section aria-labelledby="h-fare"><h2 id="h-fare" class="eyebrow" style="margin-bottom:12px">Da fare questa settimana</h2>
