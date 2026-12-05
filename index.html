@@ -552,7 +552,8 @@ const VIEWS = [
   ["compensi", "Compensi", '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
   ["soldi", "Soldi", '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>'],
   ["social", "Social e crescita", '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>'],
-  ["impostazioni", "Impostazioni", '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>']
+  ["impostazioni", "Impostazioni", '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'],
+  ["segnalazioni", "Segnalazioni", '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>']
 ];
 const GRUPPI = { oggi: "Ogni giorno", strategia: "La strategia", prezzi: "Per decidere", impostazioni: "" };
 let VIEW = (location.hash || "").replace("#", "");
@@ -582,7 +583,7 @@ function render() {
   $("agg").textContent = TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
   $("menu").innerHTML = VIEWS.map(([k, l, ic]) =>
     (GRUPPI[k] !== undefined ? `<div class="grp">${GRUPPI[k]}</div>` : "") + `<button class="nav" type="button" data-go="${k}" ${VIEW === k ? 'aria-current="page"' : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
-  const fn = { oggi: vOggi, andamento: vAndamento, incassi: vIncassi, pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
+  const fn = { oggi: vOggi, andamento: vAndamento, incassi: vIncassi, pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
   $("main").innerHTML = (PROVA ? `<div class="note n-warn" style="margin-bottom:16px"><strong>Versione di prova.</strong> Puoi cambiare impostazioni, importi e contatti per provare: restano solo su questo dispositivo. La versione condivisa è quella con il tuo accesso.</div>` : "") + fn();
   after[VIEW] && after[VIEW]();
   // su telefono la voce aperta resta visibile nella barra del menu
@@ -2801,6 +2802,321 @@ Object.assign(ACT, {
 });
 let aqT; Object.assign(INP, { attQ: v => { UI.att.q = v; clearTimeout(aqT); aqT = setTimeout(() => { const l = $("att-list"); if (l) l.innerHTML = attListaHtml(); }, 180); } });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && UI.att && UI.att.edit) ACT.attX(); });
+
+
+/* ============================================================ INFO SULLE CARD E SEGNALAZIONI
+   Ogni card con numeri ha una "i": spiega come ragiona il cruscotto e da dove arrivano i numeri,
+   e permette a Francesca di aprire una segnalazione se qualcosa non torna. */
+const IS = { lista: null, filtro: "aperte", carico: false, aperte: 0, errore: null };
+const isCredito = () => eur(S.par.credito);
+const isRange = () => { const c = D.calendari || {}; return c.dal ? `dal ${dIt(c.dal)} al ${dIt(c.al)}` : ""; };
+const IS_FONTI = {
+  bk: () => ["BookyWay", `export di presenze, utilizzo crediti, scadenze e anagrafiche. Storico dal ${dIt((D.copertura || {}).bookyway)}, dati al ${dIt(D.generato)}.`],
+  sib: () => ["Sibill", `movimenti di banca, PayPal e Stripe dal ${dIt((D.copertura || {}).sibill)} al ${dIt(D.generato)}. I giroconti tra un conto e l'altro sono esclusi, per non contarli due volte.`],
+  cal: () => ["Google Calendar di Francesca", `calendari info@yogatribe.it e francesca.yogatribe@gmail.com, eventi ${isRange()}${(D.calendari || {}).estratto ? `, letti il ${dIt(D.calendari.estratto)}` : ""}.`],
+  dop: () => ["Foglio «Yoga nelle scuole 2026-2027» su Drive", D.dop ? `registro letto il ${dIt(D.dop.oggi)}. Il verde nel foglio vuol dire pagato, il rosso ritirato.` : "registro non caricato."],
+  dopf: () => ["Foglio doposcuola su Drive", "numero di bambini iscritti a ogni corso di doposcuola."],
+  costi: () => ["Foglio costi su Drive", "valori di partenza di spese fisse e compensi del doposcuola; poi si cambiano in Impostazioni."],
+  inc24: () => ["Foglio incassi 2024/25 su Drive", "entrate mese per mese della stagione 2024/25, quando Sibill non c'era ancora."],
+  eventi: () => ["Foglio incassi su Drive", "incasso e costi di ogni evento, riga per riga."],
+  imp: () => ["Impostazioni del cruscotto", `parametri, listino, sale, insegnanti, spese e azioni, salvati in Supabase${SAVED_AT ? `; ultima modifica il ${dIt(String(SAVED_AT).slice(0, 10))}` : ""}. Si cambiano da Impostazioni e da Attività e insegnanti.`],
+  listino: () => ["Listino in Impostazioni", "un listino per stagione; quello della 2026/27 è il listino pubblicato su yogatribe.it."],
+  ig: () => ["Instagram e Facebook (Meta)", D.social ? `profilo e follower al ${dIt(D.social.aggiornato)}; i numeri dei singoli contenuti letti dalla Dashboard per professionisti.` : "dati non caricati."],
+  igacc: () => ["Instagram, statistiche dell'account", (D.andamento || {}).ig_account ? `rilevate il ${dIt(D.andamento.ig_account.data)}, storie comprese.` : "dati non caricati."],
+  mc: () => ["Mailchimp", "iscritti e aperture della newsletter."],
+  evento: () => ["Dati dell'evento caricati nel cruscotto", "visite e prenotazioni dal sito, sponsorizzate da Meta, nuovi iscritti da Mailchimp."],
+  fatti: () => ["Segni messi nel cruscotto", "«Ha pagato», «Sollecitata», «Segna fatto»: salvati in Supabase e uguali per Roberto e Francesca."],
+  contatti: () => ["Contatti registrati in Percorsi", "inseriti a mano quando qualcuno scrive o chiama."],
+  storia: () => ["Fotografie del cruscotto", "una riga salvata a ogni aggiornamento dei dati."],
+  piano: () => ["Documento di strategia", "il testo della proposta di strategia caricato nel cruscotto."]
+};
+/* come ragiona ogni card. "c" può essere un testo o una funzione che legge i valori attuali */
+const IS_INFO = {
+  "oggi.dormienti": { t: "Hanno pagato e non vengono più", f: ["bk"], c: () => `Conta le persone che hanno ancora lezioni da usare ma non prenotano da più di un mese, su tutti gli abbonati attivi (${D.snapshot.attivi}). Il numero arriva così com'è dall'estrazione di BookyWay del ${dIt(D.generato)}.` },
+  "oggi.listino": { t: "Il nuovo listino regge?", f: ["bk", "sib", "listino"], c: () => `Mette a confronto gli acquisti dal 1 settembre a oggi con gli stessi giorni della stagione prima (${PREV}).<br>Persone = persone diverse che hanno comprato almeno un abbonamento o carnet.<br>Incasso = somma degli acquisti. Per ogni acquisto vale l'importo trovato in banca; se il pagamento non si trova, il prezzo pieno del listino di quella stagione.<br>Prezzo medio = incasso diviso persone.<br>La percentuale grande è quanto cambia l'incasso rispetto all'anno prima. È lo stesso calcolo di Corsi e prezzi, con «Stesso periodo» e «Incassato davvero».` },
+  "oggi.terza": { t: "Lezioni pagate o doposcuola", f: ["bk", "imp", "dopf"], c: () => `Questa card cambia da sola. Se un corso di doposcuola ha 0 bambini nel foglio, segnala quello. Altrimenti mostra le lezioni già pagate e non ancora fatte (crediti rimasti in BookyWay).<br>Il valore in euro è una stima: lezioni × ${isCredito()}, il valore di una lezione in Impostazioni › Parametri.<br>«Non riusciranno a usarli» conta chi dovrebbe venire più di due volte a settimana per finire le lezioni prima della scadenza.` },
+  "oggi.attivi": { t: "Abbonati attivi", f: ["bk"], c: "Persone con lezioni o un abbonamento ancora validi in BookyWay. Sotto: quante sono venute in sala almeno una volta negli ultimi 30 giorni." },
+  "oggi.retention": { t: "Tornano la stagione dopo", f: ["bk"], c: () => { const r = D.retention[0]; return `Prende le ${r.base} persone che hanno comprato nella ${r.da} e conta quante hanno comprato di nuovo nella ${r.a}: ${r.tornati}. ${r.tornati} diviso ${r.base} fa la percentuale. Usa l'ultima stagione chiusa: la ${SN} è ancora in corso.`; } },
+  "oggi.crediti": { t: "Lezioni pagate da fare", f: ["bk", "imp"], c: () => `Somma delle lezioni comprate e non ancora usate, persona per persona, in BookyWay. Gli euro sono una stima: lezioni × ${isCredito()} (valore di una lezione in Impostazioni › Parametri). Non è un incasso: sono soldi già entrati per lezioni ancora da fare.` },
+  "oggi.acquisti": { t: "Acquisti in questa stagione", f: ["bk"], c: "Persone diverse che hanno comprato un abbonamento o un carnet dal 1 settembre a oggi. Sotto: lo stesso numero per gli stessi giorni della stagione prima. I caricamenti di crediti senza un prodotto (recuperi, correzioni) sono esclusi." },
+  "an.pres": { t: "Presenze in sala", f: ["bk"], c: "Somma delle prenotazioni alle lezioni di gruppo in BookyWay, settimana per settimana (da lunedì a domenica). Il confronto è con la settimana prima e con la stessa settimana di un anno fa (52 settimane prima). Nel grafico: blu questa stagione, corallo la stagione scorsa." },
+  "an.ps": { t: "Persone diverse in sala", f: ["bk"], c: "Quante persone diverse hanno fatto almeno una lezione di gruppo nella settimana. Chi viene due volte conta una volta sola, per questo è più basso delle presenze." },
+  "an.nuove": { t: "Persone alla prima lezione", f: ["bk"], c: "Persone la cui prima presenza in assoluto in BookyWay cade in quella settimana." },
+  "an.acq": { t: "Acquisti", f: ["bk"], c: "Numero di abbonamenti e carnet registrati in BookyWay nella settimana, per data di acquisto. Correzioni e recuperi di crediti sono esclusi." },
+  "an.ent": { t: "Entrate", f: ["sib"], c: "Somma di tutte le entrate della settimana in banca, PayPal e Stripe, per data del movimento. Comprende ogni voce: abbonamenti, doposcuola, eventi, contributi. Prima di settembre 2025 Sibill non c'è, quindi il confronto con un anno fa manca." },
+  "an.usc": { t: "Uscite", f: ["sib"], c: "Somma di tutte le uscite della settimana in banca, PayPal e Stripe, per data del movimento. Qui una diminuzione è segnata in verde." },
+  "an.post": { t: "Post pubblicati", f: ["ig"], c: "Post e reel pubblicati su Instagram nella settimana. Il confronto con un anno fa non c'è: i dati dei contenuti partono da agosto 2026." },
+  "an.viste": { t: "Visualizzazioni dei post", f: ["ig"], c: "Visualizzazioni dei post pubblicati in quella settimana, contate fino al giorno dell'aggiornamento. Non sono le visualizzazioni avvenute in quella settimana: un post vecchio continua a sommare." },
+  "an.igviste": { t: "Visualizzazioni dell'account", f: ["igacc"], c: "Visualizzazioni di tutto l'account negli ultimi 7 giorni, storie comprese. La settimana prima si ricava così: dato a 14 giorni meno dato a 7 giorni." },
+  "an.iginter": { t: "Interazioni dell'account", f: ["igacc"], c: "Mi piace, commenti, condivisioni, salvataggi e risposte degli ultimi 7 giorni. La settimana prima: dato a 14 giorni meno dato a 7 giorni." },
+  "an.igacc": { t: "Account che hanno interagito", f: ["igacc"], c: "Persone diverse che hanno interagito negli ultimi 7 giorni. Le persone non si sommano tra settimane, per questo sotto c'è il dato a 14 giorni e non la settimana prima." },
+  "an.ig90": { t: "Ultimi 90 giorni", f: ["igacc"], c: "Visualizzazioni e interazioni dell'account negli ultimi 90 giorni, come le dà Instagram. Comprende il picco del Vivi Tribe Day." },
+  "inc.pagati": { t: "Hanno pagato", f: ["bk", "sib", "fatti"], c: "Abbonamenti e carnet di questa stagione con il pagamento trovato: un bonifico in banca con il cognome della persona, oppure un pagamento con carta online (Stripe). In più, quelli che Francesca ha segnato «Ha pagato». Il totale sotto è il numero di acquisti di questa stagione in BookyWay." },
+  "inc.nontrovato": { t: "Pagamento non trovato", f: ["bk", "sib", "fatti"], c: "Acquisti di questa stagione in BookyWay senza un pagamento abbinato: nessuna carta online e nessun bonifico con quel cognome. I contanti di questa stagione non sono registrati da nessuna parte, quindi chi ha pagato in sala compare qui finché non si segna «Ha pagato». Il numero grande esclude quelli già segnati." },
+  "inc.parziale": { t: "Pagato in parte", f: ["bk", "sib", "listino"], c: "Acquisti con un pagamento trovato più basso del listino della stagione (si prende il prezzo più basso tra listino e promozione). Può essere una rata, uno sconto concordato o un bonifico per altro. Il numero grande esclude quelli già segnati." },
+  "inc.debiti": { t: "Lezioni senza crediti", f: ["bk", "fatti"], c: "Persone con la colonna «Debito» maggiore di zero nelle anagrafiche di BookyWay: hanno prenotato più lezioni dei crediti che avevano. Esclude chi è già segnato «Ha pagato»." },
+  "inc.rinnovi": { t: "Da rinnovare", f: ["bk", "fatti"], c: "Persone che vengono in sala e hanno 2 lezioni o meno, oppure il pacchetto che scade nei prossimi 30 giorni. Esclude chi è già segnato «Ha rinnovato»." },
+  "pag.incassato": { t: "Incassato", f: ["bk", "sib", "dop", "fatti", "listino"], c: "Somma di quello che è entrato, con i filtri scelti sotto.<br>Abbonamenti pagati con bonifico: l'importo trovato in banca.<br>Carta online e quelli segnati a mano da Francesca: il prezzo di listino, perché Stripe versa in banca a blocchi e non persona per persona.<br>Doposcuola: le quote verdi nel registro o segnate «Ha pagato».<br>Eventi e altro: le altre entrate in banca con un nome, di questa stagione." },
+  "pag.da": { t: "Non trovato o da incassare", f: ["bk", "sib", "dop", "listino"], c: "Per ogni riga non pagata: quanto era dovuto meno quanto è arrivato. Abbonamenti senza pagamento trovato (al prezzo di listino), differenze di chi ha pagato in parte, quote del doposcuola fino al mese in corso non ancora pagate." },
+  "pag.persone": { t: "Persone che hanno pagato", f: ["bk", "sib", "dop"], c: "Persone diverse, adulti e bambini, con almeno un pagamento registrato nelle righe filtrate. Gli incassi anonimi (POS senza nome) non si contano." },
+  "pag.abb": { t: "Abbonamenti", f: ["bk", "sib", "fatti"], c: "Incassato dagli abbonamenti e carnet di questa stagione, con la stessa regola di «Incassato». Sotto: quanti sono pagati sul totale degli acquisti." },
+  "pag.dop": { t: "Doposcuola", f: ["dop", "fatti"], c: "Somma delle quote mensili pagate, fino al mese in corso. Sotto: quote pagate sul totale delle quote dovute." },
+  "pag.eve": { t: "Eventi e altro", f: ["sib"], c: "Entrate in banca di questa stagione con un nome e fuori da abbonamenti, doposcuola, Stripe, gestione, finanziamenti dei soci e voci non categorizzate: eventi, lezioni conto terzi, erogazioni liberali." },
+  "pag.mesi": { t: "Mese per mese", f: ["bk", "sib", "dop"], c: "Per ogni mese, in verde quello che è entrato e in corallo quello che manca. Il mese è quello del pagamento; per il doposcuola è il mese della quota. Il numero sopra la colonna è il totale, in migliaia di euro." },
+  "pag.gruppo": { t: "Gruppo di pagamenti", f: ["bk", "sib", "dop"], c: "Totale del gruppo (mese, tipo, persona, modo o stato, secondo «Raggruppa per»): in verde l'incassato, in arancio quello ancora da incassare." },
+  "dop.bambini": { t: "Bambini iscritti", f: ["dop"], c: "Bambini diversi con un'iscrizione attiva nel mese scelto, cioè non ritirati. Chi fa due giorni conta una volta qui e due volte nelle iscrizioni." },
+  "dop.quote": { t: "Quote del mese", f: ["dop", "fatti"], c: "Somma delle quote dovute nel mese da tutte le iscrizioni attive. Si conta chi è iscritto, non chi è presente: la quota è dovuta anche se il bambino salta una lezione. Incassate = quote verdi nel registro o segnate «Ha pagato»." },
+  "dop.comp": { t: "Compensi del mese", f: ["dop"], c: "Compensi delle collaboratrici scritti nel registro per quel mese, sostituzioni comprese. Il lunedì a San Martino insegna Francesca: nel foglio non c'è compenso." },
+  "dop.margine": { t: "Margine diretto del mese", f: ["dop"], c: "Quote dovute del mese meno compensi del mese. Copertura = quote diviso compensi. Non comprende altri costi (materiali, spostamenti, lavoro di gestione)." },
+  "dop.dainc": { t: "Quote da incassare", f: ["dop", "fatti"], c: "Tutte le quote dovute dall'inizio dell'anno fino al mese in corso che non sono verdi nel registro e non sono segnate «Ha pagato»." },
+  "dop.doc": { t: "Documenti da completare", f: ["dop", "fatti"], c: "Bambini non ritirati senza domanda di socio e modulo di iscrizione (nome non rosa nel foglio), esclusi quelli segnati a mano come completati." },
+  "dop.ritirati": { t: "Ritirati", f: ["dop"], c: "Iscrizioni chiuse, in rosso nel foglio. La quota del mese del ritiro resta dovuta, dal mese dopo no." },
+  "dop.verifica": { t: "Da verificare", f: ["dop"], c: "Attività del registro in cui il controllo ha trovato dati da chiarire. Le quote di ogni bambino sono state confrontate con i totali del foglio." },
+  "dop.anomalia": { t: "Punto da verificare", f: ["dop"], c: "Dati di questa attività che nel foglio non tornano o mancano. Va corretto il foglio, poi il cruscotto si aggiorna." },
+  "sett.lezioni": { t: "Lezioni a settimana", f: ["imp", "dopf"], c: "Corsi attivi del palinsesto (Attività e insegnanti), una lezione per corso. Sotto: i corsi di doposcuola con almeno un bambino." },
+  "sett.ore": { t: "Ore di lavoro di Francesca", f: ["imp", "cal"], c: () => `Tre parti sommate.<br>Corsi: durata dei corsi del palinsesto tenuti da Francesca.<br>Individuali e altre lezioni: eventi della settimana scelta nei calendari Google (individuali, corsi fuori BookyWay, doposcuola, prove). Impegni personali, gestione, formazione ed eventi non si contano qui.<br>Gestione: ${S.par.oreGestGiorno} ore al giorno × ${S.par.giorniGest} giorni, da Impostazioni › Parametri.` },
+  "sett.perdita": { t: "Lezioni che non pareggiano", f: ["bk", "imp"], c: () => `Corsi in cui l'incasso di una lezione è più basso del suo costo.<br>Incasso = presenze medie × ${isCredito()}. Le presenze sono quelle di questa stagione in BookyWay per quel giorno e ora; per un corso nuovo, quelle della stagione scorsa.<br>Costo = docente (secondo il suo compenso in Impostazioni) + quota della sala (affitto mensile diviso le lezioni in quella sala in un mese) + quota di spese generali e direzione divisa su tutte le lezioni dei ${S.par.mesiAttivi} mesi attivi.` },
+  "sett.margine": { t: "Margine della settimana", f: ["bk", "imp"], c: "Somma, su tutti i corsi del palinsesto, di incasso meno costo di una lezione, calcolati come in «Lezioni che non pareggiano». È una settimana tipo, non la settimana del calendario." },
+  "sett.corso": { t: "Scheda del corso", f: ["bk", "imp"], c: () => `Persone in media = presenze medie di questo corso in BookyWay (stagione in corso, o la scorsa se il corso è nuovo).<br>Incassa = media × ${isCredito()}.<br>Costa = docente + sala + spese generali e direzione, come in «Lezioni che non pareggiano».<br>Va in pari con = costo diviso ${isCredito()}, arrotondato per eccesso.<br>La capienza si cambia qui o in Attività e insegnanti.` },
+  "pers.stato": { t: "Situazione delle persone", f: ["bk"], c: "Divide le persone viste in BookyWay da settembre 2024 in quattro gruppi.<br>Viene regolarmente: ha lezioni da usare e un'ultima presenza entro 30 giorni.<br>Ha lezioni ma non viene: ha lezioni da usare e nessuna presenza da più di 30 giorni.<br>Viene senza lezioni: è venuta negli ultimi 30 giorni ma ha 0 lezioni.<br>Non ha rinnovato: 0 lezioni e nessuna presenza da più di 30 giorni.<br>Tocca una card per filtrare l'elenco." },
+  "pers.tabella": { t: "Elenco delle persone", f: ["bk"], c: () => { const t = D.trend_info || {}; const m = a => (a || []).map(x => MESI_L[+x.slice(5) - 1] + " " + x.slice(0, 4)).join(", "); return `Colonne da BookyWay: lezioni da usare, presenze totali, giorni dall'ultima presenza, lezioni comprate in tutto, numero di acquisti.<br>«Andamento» confronta le lezioni al mese in due gruppi di mesi: ${m(t.mesi_recenti)} contro ${m(t.mesi_prima)}.`; } },
+  "pers.scheda": { t: "Scheda della persona", f: ["bk", "cal", "contatti"], c: "Da usare = lezioni rimaste in BookyWay.<br>Quest'anno = lezioni fatte da settembre; il numero piccolo è lo stesso periodo della stagione scorsa.<br>Al mese, ora = media delle lezioni al mese nei mesi recenti.<br>La storia unisce i contatti registrati in Percorsi, gli acquisti e le presenze di BookyWay e le lezioni individuali dal calendario." },
+  "perc.funnel": { t: "Il percorso della stagione", f: ["contatti", "bk", "cal"], c: "Quattro passi, contati per la stagione scelta.<br>Contatti registrati: inseriti a mano in Percorsi.<br>Prima lezione o primo acquisto: persone nuove in BookyWay in questa stagione.<br>Individuali: persone con una lezione individuale nel calendario, anche se non sono in BookyWay.<br>Abbonamento di gruppo: chi ha comprato un pacchetto, non solo la lezione singola.<br>La percentuale di ogni passo è sul passo sopra." },
+  "perc.canali": { t: "Da dove arrivano", f: ["contatti", "bk"], c: "Contatti registrati nella stagione, per canale. «Diventate abbonate» conta quelli il cui nome si ritrova in BookyWay con un abbonamento di gruppo." },
+  "perc.indiv": { t: "Le lezioni individuali dal calendario", f: ["cal", "imp", "sib"], c: () => `Eventi del calendario riconosciuti dal titolo («individuale», «Lezione con…», «Con…»). L'importo è quello scritto qui; finché è vuoto vale la stima di ${eur(S.par.individuale)} a lezione (Impostazioni › Parametri). I pagamenti sotto arrivano da Sibill e dai fogli Incassi su Drive, per aiutare ad abbinarli.` },
+  "comp.tot": { t: "Compensi del periodo", f: ["bk", "cal", "imp"], c: "Somma dei compensi di ogni insegnante nel periodo, con il modello scelto in Attività e insegnanti: all'ora, a lezione, a persona presente, in percentuale sull'incasso o fisso mensile.<br>Il fisso mensile si conta in proporzione ai giorni del periodo.<br>Per Francesca si aggiungono le ore di gestione pagate alla sua tariffa oraria." },
+  "comp.incasso": { t: "Incasso delle lezioni", f: ["bk", "cal", "imp", "dopf"], c: () => `Lezioni di gruppo: presenti × ${isCredito()}.<br>Individuali: importo scritto in Percorsi, oppure la stima di ${eur(S.par.individuale)}.<br>Corsi fuori BookyWay: importo per lezione in Impostazioni.<br>Doposcuola di Francesca: bambini × ${eur(S.par.quotaDopo)} al mese, diviso 4,33 settimane.<br>Le prove valgono 0.` },
+  "comp.lezioni": { t: "Lezioni tenute", f: ["bk", "cal"], c: "Lezioni di gruppo registrate in BookyWay più le lezioni trovate nei calendari Google (individuali, corsi fuori BookyWay, doposcuola, prove) nel periodo. Sotto: le ore in sala." },
+  "comp.gestione": { t: "Ore di gestione di Francesca", f: ["imp"], c: () => `${S.par.oreGestGiorno} ore al giorno × ${S.par.giorniGest} giorni a settimana, per ogni settimana del periodo, agosto escluso. È un valore impostato, non misurato: si cambia in Impostazioni › Parametri.` },
+  "soldi.entrate": { t: "Entrate della stagione scorsa", f: ["sib"], c: () => `Somma di tutte le entrate di cassa della ${PREV}, da settembre ad agosto, di tutte le categorie Sibill.` },
+  "soldi.risultato": { t: "Risultato della stagione scorsa", f: ["sib"], c: () => `Entrate meno uscite di cassa della ${PREV}, così come sono in Sibill. Non comprende il lavoro non pagato: per quello c'è «Vista dall'alto».` },
+  "soldi.entrateora": { t: "Entrate della stagione in corso", f: ["sib"], c: () => `Entrate di cassa dal 1 settembre a oggi della ${SN}. Sotto: le uscite dello stesso periodo.` },
+  "soldi.fisse": { t: "Spese fisse all'anno", f: ["imp", "costi"], c: "Spese generali (importo mensile × mesi in cui si pagano) + affitti delle sale × 12 + compensi fissi (fisso mensile delle insegnanti × mesi, più il fisso di direzione × 12). Tutto da Impostazioni: ci sono anche a sala vuota." },
+  "soldi.mesi": { t: "Ogni mese contro gli anni prima", f: ["inc24", "sib"], c: "Entrate di cassa mese per mese. La 2024/25 arriva dal foglio incassi, la 2025/26 e la 2026/27 da Sibill. Un mese è segnato in perdita quando in Sibill le uscite hanno superato le entrate. Il mese in corso è parziale." },
+  "soldi.previsione": { t: "Previsione di cassa", f: ["sib", "imp"], c: () => `Parte dal saldo scritto in Impostazioni › Parametri (${eur(S.par.saldo)}). Per ognuno dei prossimi tre mesi aggiunge le entrate e toglie le uscite dello stesso mese dell'anno scorso, da Sibill. Se quel mese manca, conta 0 di entrate e le spese fisse di un mese.<br>«Se va peggio» = stesse uscite con entrate più basse del 20%.` },
+  "soldi.difficolta": { t: "I mesi in perdita", f: ["sib"], c: "Mesi in cui le uscite di cassa hanno superato le entrate, dal peggiore, fino a sei. Prende tutti i mesi presenti in Sibill, quindi anche quelli della stagione in corso." },
+  "soldi.alto": { t: "Yoga Tribe si regge da sola?", f: ["sib", "bk", "cal", "imp"], c: "Per ogni stagione, da settembre ad agosto o fino a oggi.<br>Entrate di cassa senza i finanziamenti dei soci, meno le spese (i rimborsi APS sono tolti, perché li sostituiscono i compensi), meno i compensi di tutte le persone calcolati come in Compensi.<br>Quello che resta è il risultato vero se tutte fossero pagate ai valori impostati." },
+  "soldi.periodo": { t: "Analizza un periodo", f: ["sib", "bk", "imp"], c: "Movimenti Sibill tra le due date, divisi per categoria, contro le stesse date di un anno prima.<br>Per ogni azione (da Impostazioni › Azioni): entrate e uscite della voce Sibill collegata, nuove persone = primi acquisti in BookyWay dall'inizio dell'azione a 30 giorni dopo la fine, confrontate con le stesse date di un anno prima." },
+  "soldi.listaspese": { t: "Le spese fisse", f: ["imp", "costi"], c: "Ogni spesa all'anno: importo mensile × mesi in cui si paga; affitti × 12. Il totale è lo stesso di «Spese fisse all'anno»." },
+  "soldi.eventi": { t: "Gli eventi", f: ["eventi"], c: "Incasso e costi di ogni evento dal foglio incassi. Margine = incasso meno costi, prima del lavoro di chi lo organizza." },
+  "soc.fonti": { t: "Fonti e aggiornamenti", f: ["ig", "mc", "contatti"], c: "Per ogni fonte: cosa arriva nel cruscotto e a che data. «Parziale» vuol dire che un pezzo di dati manca o è vecchio di più di 14 giorni." },
+  "soc.follower": { t: "Follower Instagram", f: ["ig"], c: "Follower del profilo all'ultima rilevazione. Sotto: la differenza rispetto alla rilevazione precedente." },
+  "soc.raggiunte": { t: "Raggiunte in 30 giorni", f: ["ig"], c: "Somma degli account raggiunti dai contenuti pubblicati negli ultimi 30 giorni. Una persona raggiunta da due post conta due volte. «Non ci seguivano» si calcola solo sui contenuti che hanno la percentuale di follower." },
+  "soc.engagement": { t: "Tasso di engagement", f: ["ig"], c: "Interazioni diviso account raggiunti, sui contenuti degli ultimi 30 giorni. Sopra il 3% è in verde." },
+  "soc.persone": { t: "Persone e richieste", f: ["ig", "contatti"], c: "Visite al profilo più tocchi sul link, solo per i contenuti degli ultimi 30 giorni che hanno questo dato. Sotto: follow arrivati dai post e richieste registrate in Percorsi negli ultimi 30 giorni." },
+  "soc.tipi": { t: "Cosa funziona, per tipo di contenuto", f: ["ig"], c: "Media per contenuto, per ogni tema. In verde il tipo migliore per ogni obiettivo: persone nuove raggiunte, tasso di interazione, visite al profilo e al link." },
+  "soc.contenuti": { t: "I contenuti, uno per uno", f: ["ig"], c: "Ogni contenuto con i suoi numeri, ordinati secondo l'obiettivo scelto. Brand = raggiunti che non ci seguivano. Engagement = interazioni su raggiunti. Persone = visite al profilo + 3 × tocchi sul link + 5 × follow." },
+  "soc.evento": { t: "Da evento ad abbonamento", f: ["evento", "contatti"], c: "Il percorso dell'evento: visite alla pagina, prenotazioni (percentuale sulle visite), presenti, nuovi iscritti alla newsletter, persone diventate abbonate dopo. L'ultimo dato va segnato a mano in Percorsi." },
+  "soc.prenotazioni": { t: "Da dove arrivano le prenotazioni", f: ["evento"], c: "Prenotazioni dell'evento divise per provenienza, e i clic sul link in bio nel periodo indicato." },
+  "strat.testo": { t: "Strategia", f: ["piano"], c: "Testo della proposta di strategia, non numeri calcolati. I numeri grandi sono l'ordine di priorità." },
+  "strat.live": { t: "Numeri attuali", f: ["bk"], c: "Numeri presi dall'ultima estrazione di BookyWay, gli stessi della pagina Oggi." },
+  "prez.tot": { t: "Prezzo × persone", f: ["bk", "sib", "listino"], c: () => `Confronta l'incasso delle due stagioni scelte nello stesso periodo e lo divide in due parti.<br>Effetto persone = (persone nuove − persone prima) × prezzo medio di prima.<br>Effetto prezzo = (prezzo medio nuovo − prezzo medio di prima) × persone nuove.<br>Le due parti sommate danno la differenza totale.<br>«Per tornare in pari» = incasso di prima diviso il prezzo medio nuovo.` },
+  "prez.gruppo": { t: "Una sede, sala o abbonamento", f: ["bk", "sib", "listino"], c: "Lo stesso calcolo del riquadro grande, solo per questo gruppo. Gli acquisti senza sede sono attribuiti alla sala dove la persona fa più lezioni." },
+  "prez.ponte": { t: "Il ponte", f: ["bk", "sib", "listino"], c: "Parte dall'incasso della prima stagione, aggiunge l'effetto persone, poi l'effetto prezzo, e arriva all'incasso della seconda." },
+  "prez.sim": { t: "Simulatore", f: ["bk", "sib", "listino"], c: "Incasso previsto = prezzo medio scelto × persone scelte. Pari = incasso della stagione di partenza diviso il prezzo scelto, arrotondato per eccesso. Non salva niente." },
+  "prez.fonte": { t: "Da dove viene il prezzo medio", f: ["bk", "sib", "listino"], c: "BookyWay non registra quanto si paga. Per gli acquisti con un pagamento trovato in banca si confronta il listino con il pagato: lo scarto è quasi tutto commissione della carta e qualche rata." }
+};
+/* regole: per ogni pagina, il titolo della card (o una sua parte) decide quale spiegazione mostrare */
+const IS_REGOLE = [
+  ["oggi", /non vengono più/i, "oggi.dormienti"], ["oggi", /listino/i, "oggi.listino"], ["oggi", /senza bambini|già pagate da fare/i, "oggi.terza"],
+  ["oggi", /^Abbonati attivi/, "oggi.attivi"], ["oggi", /^Tornano/, "oggi.retention"], ["oggi", /^Lezioni pagate da fare/, "oggi.crediti"], ["oggi", /^Acquisti in questa/, "oggi.acquisti"],
+  ["andamento", /^Presenze in sala/, "an.pres"], ["andamento", /^Persone diverse/, "an.ps"], ["andamento", /^Persone alla prima/, "an.nuove"], ["andamento", /^Acquisti/, "an.acq"],
+  ["andamento", /^Entrate/, "an.ent"], ["andamento", /^Uscite/, "an.usc"], ["andamento", /^Post pubblicati/, "an.post"], ["andamento", /^Visualizzazioni dei post/, "an.viste"],
+  ["andamento", /^Visualizzazioni$/, "an.igviste"], ["andamento", /^Interazioni/, "an.iginter"], ["andamento", /^Account che/, "an.igacc"], ["andamento", /^Ultimi 90/, "an.ig90"],
+  ["incassi", /^Hanno pagato/, "inc.pagati"], ["incassi", /^Pagamento non trovato/, "inc.nontrovato"], ["incassi", /^Pagato in parte/, "inc.parziale"], ["incassi", /^Lezioni senza crediti/, "inc.debiti"], ["incassi", /^Da rinnovare/, "inc.rinnovi"],
+  ["pagamenti", /^Incassato/, "pag.incassato"], ["pagamenti", /^Non trovato/, "pag.da"], ["pagamenti", /^Persone che/, "pag.persone"], ["pagamenti", /^Abbonamenti/, "pag.abb"], ["pagamenti", /^Doposcuola/, "pag.dop"], ["pagamenti", /^Eventi e altro/, "pag.eve"], ["pagamenti", /^Mese per mese/, "pag.mesi"],
+  ["pagamenti", c => !!c.querySelector(":scope > .grp-h"), "pag.gruppo"],
+  ["doposcuola", /^Bambini iscritti/, "dop.bambini"], ["doposcuola", /^Quote di /, "dop.quote"], ["doposcuola", /^Compensi di /, "dop.comp"], ["doposcuola", /^Margine diretto/, "dop.margine"],
+  ["doposcuola", /^Quote da incassare/, "dop.dainc"], ["doposcuola", /^Documenti/, "dop.doc"], ["doposcuola", /^Ritirati/, "dop.ritirati"], ["doposcuola", /^Da verificare/, "dop.verifica"], ["doposcuola", /^(Lunedì|Martedì|Mercoledì|Giovedì|Venerdì) ·/, "dop.anomalia"],
+  ["settimana", /^Lezioni a settimana/, "sett.lezioni"], ["settimana", /^Ore di lavoro/, "sett.ore"], ["settimana", /^Lezioni che non/, "sett.perdita"], ["settimana", /^Margine della/, "sett.margine"], ["settimana", /Yoga · /, "sett.corso"],
+  ["persone", c => c.classList.contains("card-btn") && !!c.dataset.v && c.dataset.a === "pStato", "pers.stato"], ["persone", c => !!c.querySelector("#p-q"), "pers.tabella"], ["persone", /^Scheda/, "pers.scheda"],
+  ["percorsi", /^Il percorso della stagione/, "perc.funnel"], ["percorsi", /^Da dove arrivano/, "perc.canali"], ["percorsi", /^Le lezioni individuali/, "perc.indiv"],
+  ["compensi", /^Compensi del periodo/, "comp.tot"], ["compensi", /^Incasso delle lezioni/, "comp.incasso"], ["compensi", /^Lezioni tenute/, "comp.lezioni"], ["compensi", /^Ore di gestione/, "comp.gestione"],
+  ["soldi", /^Entrate \d{4}\/\d{2}$/, "soldi.entrate"], ["soldi", /^Risultato/, "soldi.risultato"], ["soldi", /^Entrate .* a oggi/, "soldi.entrateora"], ["soldi", /^Spese fisse/, "soldi.fisse"],
+  ["soldi", /^Ogni mese/, "soldi.mesi"], ["soldi", /^Previsione/, "soldi.previsione"], ["soldi", /^Dove si va/, "soldi.difficolta"], ["soldi", /^Vista dall/, "soldi.alto"], ["soldi", /^Analizza/, "soldi.periodo"],
+  ["soldi", /^Le spese fisse/, "soldi.listaspese"], ["soldi", /^Gli eventi/, "soldi.eventi"],
+  ["social", /^Fonti/, "soc.fonti"], ["social", /follower/i, "soc.follower"], ["social", /raggiunte/i, "soc.raggiunte"], ["social", /^Engagement/, "soc.engagement"], ["social", /^Persone e richieste/, "soc.persone"],
+  ["social", /^Cosa funziona/, "soc.tipi"], ["social", /^I contenuti/, "soc.contenuti"], ["social", /da evento ad abbonamento/, "soc.evento"], ["social", /^Da dove arrivano/, "soc.prenotazioni"],
+  ["strategia", /^(Persone attive|Dormienti|In sala negli|In anagrafica)/, "strat.live"], ["strategia", () => true, "strat.testo"],
+  ["prezzi", c => c.classList.contains("pv"), "prez.gruppo"], ["prezzi", /→/, "prez.tot"], ["prezzi", /^Il ponte/, "prez.ponte"], ["prezzi", /^Simulatore/, "prez.sim"], ["prezzi", /^Da dove viene/, "prez.fonte"]
+];
+const isTitolo = c => { const h = c.querySelector("h2,h3,.l,.eyebrow,strong"); return h ? h.textContent.replace(/\s+/g, " ").trim() : ""; };
+function isChiave(c) {
+  const t = isTitolo(c);
+  for (const [v, r, k] of IS_REGOLE) {
+    if (v !== VIEW) continue;
+    if (typeof r === "function" ? r(c) : r.test(t)) return k;
+  }
+  return null;
+}
+function isDecora() {
+  const main = $("main"); if (!main) return;
+  main.querySelectorAll(".card").forEach(c => {
+    if (c.dataset.isk !== undefined || c.parentElement.closest("#main .card")) return;
+    const k = isChiave(c); c.dataset.isk = k || "";
+    if (!k) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "isb"; b.textContent = "i"; b.dataset.isk = k;
+    b.setAttribute("aria-label", "Come si calcola e da dove arrivano i numeri: " + (isTitolo(c) || IS_INFO[k].t));
+    if (c.querySelector(":scope > .x-card")) b.classList.add("isb-x");
+    if (c.tagName === "BUTTON") {
+      const w = document.createElement("div"); w.className = "isw";
+      c.parentNode.insertBefore(w, c); w.appendChild(c); w.appendChild(b);
+    } else { c.classList.add("has-i"); c.appendChild(b); }
+  });
+}
+let isT = null;
+const isObs = new MutationObserver(() => { if (isT) return; isT = setTimeout(() => { isT = null; isDecora(); isBadge(); }, 40); });
+function isBadge() {
+  const b = document.querySelector('#menu [data-go="segnalazioni"]'); if (!b) return;
+  let s = b.querySelector(".isn");
+  if (!IS.aperte) { if (s) s.remove(); return; }
+  if (!s) { s = document.createElement("span"); s.className = "isn"; b.appendChild(s); }
+  s.textContent = IS.aperte; s.setAttribute("aria-label", IS.aperte + " aperte");
+}
+/* finestra: spiegazione e segnalazione */
+function isDlg() {
+  let d = $("is-dlg"); if (d) return d;
+  d = document.createElement("dialog"); d.id = "is-dlg"; d.setAttribute("aria-labelledby", "is-h");
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  document.body.appendChild(d); return d;
+}
+const IS_CTX = { k: null, card: null, titolo: "", valore: "" };
+function isApri(k, card) {
+  const I = IS_INFO[k]; if (!I) return;
+  const titolo = (card && isTitolo(card)) || I.t;
+  const testo = card ? card.innerText.replace(/^i$/m, "").replace(/\s+/g, " ").trim().slice(0, 400) : "";
+  Object.assign(IS_CTX, { k, card, titolo, valore: testo });
+  const pag = (VIEWS.find(v => v[0] === VIEW) || [, VIEW])[1];
+  const come = typeof I.c === "function" ? I.c() : I.c;
+  const d = isDlg();
+  d.innerHTML = `<div class="is-box"><div class="is-top"><div><div class="eyebrow c">${esc(pag)} · dati al ${dIt(D.generato)}</div><h2 id="is-h" class="disp">${esc(titolo)}</h2></div>
+      <button type="button" class="btn sm" data-is="chiudi" aria-label="Chiudi">Chiudi</button></div>
+    <h3 class="is-s">Come ragiona</h3><p class="is-p">${come}</p>
+    <h3 class="is-s">Da dove arrivano i numeri</h3><ul class="is-f">${I.f.map(f => { const x = IS_FONTI[f] ? IS_FONTI[f]() : [f, ""]; return `<li><strong>${esc(x[0])}</strong>: ${esc(x[1])}</li>`; }).join("")}</ul>
+    <div class="is-act"><button type="button" class="btn coral" data-is="form">Qualcosa non torna? Segnalalo</button></div>
+    <div id="is-form"></div></div>`;
+  if (!d.open) d.showModal();
+  d.querySelector('[data-is="chiudi"]').focus();
+}
+function isForm() {
+  const box = $("is-form"); if (!box) return;
+  box.innerHTML = `<form class="is-frm" id="is-frm"><h3 class="is-s">Segnala un errore</h3>
+    <p class="sub">Arriva a Roberto con la pagina, la card e i numeri che vedi adesso. Lo valutiamo e ti rispondiamo in Segnalazioni.</p>
+    <label class="fld"><span>Cosa non torna</span><textarea id="is-msg" rows="4" required minlength="3" maxlength="4000" placeholder="Es. qui risultano 12 bambini, ma il lunedì sono 14"></textarea></label>
+    <label class="fld"><span>Quale numero ti aspetteresti (se lo sai)</span><input id="is-att" type="text" maxlength="200"></label>
+    <div class="is-act"><button type="submit" class="btn is-pr">Invia la segnalazione</button><button type="button" class="btn" data-is="annulla">Annulla</button></div>
+    <p class="is-err" id="is-err" role="alert"></p></form>`;
+  $("is-msg").focus();
+}
+async function isInvia(e) {
+  e.preventDefault();
+  const msg = ($("is-msg").value || "").trim(), att = ($("is-att").value || "").trim(), err = $("is-err");
+  if (msg.length < 3) { err.textContent = "Scrivi cosa non torna."; return; }
+  const SB = window.YTSB; if (!SB) { err.textContent = "Non sei collegata al database: ricarica la pagina."; return; }
+  const bt = e.target.querySelector('button[type="submit"]'); bt.disabled = true; bt.textContent = "Invio…";
+  const r = await SB.from("segnalazioni").insert({
+    autore_nome: (window.YT_ME && window.YT_ME.nome) || null, pagina: VIEW, card_chiave: IS_CTX.k, card_titolo: IS_CTX.titolo,
+    valore_mostrato: IS_CTX.valore || null, messaggio: msg, valore_atteso: att || null, dati_al: D.generato
+  });
+  if (r.error) { bt.disabled = false; bt.textContent = "Invia la segnalazione"; err.textContent = "Non sono riuscito a inviarla: " + r.error.message + ". Riprova."; return; }
+  IS.lista = null; isConta();
+  $("is-form").innerHTML = `<p class="note n-ok">Segnalazione inviata. La trovi in <button type="button" class="lnk" data-is="vai">Segnalazioni</button>, con la risposta quando arriva.</p>`;
+  toast("Segnalazione inviata");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".isb"); if (b) { e.preventDefault(); e.stopPropagation(); const card = b.parentElement.classList.contains("isw") ? b.parentElement.querySelector(".card") : b.parentElement; isApri(b.dataset.isk, card); return; }
+  const a = e.target.closest("[data-is]"); if (!a) return;
+  const v = a.dataset.is, d = $("is-dlg");
+  if (v === "chiudi") d.close();
+  else if (v === "form") { isForm(); a.closest(".is-act").hidden = true; }
+  else if (v === "annulla") { $("is-form").innerHTML = ""; const x = d.querySelector(".is-act"); if (x) x.hidden = false; }
+  else if (v === "vai") { d.close(); go("segnalazioni"); }
+  else if (v === "generale") { isApriGenerale(); }
+}, true);
+document.addEventListener("submit", e => { if (e.target.id === "is-frm") isInvia(e); });
+function isApriGenerale() {
+  Object.assign(IS_CTX, { k: "generale", card: null, titolo: "Segnalazione generale", valore: "" });
+  const d = isDlg();
+  d.innerHTML = `<div class="is-box"><div class="is-top"><div><div class="eyebrow c">Segnalazioni · dati al ${dIt(D.generato)}</div><h2 id="is-h" class="disp">Nuova segnalazione</h2></div><button type="button" class="btn sm" data-is="chiudi">Chiudi</button></div>
+    <p class="sub">Per un errore che non riguarda una card precisa. Per una card, meglio la «i» sulla card: si porta dietro pagina e numeri.</p><div id="is-form"></div></div>`;
+  if (!d.open) d.showModal(); isForm();
+}
+/* pagina Segnalazioni */
+const IS_STATI = { aperta: ["c-warn", "Aperta"], in_valutazione: ["c-pet", "In valutazione"], risolta: ["c-ok", "Risolta"], scartata: ["c-mut", "Non è un errore"] };
+async function isConta() {
+  const SB = window.YTSB; if (!SB) return;
+  const r = await SB.from("segnalazioni").select("id", { count: "exact", head: true }).in("stato", ["aperta", "in_valutazione"]);
+  if (!r.error) { IS.aperte = r.count || 0; isBadge(); }
+}
+async function isCarica() {
+  const SB = window.YTSB; if (!SB || IS.carico) return;
+  IS.carico = true; IS.errore = null;
+  const r = await SB.from("segnalazioni").select("*").order("creato", { ascending: false });
+  IS.carico = false;
+  if (r.error) { IS.errore = r.error.message; IS.lista = []; } else IS.lista = r.data;
+  IS.aperte = IS.lista.filter(x => x.stato === "aperta" || x.stato === "in_valutazione").length;
+  if (VIEW === "segnalazioni") render(); else isBadge();
+}
+function vSegnalazioni() {
+  const admin = window.YT_ME && window.YT_ME.ruolo === "admin";
+  if (IS.lista === null) { isCarica(); }
+  const F = { aperte: x => x.stato === "aperta" || x.stato === "in_valutazione", risolte: x => x.stato === "risolta", scartate: x => x.stato === "scartata", tutte: () => true };
+  const L = (IS.lista || []).filter(F[IS.filtro]);
+  const n = k => (IS.lista || []).filter(F[k]).length;
+  const pag = k => (VIEWS.find(v => v[0] === k) || [, k])[1];
+  const quando = s => new Date(s).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) + ", " + new Date(s).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+  return head("Errori e dubbi sui numeri", "Segnalazioni", "Ogni card con numeri ha una «i»: spiega come è calcolata e da dove arrivano i dati, e da lì si segnala un errore. Qui ci sono tutte le segnalazioni, con lo stato e la risposta.",
+      `<button type="button" class="btn is-pr" data-is="generale">Nuova segnalazione</button>`)
+    + `<div class="ctl" style="margin-bottom:16px"><div class="segs" role="group" aria-label="Mostra">${[["aperte", "Aperte"], ["risolte", "Risolte"], ["scartate", "Non errori"], ["tutte", "Tutte"]].map(([k, l]) => `<button type="button" class="seg" data-a="isFiltro" data-v="${k}" aria-pressed="${IS.filtro === k}">${l} (${n(k)})</button>`).join("")}</div></div>`
+    + (IS.errore ? `<div class="note n-bad">Non riesco a leggere le segnalazioni: ${esc(IS.errore)}.</div>` : "")
+    + (IS.lista === null ? `<p class="t-mut">Carico le segnalazioni…</p>` : L.length ? L.map(x => { const st = IS_STATI[x.stato] || IS_STATI.aperta;
+      return `<article class="card pad is-t" style="margin-bottom:12px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${st[0]}">${st[1]}</span><span class="t-mut" style="font-size:12.5px">n. ${x.id} · ${esc(quando(x.creato))} · ${esc(x.autore_nome || "")}</span></div>
+          ${x.pagina && x.card_chiave !== "generale" ? `<button type="button" class="btn sm" data-go="${esc(x.pagina)}">Vai a ${esc(pag(x.pagina))}</button>` : ""}</div>
+        <h3 class="disp" style="font-size:18px;font-weight:600;margin-top:8px">${esc(pag(x.pagina))} › ${esc(x.card_titolo)}</h3>
+        <p style="margin-top:6px;white-space:pre-wrap">${esc(x.messaggio)}</p>
+        ${x.valore_atteso ? `<p class="sub" style="margin-top:6px">Si aspettava: <strong>${esc(x.valore_atteso)}</strong></p>` : ""}
+        ${x.valore_mostrato ? `<details style="margin-top:6px"><summary class="t-mut" style="font-size:12.5px;cursor:pointer">Cosa mostrava la card (dati al ${dIt(x.dati_al)})</summary><p class="sub" style="margin-top:4px">${esc(x.valore_mostrato)}</p></details>` : ""}
+        ${x.risposta ? `<div class="note n-pet" style="margin-top:10px"><strong>Risposta:</strong> ${esc(x.risposta)}</div>` : ""}
+        ${admin ? `<div class="ctl" style="margin-top:12px"><label class="fld"><span>Stato</span><select id="is-st-${x.id}">${Object.entries(IS_STATI).map(([k, [, l]]) => `<option value="${k}" ${x.stato === k ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+          <label class="fld" style="flex:1 1 260px"><span>Risposta</span><input id="is-ri-${x.id}" type="text" value="${esc(x.risposta || "")}" maxlength="2000"></label>
+          <button type="button" class="btn sm is-pr" data-a="isSalva" data-v="${x.id}">Salva</button></div>` : ""}
+      </article>`; }).join("") : `<div class="note n-ok">${IS.filtro === "aperte" ? "Nessuna segnalazione aperta." : "Nessuna segnalazione qui."}</div>`);
+}
+Object.assign(ACT, {
+  isFiltro: v => { IS.filtro = v; render(); },
+  isSalva: async v => {
+    const SB = window.YTSB; const st = $("is-st-" + v).value, ri = ($("is-ri-" + v).value || "").trim();
+    const r = await SB.from("segnalazioni").update({ stato: st, risposta: ri || null }).eq("id", +v);
+    if (r.error) { toast("Non sono riuscito a salvare: " + r.error.message); return; }
+    toast("Segnalazione aggiornata"); IS.lista = null; render();
+  }
+});
+(function isAvvio() {
+  const st = document.createElement("style");
+  st.textContent = `.has-i{position:relative}.has-i>:first-child{padding-right:34px}.has-i:has(> .x-card)>:first-child{padding-right:68px}
+  .isw{position:relative;display:flex;min-width:0}.isw>.card{flex:1;min-width:0;padding-right:44px}
+  .isb{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #D3DCDD;background:#fff;color:var(--petrol-dk);font:italic 700 14px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
+  .isb::after{content:"";position:absolute;inset:-7px}
+  .isb:hover{background:var(--petrol-soft);border-color:var(--petrol)}.isb:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+  .isb.isb-x{right:44px}.dark .isb{background:transparent;color:#fff;border-color:#5C7378}
+  .isn{margin-left:auto;background:var(--coral);color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;min-width:22px;padding:2px 7px;text-align:center}
+  #is-dlg{border:0;border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(44,60,65,.3)}
+  #is-dlg::backdrop{background:rgba(44,60,65,.45)}
+  .is-box{padding:22px 22px 24px;overflow:auto;max-height:calc(100dvh - 32px)}
+  .is-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  #is-h{font-size:22px;font-weight:600;line-height:1.25;margin-top:4px}
+  .is-s{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 0 6px}
+  .is-p{font-size:14.5px;line-height:1.6}.is-f{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.is-f li{margin-bottom:6px}
+  .is-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .is-frm{display:flex;flex-direction:column;gap:12px;margin-top:6px}.is-frm textarea{border:1px solid #D3DCDD;border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;resize:vertical}
+  .is-pr{background:var(--petrol);border-color:var(--petrol);color:#fff}.is-pr:hover{background:var(--petrol-dk);color:#fff}
+  .is-frm .is-act{margin-top:2px}.is-err{color:var(--bad);font-size:13px;min-height:1em}`;
+  document.head.appendChild(st);
+  isObs.observe(document.body, { childList: true, subtree: true });
+  isConta();
+})();
 
 
 /* ============================================================ avvio */
