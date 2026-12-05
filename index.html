@@ -282,7 +282,7 @@ function defaults() {
     v: 4, personali: PERSONALI_BASE.slice(), sale, corsi, costi, insegnanti: insegnantiBase(D.costi_foglio),
     listino: clone(D.listino_storico), promo: clone(D.promo_storico || {}),
     individuali: {}, extra: { "Gravidanza castellina": 0, "Senior guild": 0 }, azioni: clone(D.azioni_base || []),
-    par: { credito: 11, tariffa: 20, fraFisso: 800, fraVar: 20, mesiAttivi: 9, saldo: 22574, quotaDopo: 30, individuale: 54, oreGestGiorno: 3, giorniGest: 5 }
+    par: { credito: 11, tariffa: 20, fraFisso: 800, fraVar: 20, mesiAttivi: 9, saldo: 22574, quotaDopo: 30, individuale: 54, oreGestGiorno: 3, giorniGest: 5, tessera: 20 }
   };
 }
 let S = defaults();
@@ -583,7 +583,7 @@ function render() {
   $("agg").textContent = TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
   $("menu").innerHTML = VIEWS.map(([k, l, ic]) =>
     (GRUPPI[k] !== undefined ? `<div class="grp">${GRUPPI[k]}</div>` : "") + `<button class="nav" type="button" data-go="${k}" ${VIEW === k ? 'aria-current="page"' : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
-  const fn = { oggi: vOggi, andamento: vAndamento, incassi: vIncassi, pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
+  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
   $("main").innerHTML = (PROVA ? `<div class="note n-warn" style="margin-bottom:16px"><strong>Versione di prova.</strong> Puoi cambiare impostazioni, importi e contatti per provare: restano solo su questo dispositivo. La versione condivisa è quella con il tuo accesso.</div>` : "") + fn();
   after[VIEW] && after[VIEW]();
   // su telefono la voce aperta resta visibile nella barra del menu
@@ -1605,7 +1605,7 @@ function vImpostazioni() {
     const P = [["credito", "Valore di una lezione", "€", "Quanto incassa l'associazione per ogni lezione erogata. Serve a calcolare la resa di ogni corso."],
       ["tariffa", "Compenso di chi non è in elenco", "€ a lezione", "Per un'insegnante non ancora inserita in Insegnanti."], ["individuale", "Prezzo di partenza di un'individuale", "€", "Se l'importo della singola individuale non è scritto. 0 = non contarla."],
       ["mesiAttivi", "Mesi di attività", "mesi", "Da settembre a maggio sono 9."], ["oreGestGiorno", "Ore di gestione di Francesca al giorno", "ore", "Tutto il lavoro fuori dalla sala: messaggi, iscrizioni, social, fatturazione, preparazione, riunioni, scuole. Si contano tutte le settimane tranne agosto."], ["giorniGest", "Giorni di gestione a settimana", "giorni", "Con 3 ore per 5 giorni sono 15 ore a settimana."],
-      ["quotaDopo", "Quota doposcuola", "€ al mese", "Per bambino."], ["saldo", "Saldo di cassa di partenza", "€", "Somma dei conti oggi, da Sibill. Serve alla previsione."]];
+      ["quotaDopo", "Quota doposcuola", "€ al mese", "Per bambino."], ["tessera", "Tessera annuale adulti", "€ all'anno", "Si rinnova a gennaio, in contanti o dal sito. Per i bambini del doposcuola è compresa nella prima quota."], ["saldo", "Saldo di cassa di partenza", "€", "Somma dei conti oggi, da Sibill. Serve alla previsione."]];
     body = `<div class="grid g3">${P.map(([k, l, u, h]) => `<label class="card pad fld" for="par-${k}"><span>${l}</span><div style="display:flex;align-items:center;gap:8px"><input id="par-${k}" type="number" min="0" step="1" value="${S.par[k]}" data-c="par" data-k="${k}" ${dis} style="flex:1"><span class="t-mut" style="font-size:12.5px;white-space:nowrap">${u}</span></div><span style="font-weight:400;letter-spacing:0">${h}</span></label>`).join("")}</div>
       <label class="card pad fld" for="par-pers" style="margin-top:14px"><span>Parole che indicano un impegno personale</span><input id="par-pers" type="text" value="${esc((S.personali || []).join(", "))}" data-c="personali" ${dis}><span style="font-weight:400;letter-spacing:0">Gli eventi dei calendari che contengono una di queste parole restano fuori da ore di lavoro e compensi. Separale con una virgola.</span></label>`;
   } else if (t === "listino") {
@@ -2857,6 +2857,8 @@ const IS_INFO = {
   "inc.parziale": { t: "Pagato in parte", f: ["bk", "sib", "listino"], c: "Acquisti con un pagamento trovato più basso del listino della stagione (si prende il prezzo più basso tra listino e promozione). Può essere una rata, uno sconto concordato o un bonifico per altro. Il numero grande esclude quelli già segnati." },
   "inc.debiti": { t: "Lezioni senza crediti", f: ["bk", "fatti"], c: "Persone con la colonna «Debito» maggiore di zero nelle anagrafiche di BookyWay: hanno prenotato più lezioni dei crediti che avevano. Esclude chi è già segnato «Ha pagato»." },
   "inc.rinnovi": { t: "Da rinnovare", f: ["bk", "fatti"], c: "Persone che vengono in sala e hanno 2 lezioni o meno, oppure il pacchetto che scade nei prossimi 30 giorni. Esclude chi è già segnato «Ha rinnovato»." },
+  "inc.tessere": { t: "Tessere pagate", f: ["bk", "fatti", "imp"], c: () => `Persone che vengono in sala o hanno lezioni da usare in BookyWay: sono quelle che devono rinnovare la tessera annuale a gennaio. «Pagate» conta chi è segnata «Tessera pagata» in questa pagina. La tessera si paga in contanti o dal sito e non arriva ancora in automatico nel cruscotto. Importo: ${eur(S.par.tessera || 0)} (Impostazioni › Parametri).` },
+  "inc.bimbisoci": { t: "Bambini soci", f: ["dop", "fatti"], c: "Per i bambini del doposcuola la tessera è compresa nella prima quota dell'anno. Conta i bambini con almeno una quota pagata (verde nel registro o segnata «Ha pagato»), sul totale dei bambini iscritti nell'anno." },
   "pag.incassato": { t: "Incassato", f: ["bk", "sib", "dop", "fatti", "listino"], c: "Somma di quello che è entrato, con i filtri scelti sotto.<br>Abbonamenti pagati con bonifico: l'importo trovato in banca.<br>Carta online e quelli segnati a mano da Francesca: il prezzo di listino, perché Stripe versa in banca a blocchi e non persona per persona.<br>Doposcuola: le quote verdi nel registro o segnate «Ha pagato».<br>Eventi e altro: le altre entrate in banca con un nome, di questa stagione." },
   "pag.da": { t: "Non trovato o da incassare", f: ["bk", "sib", "dop", "listino"], c: "Per ogni riga non pagata: quanto era dovuto meno quanto è arrivato. Abbonamenti senza pagamento trovato (al prezzo di listino), differenze di chi ha pagato in parte, quote del doposcuola fino al mese in corso non ancora pagate." },
   "pag.persone": { t: "Persone che hanno pagato", f: ["bk", "sib", "dop"], c: "Persone diverse, adulti e bambini, con almeno un pagamento registrato nelle righe filtrate. Gli incassi anonimi (POS senza nome) non si contano." },
@@ -2924,7 +2926,7 @@ const IS_REGOLE = [
   ["andamento", /^Presenze in sala/, "an.pres"], ["andamento", /^Persone diverse/, "an.ps"], ["andamento", /^Persone alla prima/, "an.nuove"], ["andamento", /^Acquisti/, "an.acq"],
   ["andamento", /^Entrate/, "an.ent"], ["andamento", /^Uscite/, "an.usc"], ["andamento", /^Post pubblicati/, "an.post"], ["andamento", /^Visualizzazioni dei post/, "an.viste"],
   ["andamento", /^Visualizzazioni$/, "an.igviste"], ["andamento", /^Interazioni/, "an.iginter"], ["andamento", /^Account che/, "an.igacc"], ["andamento", /^Ultimi 90/, "an.ig90"],
-  ["incassi", /^Hanno pagato/, "inc.pagati"], ["incassi", /^Pagamento non trovato/, "inc.nontrovato"], ["incassi", /^Pagato in parte/, "inc.parziale"], ["incassi", /^Lezioni senza crediti/, "inc.debiti"], ["incassi", /^Da rinnovare/, "inc.rinnovi"],
+  ["incassi", /^Hanno pagato/, "inc.pagati"], ["incassi", /^Pagamento non trovato/, "inc.nontrovato"], ["incassi", /^Pagato in parte/, "inc.parziale"], ["incassi", /^Lezioni senza crediti/, "inc.debiti"], ["incassi", /^Da rinnovare/, "inc.rinnovi"], ["incassi", /^Tessere .* pagate/, "inc.tessere"], ["incassi", /^Bambini soci/, "inc.bimbisoci"],
   ["pagamenti", /^Incassato/, "pag.incassato"], ["pagamenti", /^Non trovato/, "pag.da"], ["pagamenti", /^Persone che/, "pag.persone"], ["pagamenti", /^Abbonamenti/, "pag.abb"], ["pagamenti", /^Doposcuola/, "pag.dop"], ["pagamenti", /^Eventi e altro/, "pag.eve"], ["pagamenti", /^Mese per mese/, "pag.mesi"],
   ["pagamenti", c => !!c.querySelector(":scope > .grp-h"), "pag.gruppo"],
   ["doposcuola", /^Bambini iscritti/, "dop.bambini"], ["doposcuola", /^Quote di /, "dop.quote"], ["doposcuola", /^Compensi di /, "dop.comp"], ["doposcuola", /^Margine diretto/, "dop.margine"],
@@ -3384,6 +3386,31 @@ const rvObs = new MutationObserver(() => { if (rvT) return; rvT = setTimeout(() 
   rvObs.observe(document.body, { childList: true, subtree: true });
   rvCarica();
 })();
+/* ============================================================ TESSERE ANNUALI (quote associative)
+   Adulti: tessera a parte, si rinnova a gennaio, importo in Impostazioni › Parametri (oggi 20 €), in contanti o dal sito.
+   Bambini del doposcuola: compresa nella prima quota dell'anno (risposte di Francesca del 05/12/2026). */
+function tesAnno() { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); }
+function tessereHTML() {
+  const anno = tesAnno(), imp = +S.par.tessera || 0;
+  const L = D.persone.filter(p => statoP(p) !== "persa").sort((a, b) => a.nome.localeCompare(b.nome, "it"));
+  const k = p => "tess:" + anno + ":" + p.id;
+  const pag = L.filter(p => FATTI[k(p)]);
+  const B = rvBambini();
+  const soci = B.filter(b => b.isc.some(i => Object.keys(i.mesi).some(m => i.mesi[m] && i.mesi[m].pagato || FATTI["dpag:" + i.att + ":" + i.key + ":" + m])));
+  const msg = p => `Ciao ${incNome(p.nome)}, a gennaio si rinnova la tessera annuale di Yoga Tribe per il ${anno}: ${eur(imp)}. Puoi pagarla in sala in contanti o dal sito. Grazie!\nFrancesca, Yoga Tribe`;
+  return `<div class="sec"><div class="sec-h"><div><h2 class="s">Tessere ${anno}</h2><p class="sub">La tessera annuale degli adulti è a parte: ${eur(imp)}, si rinnova a gennaio, in contanti o dal sito. Qui ci sono le persone che vengono in sala o hanno lezioni da usare. Quando una persona paga, premi «Tessera pagata». Per i bambini del doposcuola la tessera è compresa nella prima quota dell'anno.</p></div></div>
+    <div class="grid g4" style="margin-bottom:14px">
+      ${kpi("Tessere " + anno + " pagate", fmt(pag.length) + " su " + fmt(L.length), `incassati ${eur(pag.length * imp)} su ${eur(L.length * imp)} attesi`, pag.length < L.length ? "t-warn" : "t-ok")}
+      ${kpi("Bambini soci", fmt(soci.length) + " su " + fmt(B.length), "con la prima quota pagata, che comprende la tessera")}
+    </div>
+    <div class="tbox"><table><thead><tr><th>Nome</th><th>Situazione</th><th>Stato</th><th>Azioni</th></tr></thead><tbody>
+    ${L.map(p => { const id = "tmsg" + p.id; const f = FATTI[k(p)];
+      return `<tr${f ? ' style="opacity:.55"' : ""}><td><button type="button" class="lnk" data-rv="rvPersona" data-v="${p.id}"><strong>${esc(p.nome)}</strong></button></td><td>${STATI[statoP(p)][1]}</td>
+        <td>${f ? `<span class="chip c-ok">Pagata ${esc(dIt(f))}</span>` : `<span class="chip c-mut">Da pagare</span>`}</td>
+        <td style="white-space:nowrap"><div class="ctl" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" type="button" data-a="incCopia" data-v="${id}">Copia messaggio</button><button class="btn sm is-pr" type="button" data-a="fatto" data-v="${esc(k(p))}">${f ? "Annulla" : "Tessera pagata"}</button></div>
+        <textarea id="${id}" class="sr" aria-hidden="true" tabindex="-1">${esc(msg(p))}</textarea></td></tr>`; }).join("")}
+    </tbody></table></div></div>`;
+}
 
 
 /* ============================================================ avvio */
@@ -3491,6 +3518,14 @@ window.go = go;
 <script>
 (function () {
   "use strict";
+  // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
+  window.YT_BUILD = "2026-12-05T12:47:51";
+  try {
+    if (/^https?:/.test(location.protocol)) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
+      if (m && m[1] !== window.YT_BUILD && sessionStorage.getItem("yt-ricaricata") !== m[1]) { sessionStorage.setItem("yt-ricaricata", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
+    }).catch(function () { });
+  } catch (e) { }
   var SUPA_URL = "https://tyywzcwlekkekrunyxzo.supabase.co";
   var SUPA_KEY = "sb_publishable_ylJ5BZITspb8ZViJiN08Ag_j0pytYkX";
   var hashTipo = (location.hash.match(/type=([a-z]+)/) || [])[1] || "";
