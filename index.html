@@ -3069,7 +3069,8 @@ function vSegnalazioni() {
   const quando = s => new Date(s).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) + ", " + new Date(s).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
   return head("Errori e dubbi sui numeri", "Segnalazioni", "Ogni card con numeri ha una «i»: spiega come è calcolata e da dove arrivano i dati, e da lì si segnala un errore. Qui ci sono tutte le segnalazioni, con lo stato e la risposta.",
       `<button type="button" class="btn is-pr" data-is="generale">Nuova segnalazione</button>`)
-    + `<div class="ctl" style="margin-bottom:16px"><div class="segs" role="group" aria-label="Mostra">${[["aperte", "Aperte"], ["risolte", "Risolte"], ["scartate", "Non errori"], ["tutte", "Tutte"]].map(([k, l]) => `<button type="button" class="seg" data-a="isFiltro" data-v="${k}" aria-pressed="${IS.filtro === k}">${l} (${n(k)})</button>`).join("")}</div></div>`
+    + rvDomandeHTML()
+    + `<h2 class="s" style="margin:8px 0 12px">Segnalazioni sui numeri</h2><div class="ctl" style="margin-bottom:16px"><div class="segs" role="group" aria-label="Mostra">${[["aperte", "Aperte"], ["risolte", "Risolte"], ["scartate", "Non errori"], ["tutte", "Tutte"]].map(([k, l]) => `<button type="button" class="seg" data-a="isFiltro" data-v="${k}" aria-pressed="${IS.filtro === k}">${l} (${n(k)})</button>`).join("")}</div></div>`
     + (IS.errore ? `<div class="note n-bad">Non riesco a leggere le segnalazioni: ${esc(IS.errore)}.</div>` : "")
     + (IS.lista === null ? `<p class="t-mut">Carico le segnalazioni…</p>` : L.length ? L.map(x => { const st = IS_STATI[x.stato] || IS_STATI.aperta;
       return `<article class="card pad is-t" style="margin-bottom:12px">
@@ -3112,11 +3113,276 @@ Object.assign(ACT, {
   .is-p{font-size:14.5px;line-height:1.6}.is-f{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.is-f li{margin-bottom:6px}
   .is-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
   .is-frm{display:flex;flex-direction:column;gap:12px;margin-top:6px}.is-frm textarea{border:1px solid #D3DCDD;border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;resize:vertical}
-  .is-pr{background:var(--petrol);border-color:var(--petrol);color:#fff}.is-pr:hover{background:var(--petrol-dk);color:#fff}
+  .btn.is-pr{background:var(--petrol);border-color:var(--petrol);color:#fff}.btn.is-pr:hover{background:var(--petrol-dk);color:#fff}
   .is-frm .is-act{margin-top:2px}.is-err{color:var(--bad);font-size:13px;min-height:1em}`;
   document.head.appendChild(st);
   isObs.observe(document.body, { childList: true, subtree: true });
   isConta();
+})();
+
+
+/* ============================================================ RICERCA, STORIA DELLE PERSONE, CARD NASCOSTE, DOMANDE
+   - barra di ricerca in cima a ogni pagina: persone, bambini del doposcuola, corsi, insegnanti, pagine
+   - la storia completa di una persona si apre in una finestra
+   - ogni tabella lunga ha il suo campo «Cerca»
+   - ogni card si può nascondere (uguale per Roberto e Francesca) e rimostrare
+   - le domande per Francesca compaiono in cima e si rispondono lì */
+const RV = { q: "", nascoste: [], mostraNascoste: false, anag: {}, domande: [], domApri: false };
+const rvNorm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+async function rvCarica() {
+  try {
+    if (DB) {
+      const [v, a] = await Promise.all([DB.doc("impostazioni/vista").get(), DB.doc("anagrafica/persone").get()]);
+      if (v.exists && Array.isArray((v.data() || {}).nascoste)) RV.nascoste = v.data().nascoste;
+      if (a.exists && (a.data() || {}).lista) RV.anag = a.data().lista;
+    }
+  } catch (e) { }
+  rvDomande(); rvApplica();
+}
+async function rvDomande() {
+  const SB = window.YTSB; if (!SB) return;
+  const r = await SB.from("domande").select("*").order("creato", { ascending: true });
+  if (!r.error) { RV.domande = r.data || []; rvBanner(); if (VIEW === "segnalazioni") render(); }
+}
+/* ---------- persone e bambini cercabili */
+function rvBambini() {
+  const R = D.dop; if (!R) return [];
+  const m = new Map();
+  R.iscrizioni.forEach(i => { const b = m.get(i.key) || { key: i.key, nome: dopNome(i.nome), isc: [] }; b.isc.push(i); m.set(i.key, b); });
+  return [...m.values()];
+}
+function rvRisultati(q) {
+  const n = rvNorm(q); if (n.length < 2) return [];
+  const has = t => rvNorm(t).includes(n);
+  const out = [];
+  D.persone.filter(p => has(p.nome)).slice(0, 8).forEach(p => out.push({ t: "Persona", l: p.nome, d: `${STATI[statoP(p)][1]} · ${p.crediti} lezioni da usare`, a: "rvPersona", v: p.id }));
+  rvBambini().filter(b => has(b.nome) || b.isc.some(i => has((dopAtt(i.att) || {}).scuola))).slice(0, 8).forEach(b => out.push({ t: "Bambino", l: b.nome, d: b.isc.map(i => dopGG[dopAtt(i.att).gg] + " · " + dopAtt(i.att).scuola).join(", "), a: "rvBimbo", v: b.key }));
+  (S.corsi || []).filter(c => has(c.disciplina + " yoga " + c.sala + " " + GG[c.gg] + " " + c.insegnante)).slice(0, 6).forEach(c => out.push({ t: "Corso", l: `${c.disciplina} Yoga · ${GG[c.gg]} ${c.ora}`, d: `${c.sala} · ${c.insegnante}`, a: "rvCorso", v: c.id }));
+  ((window.YT_TAB || {}).attivita || []).filter(a => a.tipo !== "corso" && has(a.nome + " " + (a.scuola || "") + " " + (a.note || ""))).slice(0, 6).forEach(a => out.push({ t: "Attività", l: a.nome, d: [a.tipo, a.attiva ? "attiva" : "non attiva"].join(" · "), a: "rvAtt", v: a.id }));
+  (S.insegnanti || []).filter(i => has(i.nome)).slice(0, 5).forEach(i => out.push({ t: "Insegnante", l: i.nome, d: i.ruolo || "", a: "rvIns", v: i.nome }));
+  VIEWS.filter(v => has(v[1])).forEach(v => out.push({ t: "Pagina", l: v[1], d: "apri la pagina", a: "rvPag", v: v[0] }));
+  return out.slice(0, 24);
+}
+function rvBarra() {
+  const main = $("main"); if (!main || $("rv-bar")) return;
+  const w = document.createElement("div"); w.id = "rv-bar"; w.className = "rv-bar";
+  w.innerHTML = `<div class="rv-box"><label for="rv-q" class="sr">Cerca nel cruscotto</label>
+    <input id="rv-q" type="search" autocomplete="off" placeholder="Cerca una persona, un bambino, un corso, un'insegnante…" value="${esc(RV.q)}" aria-controls="rv-res" aria-expanded="false">
+    <div id="rv-res" class="rv-res" role="listbox" hidden></div></div><div id="rv-dom"></div><div id="rv-nasc"></div>`;
+  main.prepend(w);
+  rvBanner(); rvBarraNascoste();
+}
+function rvMostraRis() {
+  const box = $("rv-res"), inp = $("rv-q"); if (!box) return;
+  const L = rvRisultati(RV.q);
+  if (!RV.q || RV.q.length < 2) { box.hidden = true; inp.setAttribute("aria-expanded", "false"); return; }
+  box.innerHTML = L.length ? L.map((x, i) => `<button type="button" class="rv-it" role="option" data-rv="${x.a}" data-v="${esc(x.v)}"><span class="chip c-mut">${x.t}</span><span><strong>${esc(x.l)}</strong><br><span class="t-mut">${esc(x.d)}</span></span></button>`).join("") : `<p class="t-mut" style="padding:12px">Nessun risultato per «${esc(RV.q)}».</p>`;
+  box.hidden = false; inp.setAttribute("aria-expanded", "true");
+}
+document.addEventListener("input", e => { if (e.target.id === "rv-q") { RV.q = e.target.value; rvMostraRis(); } if (e.target.classList && e.target.classList.contains("rv-tq")) rvFiltra(e.target); });
+document.addEventListener("keydown", e => {
+  if (e.target.id === "rv-q" && e.key === "Escape") { RV.q = ""; e.target.value = ""; rvMostraRis(); }
+  if (e.target.id === "rv-q" && e.key === "Enter") { const f = document.querySelector("#rv-res .rv-it"); if (f) f.click(); }
+});
+document.addEventListener("click", e => {
+  const it = e.target.closest("[data-rv]"); if (it) { e.preventDefault(); rvApri(it.dataset.rv, it.dataset.v); return; }
+  if (!e.target.closest("#rv-bar")) { const b = $("rv-res"); if (b) b.hidden = true; }
+}, true);
+function rvApri(a, v) {
+  const box = $("rv-res"); if (box) box.hidden = true;
+  if (a === "rvPersona") rvStoriaPersona(D.persone.find(p => String(p.id) === String(v)));
+  else if (a === "rvBimbo") rvStoriaBimbo(v);
+  else if (a === "rvCorso") { go("settimana"); ACT.setSel(v); }
+  else if (a === "rvAtt") { const x = ((window.YT_TAB || {}).attivita || []).find(y => String(y.id) === String(v)); if (x && x.tipo === "doposcuola") go("doposcuola"); else { go("attivita"); if (ACT.attEdit) ACT.attEdit(String(v)); } }
+  else if (a === "rvIns") { UI.comp.open = v; go("compensi"); }
+  else if (a === "rvPag") go(v);
+  else if (a === "rvSchedaP") { const d = $("rv-dlg"); if (d) d.close(); ACT.apriPersona(v); }
+  else if (a === "rvChiudi") { const d = $("rv-dlg"); if (d) d.close(); }
+  else if (a === "rvAnagSalva") rvAnagSalva(v);
+  else if (a === "rvDomApri") { RV.domApri = !RV.domApri; rvBanner(); }
+  else if (a === "rvDomInvia") rvDomInvia(v);
+  else if (a === "rvMostraNasc") { RV.mostraNascoste = !RV.mostraNascoste; rvApplica(); rvBarraNascoste(); }
+  else if (a === "rvNascondi") rvNascondi(v, true);
+  else if (a === "rvRimetti") rvNascondi(v, false);
+}
+/* ---------- finestra con la storia completa */
+function rvDlg() {
+  let d = $("rv-dlg"); if (d) return d;
+  d = document.createElement("dialog"); d.id = "rv-dlg"; d.setAttribute("aria-labelledby", "rv-h");
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  document.body.appendChild(d); return d;
+}
+function rvAnagHTML(chiave) {
+  const a = RV.anag[chiave] || {};
+  return `<h3 class="is-s">Dati e note</h3><div class="rv-anag">
+    <label class="fld"><span>Telefono</span><input id="rv-tel" type="tel" value="${esc(a.tel || "")}" maxlength="40"></label>
+    <label class="fld"><span>Email</span><input id="rv-mail" type="email" value="${esc(a.email || "")}" maxlength="120"></label>
+    <label class="fld" style="grid-column:1/-1"><span>Note</span><textarea id="rv-note" rows="3" maxlength="2000">${esc(a.note || "")}</textarea></label></div>
+    <div class="is-act"><button type="button" class="btn sm is-pr" data-rv="rvAnagSalva" data-v="${esc(chiave)}">Salva dati e note</button>${a.agg ? `<span class="t-mut" style="font-size:12px;align-self:center">modificato il ${dIt(a.agg.slice(0, 10))}${a.chi ? " da " + esc(a.chi) : ""}</span>` : ""}</div>`;
+}
+async function rvAnagSalva(chiave) {
+  const x = { tel: $("rv-tel").value.trim(), email: $("rv-mail").value.trim(), note: $("rv-note").value.trim(), agg: new Date().toISOString(), chi: (window.YT_ME || {}).nome || "" };
+  RV.anag[chiave] = x;
+  try { await DB.doc("anagrafica/persone").set({ lista: RV.anag }); toast("Dati salvati"); } catch (e) { toast("Non sono riuscito a salvare: " + (e.code || "errore")); }
+}
+function rvStoriaPersona(p) {
+  if (!p) return;
+  const I = INC();
+  const pag = I.pagamenti.filter(x => x.pid === p.id), deb = I.debiti.filter(x => x.pid === p.id || x.nome === p.nome), rin = I.rinnovi.filter(x => x.pid === p.id || x.nome === p.nome);
+  const statoPag = x => FATTI[x.key] ? "pagato, segnato a mano" : x.stato === "banca" ? "pagato con bonifico" : x.stato === "online" ? "pagato con carta online" : x.stato === "parziale" ? "pagato in parte" : "pagamento non trovato";
+  const acq = D.acquisti.filter(a => a.pid === p.id);
+  const d = rvDlg();
+  d.innerHTML = `<div class="is-box"><div class="is-top"><div><div class="eyebrow c">Persona · dati al ${dIt(D.generato)}</div><h2 id="rv-h" class="disp">${esc(p.nome)}</h2>
+      <p class="sub"><span class="chip ${STATI[statoP(p)][0]}">${STATI[statoP(p)][1]}</span> ${p.trend && TREND[p.trend] ? `<span class="chip ${TREND[p.trend][0]}">${TREND[p.trend][1]}</span>` : ""}</p></div>
+      <button type="button" class="btn sm" data-rv="rvChiudi">Chiudi</button></div>
+    <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px">
+      ${[["Da usare", p.crediti], ["Presenze", p.presenze], ["Acquisti", p.acquisti], ["Ultima volta", p.ultima_presenza ? dIt(p.ultima_presenza) : "—"]].map(([l, v]) => `<div class="rv-k"><span>${l}</span><strong class="num">${v}</strong></div>`).join("")}</div>
+    <h3 class="is-s">Lezioni al mese</h3>${graficoPersona(p)}
+    <h3 class="is-s">Il percorso</h3>${percorsoHTML(p).replace(/<button[^>]*replay[^>]*>.*?<\/button>/, "")}
+    <h3 class="is-s">La storia</h3>${storiaHTML(p)}
+    <h3 class="is-s">Acquisti e pagamenti</h3>
+    ${acq.length ? `<div class="tbox"><table><thead><tr><th>Data</th><th>Prodotto</th><th class="r">Lezioni</th><th class="r">Prezzo</th></tr></thead><tbody>${acq.map(a => `<tr><td class="num">${dIt(a.data)}</td><td>${esc(a.prodotto)}<div class="t-mut" style="font-size:12px">${esc(a.sala || "")}</div></td><td class="r">${a.crediti}</td><td class="r">${eur(prezzo(a))}</td></tr>`).join("")}</tbody></table></div>` : `<p class="t-mut">Nessun acquisto registrato.</p>`}
+    ${pag.length ? `<ul class="is-f" style="margin-top:10px">${pag.map(x => `<li>${esc(x.prodotto)} del ${dIt(x.data)}: <strong>${statoPag(x)}</strong>${x.mov && x.mov.totale ? ` (${eur(x.mov.totale)})` : ""}</li>`).join("")}</ul>` : ""}
+    ${deb.length ? `<p class="note n-warn" style="margin-top:10px">Ha ${deb.map(x => x.lezioni).join(", ")} lezioni fatte senza crediti.</p>` : ""}
+    ${rin.length ? `<p class="note n-sand" style="margin-top:10px">Da rinnovare: ${rin.map(x => `${x.crediti} lezioni rimaste${x.scadenza ? ", scade il " + dIt(x.scadenza) : ""}`).join("; ")}.</p>` : ""}
+    ${rvAnagHTML("bk:" + p.id)}
+    <div class="is-act"><button type="button" class="btn" data-rv="rvSchedaP" data-v="${p.id}">Apri la scheda in Persone</button></div></div>`;
+  if (!d.open) d.showModal();
+}
+function rvStoriaBimbo(key) {
+  const b = rvBambini().find(x => x.key === key); if (!b) return;
+  const R = D.dop, mesi = R.mesi;
+  const doc = b.isc.some(i => i.doc) || !!FATTI["ddoc:" + key];
+  const d = rvDlg();
+  d.innerHTML = `<div class="is-box"><div class="is-top"><div><div class="eyebrow c">Doposcuola · registro letto il ${dIt(R.oggi)}</div><h2 id="rv-h" class="disp">${esc(b.nome)}</h2>
+      <p class="sub"><span class="chip ${doc ? "c-ok" : "c-warn"}">${doc ? "Documenti consegnati" : "Documenti da completare"}</span></p></div>
+      <button type="button" class="btn sm" data-rv="rvChiudi">Chiudi</button></div>
+    ${b.isc.map(i => { const a = dopAtt(i.att) || {}; const dov = mesi.filter(m => i.mesi[m]).reduce((t, m) => t + i.mesi[m].dovuto, 0), pg = mesi.filter(m => i.mesi[m] && dopPag(i, m)).reduce((t, m) => t + i.mesi[m].dovuto, 0);
+      return `<h3 class="is-s">${dopGG[a.gg]} · ${esc(a.scuola || "")} (${esc(a.collaboratrice || "")})</h3>
+      ${i.ritiro_dal ? `<p class="note n-warn">Ritirato: non paga più da ${dopCap(i.ritiro_dal)}.</p>` : ""}
+      <div class="tbox"><table><thead><tr><th>Mese</th><th class="r">Quota</th><th>Stato</th></tr></thead><tbody>${mesi.filter(m => i.mesi[m]).map(m => `<tr><td>${dopCap(m)}</td><td class="r">${eur(i.mesi[m].dovuto)}</td><td>${dopPag(i, m) ? `<span class="chip c-ok">pagata</span>` : `<span class="chip c-mut">non ancora</span>`}</td></tr>`).join("")}</tbody></table></div>
+      <p class="sub" style="margin-top:6px">Dovuto nell'anno: ${eur(dov)} · pagato finora: ${eur(pg)}</p>`; }).join("")}
+    ${rvAnagHTML("dop:" + key)}</div>`;
+  if (!d.open) d.showModal();
+}
+/* ---------- cerca dentro ogni tabella lunga */
+function rvTabelle() {
+  const main = $("main"); if (!main) return;
+  main.querySelectorAll(".tbox").forEach(t => {
+    if (t.dataset.rvq) return; t.dataset.rvq = "1";
+    const rows = t.querySelectorAll("tbody tr"); if (rows.length < 6) return;
+    const zona = t.closest(".card, section"); if (zona && zona.querySelector("input[type=search]:not(.rv-tq)")) return;
+    const inp = document.createElement("input"); inp.type = "search"; inp.className = "rv-tq"; inp.placeholder = "Cerca in questa tabella"; inp.setAttribute("aria-label", "Cerca in questa tabella");
+    t.parentNode.insertBefore(inp, t);
+  });
+}
+function rvFiltra(inp) {
+  const t = inp.nextElementSibling; if (!t) return;
+  const n = rvNorm(inp.value);
+  t.querySelectorAll("tbody tr").forEach(r => { r.hidden = !!n && !rvNorm(r.textContent).includes(n); });
+}
+/* ---------- card nascoste, uguali per tutti */
+const rvChiaveCard = c => VIEW + "|" + (isChiave(c) || isTitolo(c).replace(/\d+([.,]\d+)*/g, "#").replace(/\b(gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\b/gi, "mese").slice(0, 60));
+function rvCardX() {
+  const main = $("main"); if (!main || VIEW === "segnalazioni") return;
+  isDecora();
+  main.querySelectorAll(".card").forEach(c => {
+    if (c.dataset.rvx || c.parentElement.closest("#main .card") || c.closest("#rv-bar") || c.querySelector(":scope > .x-card")) return;
+    const k = rvChiaveCard(c); if (k.endsWith("|")) return;
+    c.dataset.rvx = k;
+    const host = c.parentElement.classList.contains("isw") ? c.parentElement : c;
+    const b = document.createElement("button"); b.type = "button"; b.className = "rvx" + (host.querySelector(":scope > .isb") ? " rvx-i" : ""); b.textContent = "×"; b.dataset.rv = "rvNascondi"; b.dataset.v = k; b.setAttribute("aria-label", "Nascondi questa card");
+    if (host === c) c.classList.add("has-i", "has-x"); else host.classList.add("has-x");
+    host.appendChild(b);
+  });
+  rvApplica();
+}
+function rvApplica() {
+  const main = $("main"); if (!main) return;
+  main.querySelectorAll("[data-rvx]").forEach(c => {
+    const host = c.parentElement.classList.contains("isw") ? c.parentElement : c;
+    const nasc = RV.nascoste.includes(c.dataset.rvx);
+    host.hidden = nasc && !RV.mostraNascoste; host.classList.toggle("rv-nasc", nasc && RV.mostraNascoste);
+    const b = host.querySelector(":scope > .rvx");
+    if (b) { b.dataset.rv = nasc ? "rvRimetti" : "rvNascondi"; b.textContent = nasc ? "↺" : "×"; b.setAttribute("aria-label", nasc ? "Mostra di nuovo questa card" : "Nascondi questa card"); }
+  });
+  rvBarraNascoste();
+}
+function rvBarraNascoste() {
+  const el = $("rv-nasc"); if (!el) return;
+  const n = RV.nascoste.filter(k => k.startsWith(VIEW + "|")).length;
+  el.innerHTML = n ? `<p class="rv-nb">${n === 1 ? "1 card nascosta" : n + " card nascoste"} in questa pagina · <button type="button" class="lnk" data-rv="rvMostraNasc">${RV.mostraNascoste ? "Nascondile di nuovo" : "Mostrale"}</button></p>` : "";
+}
+async function rvNascondi(k, si) {
+  const prima = RV.nascoste.slice();
+  RV.nascoste = si ? [...new Set([...RV.nascoste, k])] : RV.nascoste.filter(x => x !== k);
+  rvApplica();
+  try { await DB.doc("impostazioni/vista").set({ nascoste: RV.nascoste }); toast(si ? "Card nascosta per tutti e due. «Mostrale» in cima la fa ricomparire" : "Card di nuovo visibile"); }
+  catch (e) { RV.nascoste = prima; rvApplica(); toast("Non sono riuscito a salvare: " + (e.code || "errore")); }
+}
+/* ---------- domande per Francesca, in cima */
+function rvBanner() {
+  const el = $("rv-dom"); if (!el) return;
+  const aperte = RV.domande.filter(d => d.stato === "aperta");
+  if (!aperte.length) { el.innerHTML = ""; return; }
+  const per = (aperte[0].per || "Francesca");
+  el.innerHTML = `<div class="rv-db"><button type="button" class="rv-dh" data-rv="rvDomApri" aria-expanded="${RV.domApri}"><span class="isn" style="margin:0">${aperte.length}</span><strong>${aperte.length === 1 ? "Una domanda" : aperte.length + " domande"} per ${esc(per)}</strong><span class="t-mut">${RV.domApri ? "chiudi" : "rispondi qui"}</span></button>
+    ${RV.domApri ? aperte.map(d => `<div class="rv-dq"><div class="eyebrow">${esc(d.argomento || "")}</div><p style="margin:4px 0 8px">${esc(d.testo)}</p>
+      ${(d.opzioni || []).length ? `<div class="segs" role="group" aria-label="Risposte rapide">${d.opzioni.map(o => `<button type="button" class="seg" data-rvo="${d.id}" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join("")}</div>` : ""}
+      <label class="fld" style="margin-top:8px"><span>Risposta o dettagli</span><textarea id="rv-r-${d.id}" rows="2" maxlength="4000"></textarea></label>
+      <div class="is-act" style="margin-top:8px"><button type="button" class="btn sm is-pr" data-rv="rvDomInvia" data-v="${d.id}">Invia la risposta</button></div></div>`).join("") : ""}</div>`;
+}
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-rvo]"); if (!o) return;
+  o.parentElement.querySelectorAll("[data-rvo]").forEach(x => x.setAttribute("aria-pressed", String(x === o)));
+});
+async function rvDomInvia(id) {
+  const sc = document.querySelector(`[data-rvo="${id}"][aria-pressed="true"]`), t = ($("rv-r-" + id).value || "").trim();
+  const risp = [sc ? sc.dataset.o : "", t].filter(Boolean).join(" · ");
+  if (!risp) { toast("Scegli una risposta o scrivila"); return; }
+  const r = await window.YTSB.from("domande").update({ risposta: risp, risposto_da: (window.YT_ME || {}).nome || null, risposto_il: new Date().toISOString(), stato: "risposta" }).eq("id", +id);
+  if (r.error) { toast("Non sono riuscito a inviarla: " + r.error.message); return; }
+  toast("Risposta inviata, grazie!"); rvDomande();
+}
+function rvDomandeHTML() {
+  if (!RV.domande.length) return "";
+  const admin = window.YT_ME && window.YT_ME.ruolo === "admin";
+  const st = { aperta: ["c-warn", "In attesa di risposta"], risposta: ["c-ok", "Risposta arrivata"], chiusa: ["c-mut", "Chiusa"] };
+  return `<section class="sec"><div class="sec-h"><div><h2 class="s">Domande per Francesca</h2><p class="sub">Le vede in cima a ogni pagina finché non risponde. Le risposte arrivano qui.</p></div></div>
+    ${RV.domande.slice().reverse().map(d => `<article class="card pad is-t" style="margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${st[d.stato][0]}">${st[d.stato][1]}</span><span class="t-mut" style="font-size:12.5px">${esc(d.argomento || "")}</span></div>
+      <p style="margin-top:8px">${esc(d.testo)}</p>
+      ${d.risposta ? `<div class="note n-pet" style="margin-top:8px"><strong>${esc(d.risposto_da || "Risposta")}:</strong> ${esc(d.risposta)}${d.risposto_il ? ` <span class="t-mut">(${dIt(d.risposto_il.slice(0, 10))})</span>` : ""}</div>` : ""}
+      ${admin && d.stato !== "chiusa" ? `<div class="is-act" style="margin-top:8px">${d.stato === "risposta" ? `<button type="button" class="btn sm" data-a="rvDomStato" data-v="${d.id}|aperta">Richiedi di nuovo</button>` : ""}<button type="button" class="btn sm" data-a="rvDomStato" data-v="${d.id}|chiusa">Chiudi</button></div>` : ""}</article>`).join("")}</section>`;
+}
+Object.assign(ACT, { rvDomStato: async v => { const [id, s] = v.split("|"); const r = await window.YTSB.from("domande").update({ stato: s }).eq("id", +id); if (r.error) toast(r.error.message); else rvDomande(); } });
+/* ---------- avvio: tutto si aggancia dopo ogni disegno della pagina */
+let rvT = null;
+const rvObs = new MutationObserver(() => { if (rvT) return; rvT = setTimeout(() => { rvT = null; rvBarra(); rvTabelle(); rvCardX(); }, 60); });
+(function rvAvvio() {
+  const st = document.createElement("style");
+  st.textContent = `.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .rv-bar{margin:-8px 0 22px;display:flex;flex-direction:column;gap:10px}
+  .rv-box{position:relative;max-width:640px}
+  #rv-q{width:100%;min-height:46px;border:1px solid #D3DCDD;border-radius:12px;padding:10px 14px 10px 40px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235E6E72' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 13px center no-repeat}
+  .rv-res{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(44,60,65,.18);max-height:60vh;overflow:auto;z-index:20;padding:6px}
+  .rv-it{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--ink)}
+  .rv-it:hover,.rv-it:focus-visible{background:var(--petrol-soft)}.rv-it .chip{min-width:78px;justify-content:center}
+  .rv-tq{display:block;width:min(320px,100%);min-height:38px;border:1px solid #D3DCDD;border-radius:10px;padding:7px 11px;font:inherit;font-size:13.5px;margin:0 0 8px;background:#fff}
+  .rvx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #D3DCDD;background:#fff;color:var(--muted);font:600 17px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
+  .rvx::after{content:"";position:absolute;inset:-7px}.rvx:hover{background:var(--bad-soft);color:var(--bad)}.rvx.rvx-i{right:46px}
+  .has-x.has-i>:first-child,.has-x>:first-child{padding-right:70px}.isw.has-x>.card{padding-right:84px}
+  .dark .rvx{background:transparent;color:#fff;border-color:#5C7378}
+  .rv-nasc{opacity:.45}.rv-nb{font-size:13px;color:var(--muted)}
+  .rv-db{background:#FFF7F4;border:1px solid #F3C9BE;border-radius:14px;padding:10px 12px}
+  .rv-dh{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:36px}.rv-dh .t-mut{margin-left:auto;font-size:12.5px}
+  .rv-dq{border-top:1px solid #F3C9BE;margin-top:10px;padding-top:10px}.rv-dq textarea,.rv-anag textarea,.rv-anag input{border:1px solid #D3DCDD;border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
+  .rv-anag{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+  .rv-k{background:var(--soft);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;font-size:12px;color:var(--muted)}.rv-k strong{font-size:17px;color:var(--ink)}
+  #rv-dlg{border:0;border-radius:18px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(44,60,65,.3)}
+  #rv-dlg::backdrop{background:rgba(44,60,65,.45)}`;
+  document.head.appendChild(st);
+  rvObs.observe(document.body, { childList: true, subtree: true });
+  rvCarica();
 })();
 
 
