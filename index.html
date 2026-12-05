@@ -2224,7 +2224,7 @@ const dopGG = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì"];
 const dopCap = s => String(s).toLowerCase().replace(/(^|[\s'])\S/g, x => x.toUpperCase());
 const dopNome = s => { const t = String(s).trim().split(/\s+/); return dopCap(t[0]) + (t.length > 1 ? " " + t.slice(1).map(x => x[0].toUpperCase() + ".").join(" ") : ""); };
 const dopAttiva = (i, m) => i.mesi[m] && (!i.ritiro_dal || dopIdx(m) < dopIdx(i.ritiro_dal));
-const dopPag = (i, m) => (i.mesi[m] && i.mesi[m].pagato) || !!FATTI["dpag:" + i.att + ":" + i.key + ":" + m];
+const dopPag = (i, m) => (i.mesi[m] && (i.mesi[m].pagato || i.mesi[m].banca)) || !!FATTI["dpag:" + i.att + ":" + i.key + ":" + m];
 function dopAtt(id) { return DOP().attivita.find(a => a.id === id); }
 function vDoposcuola() {
   const R = DOP();
@@ -2292,7 +2292,9 @@ function vDoposcuola() {
     </div>`
     + `<div class="sec"><div class="sec-h"><div><h2 class="s">Le sei attività, ${dopCap(m)}</h2><p class="sub">Quote e compensi del mese scelto. Margine = quote dovute meno compenso della collaboratrice; copertura = quanto le quote superano il compenso.</p></div></div>
       <div class="tbox"><table><thead><tr><th>Giorno e scuola</th><th>Collaboratrice</th><th class="r">Iscritti</th><th class="r">Lezioni</th><th class="r">Quote</th><th class="r">Incassate</th><th class="r">Compenso</th><th class="r">Margine</th><th class="r">Sopra il costo</th></tr></thead><tbody>${righe}</tbody></table></div></div>`
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Quote da incassare</h2><p class="sub">Mesi fino a ${dopCap(corr)} con quota dovuta e cella non verde nel foglio. Il verde dice che è pagata, non quando: per questo qui non ci sono date di pagamento.</p></div></div>
+    + (() => { const B = I.flatMap(i => Object.keys(i.mesi).filter(x => i.mesi[x] && i.mesi[x].banca && !i.mesi[x].pagato && !FATTI["dpag:" + i.att + ":" + i.key + ":" + x]).map(x => ({ i, m: x, b: i.mesi[x].banca }))); if (!B.length) return ""; return `<div class="sec"><div class="sec-h"><div><h2 class="s">Pagate in banca, da segnare in verde nel registro</h2><p class="sub">${B.length} quote: il bonifico è arrivato con il nome del bambino, ma la cella nel foglio non è ancora verde. Il cruscotto le conta già come incassate. Dove il mese non era scritto nella causale è indicato «mese dedotto»: controllalo.</p></div></div>
+      <div class="tbox"><table><thead><tr><th>Bambino</th><th>Attività</th><th>Mese</th><th class="r">Quota</th><th>Bonifico</th></tr></thead><tbody>${B.map(({ i, m, b }) => `<tr><td>${esc(dopNome(i.nome))}</td><td>${dopGG[dopAtt(i.att).gg]} · ${esc(dopAtt(i.att).scuola || "")}</td><td>${dopCap(m)}</td><td class="r">${eur(i.mesi[m].dovuto)}</td><td>${dIt(b.d)} · ${eur(b.importo)} da ${esc(b.da)}${b.come === "mese dedotto" ? ' · <b>mese dedotto</b>' : ""}</td></tr>`).join("")}</tbody></table></div></div>`; })()
+    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Quote da incassare</h2><p class="sub">Mesi fino a ${dopCap(corr)} con quota dovuta, cella non verde nel foglio e nessun bonifico trovato in banca con il nome del bambino.</p></div></div>
       ${aperti.length ? `<div class="tbox"><table><thead><tr><th>Bambino</th><th>Attività</th><th>Mese</th><th class="r">Quota</th><th>Stato</th><th>Azioni</th></tr></thead><tbody>${aperti.map(rigaQ).join("")}</tbody></table></div>` : '<div class="note n-ok">Tutte le quote fino al mese in corso risultano pagate.</div>'}</div>`
     + `<div class="sec"><div class="sec-h"><div><h2 class="s">Documenti da completare</h2><p class="sub">Bambini iscritti senza la domanda di ammissione a socio e il modulo di iscrizione . Valgono come consegnati il modulo online «Domanda di ammissione a socio e Iscrizione» oppure il nome in rosa nel registro. Servono per la fatturazione.</p></div></div>
       ${senzaDoc.length ? `<div class="tbox"><table><thead><tr><th>Bambino</th><th>Attività</th><th>Azioni</th></tr></thead><tbody>${senzaDoc.map(b => `<tr><td><strong>${esc(dopNome(b.nome))}</strong></td><td>${I.filter(i => i.key === b.key && !i.ritiro_dal).map(i => dopGG[dopAtt(i.att).gg] + " · " + esc(dopAtt(i.att).scuola)).join("<br>")}</td><td><button class="btn sm main" type="button" data-a="fatto" data-v="${esc("ddoc:" + b.key)}">Documenti consegnati</button></td></tr>`).join("")}</tbody></table></div>` : '<div class="note n-ok">Documenti completi per tutti.</div>'}</div>`
@@ -2332,7 +2334,7 @@ function pagRighe() {
       const x = i.mesi[m]; if (!x || !x.dovuto) return;
       const k = meseIso(m, SN); if (k > oggiM) return;
       const pag = dopPag(i, m);
-      R.push({ nome: dopNome(i.nome), tipo: "dop", det: (att.scuola || "") + (att.gg !== undefined ? " · " + GG[att.gg].toLowerCase() : ""), data: k + "-01", mese: k, imp: pag ? x.dovuto : 0, dovuto: x.dovuto, stato: pag ? "pagato" : "da", come: pag ? (i.mesi[m].pagato ? "Registro" : "Segnato da Francesca") : "—", quota: true });
+      R.push({ nome: dopNome(i.nome), tipo: "dop", det: (att.scuola || "") + (att.gg !== undefined ? " · " + GG[att.gg].toLowerCase() : ""), data: k + "-01", mese: k, imp: pag ? x.dovuto : 0, dovuto: x.dovuto, stato: pag ? "pagato" : "da", come: pag ? (i.mesi[m].pagato ? "Registro" : i.mesi[m].banca ? "Bonifico (" + dIt(i.mesi[m].banca.d) + ")" : "Segnato da Francesca") : "—", quota: true });
     });
   });
   // 3. altri incassi in banca con un nome (eventi, lezioni conto terzi, liberalità)
@@ -2858,7 +2860,7 @@ const IS_INFO = {
   "inc.debiti": { t: "Lezioni senza crediti", f: ["bk", "fatti"], c: "Persone con la colonna «Debito» maggiore di zero nelle anagrafiche di BookyWay: hanno prenotato più lezioni dei crediti che avevano. Esclude chi è già segnato «Ha pagato»." },
   "inc.rinnovi": { t: "Da rinnovare", f: ["bk", "fatti"], c: "Persone che vengono in sala e hanno 2 lezioni o meno, oppure il pacchetto che scade nei prossimi 30 giorni. Esclude chi è già segnato «Ha rinnovato»." },
   "inc.tessere": { t: "Tessere pagate", f: ["bk", "fatti", "imp"], c: () => `Persone che vengono in sala o hanno lezioni da usare in BookyWay: sono quelle che devono rinnovare la tessera annuale a gennaio. «Pagate» conta chi è segnata «Tessera pagata» in questa pagina. La tessera si paga in contanti o dal sito e non arriva ancora in automatico nel cruscotto. Importo: ${eur(S.par.tessera || 0)} (Impostazioni › Parametri).` },
-  "inc.bimbisoci": { t: "Bambini soci", f: ["dop", "fatti"], c: "Per i bambini del doposcuola la tessera è compresa nella prima quota dell'anno. Conta i bambini con almeno una quota pagata (verde nel registro o segnata «Ha pagato»), sul totale dei bambini iscritti nell'anno." },
+  "inc.bimbisoci": { t: "Bambini soci", f: ["dop", "fatti"], c: "Per i bambini del doposcuola la tessera è compresa nella prima quota dell'anno. Conta i bambini con almeno una quota pagata (verde nel registro, bonifico trovato in banca o segnata «Ha pagato»), sul totale dei bambini iscritti nell'anno." },
   "pag.incassato": { t: "Incassato", f: ["bk", "sib", "dop", "fatti", "listino"], c: "Somma di quello che è entrato, con i filtri scelti sotto.<br>Abbonamenti pagati con bonifico: l'importo trovato in banca.<br>Carta online e quelli segnati a mano da Francesca: il prezzo di listino, perché Stripe versa in banca a blocchi e non persona per persona.<br>Doposcuola: le quote verdi nel registro o segnate «Ha pagato».<br>Eventi e altro: le altre entrate in banca con un nome, di questa stagione." },
   "pag.da": { t: "Non trovato o da incassare", f: ["bk", "sib", "dop", "listino"], c: "Per ogni riga non pagata: quanto era dovuto meno quanto è arrivato. Abbonamenti senza pagamento trovato (al prezzo di listino), differenze di chi ha pagato in parte, quote del doposcuola fino al mese in corso non ancora pagate." },
   "pag.persone": { t: "Persone che hanno pagato", f: ["bk", "sib", "dop"], c: "Persone diverse, adulti e bambini, con almeno un pagamento registrato nelle righe filtrate. Gli incassi anonimi (POS senza nome) non si contano." },
@@ -2868,10 +2870,10 @@ const IS_INFO = {
   "pag.mesi": { t: "Mese per mese", f: ["bk", "sib", "dop"], c: "Per ogni mese, in verde quello che è entrato e in corallo quello che manca. Il mese è quello del pagamento; per il doposcuola è il mese della quota. Il numero sopra la colonna è il totale, in migliaia di euro." },
   "pag.gruppo": { t: "Gruppo di pagamenti", f: ["bk", "sib", "dop"], c: "Totale del gruppo (mese, tipo, persona, modo o stato, secondo «Raggruppa per»): in verde l'incassato, in arancio quello ancora da incassare." },
   "dop.bambini": { t: "Bambini iscritti", f: ["dop"], c: "Bambini diversi con un'iscrizione attiva nel mese scelto, cioè non ritirati. Chi fa due giorni conta una volta qui e due volte nelle iscrizioni." },
-  "dop.quote": { t: "Quote del mese", f: ["dop", "fatti"], c: "Somma delle quote dovute nel mese da tutte le iscrizioni attive. Si conta chi è iscritto, non chi è presente: la quota è dovuta anche se il bambino salta una lezione. Incassate = quote verdi nel registro o segnate «Ha pagato»." },
+  "dop.quote": { t: "Quote del mese", f: ["dop", "fatti"], c: "Somma delle quote dovute nel mese da tutte le iscrizioni attive. Si conta chi è iscritto, non chi è presente: la quota è dovuta anche se il bambino salta una lezione. Incassate = quote verdi nel registro, trovate in banca (bonifico con nome del bambino) o segnate «Ha pagato»." },
   "dop.comp": { t: "Compensi del mese", f: ["dop"], c: "Compensi delle collaboratrici scritti nel registro per quel mese, sostituzioni comprese. Il lunedì a San Martino insegna Francesca: nel foglio non c'è compenso." },
   "dop.margine": { t: "Margine diretto del mese", f: ["dop"], c: "Quote dovute del mese meno compensi del mese. Copertura = quote diviso compensi. Non comprende altri costi (materiali, spostamenti, lavoro di gestione)." },
-  "dop.dainc": { t: "Quote da incassare", f: ["dop", "fatti"], c: "Tutte le quote dovute dall'inizio dell'anno fino al mese in corso che non sono verdi nel registro e non sono segnate «Ha pagato»." },
+  "dop.dainc": { t: "Quote da incassare", f: ["dop", "fatti"], c: "Tutte le quote dovute dall'inizio dell'anno fino al mese in corso che non sono verdi nel registro, non hanno un bonifico trovato in banca e non sono segnate «Ha pagato»." },
   "dop.doc": { t: "Documenti da completare", f: ["modulo", "dop", "fatti"], c: "Bambini non ritirati per cui non risultano i documenti. Valgono come consegnati: il modulo online «Domanda di ammissione a socio e Iscrizione» con il nome del bambino, oppure il nome in rosa nel registro, oppure il tasto «Documenti consegnati» premuto qui. I moduli delle famiglie già socie non hanno il nome del bambino: sono abbinati quando il cognome del genitore o la scuola lo rendono certo, gli altri sono in «Da verificare»." },
   "dop.ritirati": { t: "Ritirati", f: ["dop"], c: "Iscrizioni chiuse, in rosso nel foglio. La quota del mese del ritiro resta dovuta, dal mese dopo no." },
   "dop.verifica": { t: "Da verificare", f: ["dop"], c: "Attività del registro in cui il controllo ha trovato dati da chiarire. Le quote di ogni bambino sono state confrontate con i totali del foglio." },
@@ -3396,7 +3398,7 @@ function tessereHTML() {
   const k = p => "tess:" + anno + ":" + p.id;
   const pag = L.filter(p => FATTI[k(p)]);
   const B = rvBambini();
-  const soci = B.filter(b => b.isc.some(i => Object.keys(i.mesi).some(m => i.mesi[m] && i.mesi[m].pagato || FATTI["dpag:" + i.att + ":" + i.key + ":" + m])));
+  const soci = B.filter(b => b.isc.some(i => Object.keys(i.mesi).some(m => i.mesi[m] && (i.mesi[m].pagato || i.mesi[m].banca) || FATTI["dpag:" + i.att + ":" + i.key + ":" + m])));
   const msg = p => `Ciao ${incNome(p.nome)}, a gennaio si rinnova la tessera annuale di Yoga Tribe per il ${anno}: ${eur(imp)}. Puoi pagarla in sala in contanti o dal sito. Grazie!\nFrancesca, Yoga Tribe`;
   return `<div class="sec"><div class="sec-h"><div><h2 class="s">Tessere ${anno}</h2><p class="sub">La tessera annuale degli adulti è a parte: ${eur(imp)}, si rinnova a gennaio, in contanti o dal sito. Qui ci sono le persone che vengono in sala o hanno lezioni da usare. Quando una persona paga, premi «Tessera pagata». Per i bambini del doposcuola la tessera è compresa nella prima quota dell'anno.</p></div></div>
     <div class="grid g4" style="margin-bottom:14px">
@@ -3519,7 +3521,7 @@ window.go = go;
 (function () {
   "use strict";
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-05T12:47:51";
+  window.YT_BUILD = "2026-12-05T15:18:08";
   try {
     if (/^https?:/.test(location.protocol)) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
