@@ -188,7 +188,41 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
   .sweep{clip-path:none!important;transition:none!important}
   .path li.dim,.tl li.dim{opacity:1!important}
 }
-.sweep{overflow:hidden}</style>
+.sweep{overflow:hidden}
+/* ===== fonti, lista delle cose da fare, righe da incassare, pagina aggiorna ===== */
+.fnt{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:26px;border-radius:14px;background:var(--petrol-soft)}
+.fnt-l{display:flex;flex-wrap:wrap;gap:6px 20px}.fnt-i{font-size:13px;color:var(--petrol-dk);display:inline-flex;align-items:center;gap:7px}.fnt-i b{color:var(--ink)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}.d-ok{background:var(--ok)}.d-warn{background:#C9861F}.d-bad{background:var(--bad)}
+.todo-g{display:grid;grid-template-columns:138px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:18px}.todo-g>.chip{justify-self:start;margin-top:18px}
+.todo-l,.inc-l{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.todo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:0 16px 0 0;border-top:1px solid var(--line-2)}.todo:first-child,.inc:first-child{border-top:0}
+.todo>.btn{margin-top:13px;min-width:158px}.todo summary{display:grid;grid-template-columns:54px minmax(0,1fr) 20px;gap:12px;align-items:center;padding:12px 0 12px 16px;cursor:pointer;list-style:none;min-height:62px}.todo summary::-webkit-details-marker{display:none}
+.todo summary:focus-visible,.chiusi>summary:focus-visible{outline:2px solid var(--coral);outline-offset:-3px;border-radius:14px}
+.todo-n{font-size:27px;font-weight:700;letter-spacing:-.02em;text-align:right;line-height:1}.u3 .todo-n{color:var(--bad)}.u2 .todo-n{color:var(--warn)}.u1 .todo-n{color:var(--muted)}
+.todo-t strong{display:block;font-size:15px;font-weight:600;line-height:1.3}.todo-t span{font-size:13px;color:var(--muted)}
+.todo-v{color:var(--muted);transition:transform .2s}.todo details[open] .todo-v{transform:rotate(180deg)}
+.todo-c{padding:2px 0 16px 82px;display:flex;flex-wrap:wrap;gap:7px}.todo-c ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55}.todo-c .chip{white-space:normal}
+.todo-p{border:0;font-family:inherit;cursor:pointer;min-height:32px}.todo-p:hover{background:var(--sand)}
+.inc{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 20px;align-items:center;padding:13px 16px;border-top:1px solid var(--line-2);position:relative}.inc-n{font-size:15px;font-weight:600;margin-right:8px}.inc p{font-size:13px;color:var(--muted);margin-top:2px}
+.inc-i{font-size:18px;font-weight:700;text-align:right}.inc-i small{font-size:12px;font-weight:500;color:var(--muted)}.inc-b{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.inc.fatta{background:var(--soft)}
+.cnt{font-family:var(--f-ui);font-size:14px;font-weight:700;background:var(--warn-soft);color:var(--warn);border-radius:999px;padding:3px 10px;vertical-align:3px}
+.chiusi>summary{cursor:pointer;font-weight:600;color:var(--petrol-dk);padding:14px 2px;min-height:44px}.chiusi .inc-l{margin-top:4px}
+.agg-w{display:grid;gap:14px}.agg-c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:start}.agg-c h2{font-size:17px;font-weight:600}
+.agg-c .sub{margin-top:3px}.agg-f{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.agg-f:empty{display:none}
+.agg-d{border:2px dashed var(--petrol);border-radius:16px;background:var(--soft);padding:28px 20px;text-align:center;transition:background .15s}.agg-d.su{background:var(--petrol-soft)}.agg-d p{margin:4px 0 14px;color:var(--muted);font-size:13.5px}
+.agg-t{width:100%}.agg-t td:nth-child(n+2){text-align:right;white-space:nowrap}
+.agg-w input[type=number],.agg-w input[type=password]{width:100%;font:inherit;font-size:16px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}.agg-w select{min-height:44px}
+.agg-w label.fl{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600}.agg-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;grid-column:1/-1;margin-top:8px}
+.agg-ck{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--line-2);cursor:pointer}.agg-ck:first-child{border-top:0}.agg-ck input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--petrol)}.agg-ck span{font-size:14px}.agg-ck small{display:block;font-size:12.5px;color:var(--muted)}
+.btn.main{flex:0 0 auto}.gk{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.tenda{border-top:1px solid var(--line);margin-top:0}.tenda:first-of-type{margin-top:30px}.tenda>summary{display:flex;align-items:center;gap:12px;padding:18px 2px;cursor:pointer;list-style:none;min-height:60px}.tenda>summary::-webkit-details-marker{display:none}.tenda>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:auto;margin-right:8px}.tenda[open]>summary::after{transform:rotate(225deg)}
+.tenda>summary .s{font-family:var(--f-disp);font-size:20px;font-weight:600}.tenda .cnt{background:var(--sand-soft);color:var(--sand-ink);vertical-align:0}.tenda>.sec{margin:0 0 26px}.tenda>.sec h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tenda>summary:focus-visible{outline:2px solid var(--coral);outline-offset:2px;border-radius:10px}
+.agg-tb{overflow-x:auto;margin-top:12px}.agg-t th,.agg-t td{padding:10px 8px}
+@media (max-width:760px){.gk{grid-template-columns:1fr 1fr}.gk .kpi{padding:14px}.gk .kpi .v{font-size:25px}.gk .rvx{display:none}}
+.side-foot .btn{width:100%;margin-top:12px;background:transparent;border-color:#5B7178;color:#fff}.side-foot .btn:hover{background:var(--nav-hi)}
+@media (max-width:760px){.todo-g{grid-template-columns:1fr;gap:8px}.todo-g>.chip{margin-top:4px}.todo{grid-template-columns:1fr;padding:0;gap:0}.todo>.btn{margin:0 16px 14px 68px;justify-self:start}.todo summary{grid-template-columns:40px minmax(0,1fr) 20px;padding:12px 16px 10px 12px}.todo-c{padding-left:68px;padding-right:16px}.inc{grid-template-columns:minmax(0,1fr) auto}.inc-b{grid-column:1/-1;justify-content:flex-start}.fnt .btn{width:100%}.agg-c{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.todo-v{transition:none}}
+</style>
 <div class="shell">
   <nav class="side" aria-label="Sezioni del cruscotto">
     <div class="brand brand-logo">
@@ -199,7 +233,7 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
     <div class="side-foot">
       <div class="k">Dati aggiornati al</div>
       <div class="v num" id="agg"></div>
-      <p>Da BookyWay, Sibill, Google Calendar e dai fogli Drive.</p>
+      <button class="btn sm" type="button" data-go="aggiorna">Aggiorna i dati</button>
     </div>
   </nav>
   <main class="main" id="main" tabindex="-1"><div style="padding:24px;font:15px/1.6 system-ui,sans-serif;color:#2C3C41;max-width:520px"><strong>Il cruscotto si sta caricando.</strong><br>Se questa pagina resta così, l'app che la mostra non esegue i programmi delle pagine (succede nell'anteprima dei file su iPhone e nelle app di posta). Aprila nel browser: tocca Condividi e scegli "Apri in Safari" o "Apri in Chrome". </div></main>
@@ -552,6 +586,7 @@ const VIEWS = [
   ["compensi", "Compensi", '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
   ["soldi", "Soldi", '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>'],
   ["social", "Social e crescita", '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>'],
+  ["aggiorna", "Aggiorna i dati", '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>'],
   ["impostazioni", "Impostazioni", '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'],
   ["segnalazioni", "Segnalazioni", '<path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/>']
 ];
@@ -583,7 +618,7 @@ function render() {
   $("agg").textContent = TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
   $("menu").innerHTML = VIEWS.map(([k, l, ic]) =>
     (GRUPPI[k] !== undefined ? `<div class="grp">${GRUPPI[k]}</div>` : "") + `<button class="nav" type="button" data-go="${k}" ${VIEW === k ? 'aria-current="page"' : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
-  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
+  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, aggiorna: vAggiorna, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
   $("main").innerHTML = (PROVA ? `<div class="note n-warn" style="margin-bottom:16px"><strong>Versione di prova.</strong> Puoi cambiare impostazioni, importi e contatti per provare: restano solo su questo dispositivo. La versione condivisa è quella con il tuo accesso.</div>` : "") + fn();
   after[VIEW] && after[VIEW]();
   // su telefono la voce aperta resta visibile nella barra del menu
@@ -608,37 +643,68 @@ const kpi = (l, v, n, cls = "") => `<div class="card pad kpi"><div class="l">${l
 const sel = (data, val, opts, lab, id) => `<label class="fld" for="${id}"><span>${lab}</span><select id="${id}" data-c="${data}">${opts.map(([v, t]) => `<option value="${esc(v)}" ${String(v) === String(val) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
 
 /* ============================================================ OGGI */
+/* le fonti del cruscotto e quanto sono fresche */
+function fonti() {
+  const F = D.fonti || {}, um = (D.movimenti || []).reduce((a, m) => m[0] > a ? m[0] : a, "");
+  const L = [["bookyway", "BookyWay", (F.bookyway || {}).al || D.generato], ["sibill", "Sibill", (F.sibill || {}).caricato || D.generato, um], ["registro", "Registro doposcuola", (D.dop || {}).oggi], ["social", "Social e newsletter", (D.social || {}).aggiornato]];
+  return L.filter(x => x[2]).map(([k, n, d, ult]) => { const gg = Math.max(0, Math.round((new Date(isoD(new Date()) + "T12:00:00") - new Date(d + "T12:00:00")) / 864e5)); return { k, n, d, ult, gg, cls: gg <= 7 ? "ok" : gg <= 14 ? "warn" : "bad" }; });
+}
+const quando = gg => gg === 0 ? "oggi" : gg === 1 ? "ieri" : gg + " giorni fa";
+function strisciaFonti() {
+  return `<div class="fnt" role="group" aria-label="Aggiornamento dei dati"><div class="fnt-l">${fonti().map(f => `<span class="fnt-i"><i class="dot d-${f.cls}" aria-hidden="true"></i>${f.n} <b>${quando(f.gg)}</b></span>`).join("")}</div>
+    <button class="btn main sm" type="button" data-go="aggiorna">Aggiorna i dati</button></div>`;
+}
+/* una sola lista, in ordine di urgenza: 3 = subito, 2 = questa settimana, 1 = quando puoi */
+function daFare() {
+  const s = D.snapshot, I = D.incassi || { pagamenti: [], debiti: [], rinnovi: [] }, L = [], chi = l => l.map(x => ({ n: x.nome, id: x.pid || x.id }));
+  const add = (u, k, n, t, p, nomi, b) => { if (n) L.push({ u, k, n, t, p, nomi: nomi || [], b }); };
+  const nt = I.pagamenti.filter(p => p.stato === "non_trovato" && !FATTI[p.key]), pz = I.pagamenti.filter(p => p.stato === "parziale" && !FATTI[p.key]);
+  const deb = I.debiti.filter(d => !FATTI[d.key]), rin = I.rinnovi.filter(r => !FATTI["ok:" + r.key]);
+  add(3, "rin", rin.length, rin.length === 1 ? "abbonamento da rinnovare" : "abbonamenti da rinnovare", "Hanno 2 lezioni o meno, o il pacchetto scade entro 30 giorni.", chi(rin), ["incassi", "Scrivi a loro"]);
+  const inc = nt.concat(pz);
+  add(3, "inc", inc.length, inc.length === 1 ? "pagamento da chiarire" : "pagamenti da chiarire", `${nt.length} non ${nt.length === 1 ? "trovato" : "trovati"} e ${pz.length} ${pz.length === 1 ? "pagato" : "pagati"} in parte.`, chi(inc), ["incassi", "Controlla"]);
+  if (D.dop) {
+    const om = isoD(TODAY).slice(0, 7), q = D.dop.iscrizioni.flatMap(i => D.dop.mesi.filter(m => i.mesi[m] && i.mesi[m].dovuto && meseIso(m, SN) <= om && !dopPag(i, m)).map(m => ({ nome: dopNome(i.nome) + " · " + m, v: i.mesi[m].dovuto })));
+    add(3, "dop", q.length, q.length === 1 ? "quota del doposcuola da incassare" : "quote del doposcuola da incassare", `In tutto ${eur(q.reduce((t, x) => t + x.v, 0))}.`, q.map(x => ({ n: x.nome })), ["doposcuola", "Apri il doposcuola"]);
+  }
+  const dorm = D.persone.filter(x => x.crediti > 0 && !(x.ultima_presenza && x.gg_assenza <= 30)).sort((a, b) => b.crediti - a.crediti);
+  add(2, "dorm", dorm.length, "hanno pagato e non vengono più", `Hanno lezioni da usare ma non vengono da oltre un mese, su ${s.attivi} abbonati attivi.`, chi(dorm), ["persone", "Vedi chi sono"]);
+  const ris = D.scadenze.filter(x => x.crediti / x.settimane > 2.05), pid = n => (D.persone.find(p => p.nome === n) || {}).id;
+  add(2, "scad", ris.length, ris.length === 1 ? "non riuscirà a usare tutte le lezioni" : "non riusciranno a usare tutte le lezioni", "Dovrebbero venire più di due volte a settimana prima della scadenza.", ris.map(x => ({ n: x.nome, id: pid(x.nome) })), ["#scad", "Vedi le scadenze"]);
+  const seg = daSeguire().filter(x => !FATTI[x.k]);
+  add(2, "seg", seg.length, "da seguire adesso", "Nuove allieve, contatti che non hanno provato, chi sta venendo meno.", seg.map(x => ({ n: x.nome, id: x.p && x.p.id })), ["#seg", "Scrivi a loro"]);
+  add(1, "deb", deb.length, deb.length === 1 ? "persona con lezioni non coperte" : "persone con lezioni non coperte", "Su BookyWay hanno fatto più lezioni dei crediti che avevano.", chi(deb), ["incassi", "Controlla"]);
+  const v = ((D.da_controllare || {}).voci || []);
+  add(1, "ctrl", v.length, v.length === 1 ? "cosa da controllare nei file" : "cose da controllare nei file", "Trovate all'ultimo caricamento.", v.map(n => ({ n })), ["aggiorna", "Vedi"]);
+  const vuoti = (D.doposcuola || []).filter(d => d.bambini === 0 && !(D.dop && D.dop.attivita.some(a => a.gg === d.gg && a.scuola === d.scuola)));
+  add(1, "vuoti", vuoti.length, "corsi di doposcuola senza bambini", "Il foglio va aggiornato o il corso va chiuso.", vuoti.map(d => ({ n: d.scuola })), ["settimana", "Apri il calendario"]);
+  return L.sort((a, b) => b.u - a.u);
+}
+const URG = { 3: ["c-bad", "Subito"], 2: ["c-warn", "Questa settimana"], 1: ["c-mut", "Quando puoi"] };
+/* sezione lunga che si apre a richiesta e resta come l'hai lasciata */
+const tenda = (id, t, n, body) => body ? `<details class="tenda" id="${id}" data-tenda="${id}" ${UI.tende.has(id) ? "open" : ""}><summary><span class="s">${t}</span><span class="cnt num">${fmt(n)}</span></summary>${body}</details>` : "";
+UI.tende = new Set();
+document.addEventListener("toggle", e => { const d = e.target.dataset || {}; if (d.tenda) UI.tende[e.target.open ? "add" : "delete"](d.tenda); else if (e.target.closest && e.target.closest(".todo") && e.target.isConnected) UI.todo = e.target.open ? e.target.querySelector("[data-todo]").dataset.todo : UI.todo; }, true);
 function vOggi() {
-  const s = D.snapshot;
-  const P = pv(PREV, SN, "citta", "stesso").tot;
-  const vuoti = (D.doposcuola || []).filter(d => d.bambini === 0);
-  const rischio = D.scadenze.filter(x => x.crediti / x.settimane > 2.05).length;
-  const h = TODAY.getHours ? "Buongiorno" : "Ciao";
-  const azioni = [
-    { c: "c-bad", t: "Urgente", n: s.dormienti, h: "Hanno pagato e non vengono più", p: `Hanno lezioni da usare ma nessuna prenotazione da oltre un mese: ${s.dormienti} dei ${s.attivi} abbonati. Un messaggio personale vale più di qualsiasi campagna.`, b: `<button class="btn main" type="button" data-go="persone">Vedi chi sono</button>` },
-    { c: P.d < 0 ? "c-bad" : "c-ok", t: P.d < 0 ? "Da decidere" : "Va bene", n: spct(P.r0 ? P.d / P.r0 * 100 : 0), h: P.d < 0 ? "Il nuovo listino non compensa ancora" : "Il nuovo listino sta reggendo", p: `Rispetto allo stesso periodo dell'anno scorso: persone ${P.q0} → ${P.q1}, prezzo medio ${eur(P.p0)} → ${eur(P.p1)}. Incasso ${seur(P.d)}.`, b: `<button class="btn" type="button" data-go="prezzi">Apri il confronto</button>` },
-    vuoti.length
-      ? { c: "c-bad", t: "Da chiedere", n: "0", h: `Doposcuola del ${GG[vuoti[0].gg].toLowerCase()} senza bambini`, p: `${esc(vuoti[0].scuola)}, ${esc(vuoti[0].insegnante)}: nessun iscritto nel foglio, ma l'insegnante è a costo pieno. Va aggiornato il foglio o chiuso il corso.`, b: `<button class="btn" type="button" data-go="settimana">Apri il calendario</button>` }
-      : { c: "c-warn", t: "Da controllare", n: fmt(s.crediti_residui), h: "Lezioni già pagate da fare", p: `Circa ${eur(s.crediti_residui * S.par.credito)} incassati e non ancora guadagnati. ${rischio === 1 ? "1 persona non riuscirà" : rischio + " persone non riusciranno"} a usarli prima della scadenza.`, b: `<button class="btn" type="button" data-a="scadOpen">Vedi le scadenze</button>` }
-  ];
-  const R = richFiltrati();
-  return head(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }) + (isoD(new Date()) !== D.generato ? " · numeri al " + TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long" }) : ""),
-    "Buongiorno, " + ((window.YT_ME && window.YT_ME.nome) || "Francesca"), "Le cose che meritano attenzione questa settimana. Il resto può aspettare.",
-    `<span class="chip c-sand">Stagione ${SN} · settimana ${Math.floor(OFFSET_DAYS / 7) + 1}</span>`) +
-    `<section aria-labelledby="h-fare"><h2 id="h-fare" class="eyebrow" style="margin-bottom:12px">Da fare questa settimana</h2>
-    <div class="grid g3">${azioni.map(x => `<article class="card pad" style="display:flex;flex-direction:column;gap:12px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="chip ${x.c}">${x.t}</span><span class="num" style="font-size:24px;font-weight:700">${x.n}</span></div>
-      <h3 class="disp" style="font-size:20px;font-weight:600;line-height:1.25">${x.h}</h3>
-      <p style="font-size:14px;color:var(--muted);line-height:1.55">${x.p}</p><div style="margin-top:auto">${x.b}</div></article>`).join("")}</div></section>
+  const s = D.snapshot, P = pv(PREV, SN, "citta", "stesso").tot, T = daFare(), R = richFiltrati();
+  const riga = x => `<li class="todo u${x.u}"><details ${UI.todo === x.k ? "open" : ""}><summary data-todo="${x.k}"><span class="todo-n num">${fmt(x.n)}</span><span class="todo-t"><strong>${x.t}</strong><span>${x.p}</span></span><svg class="todo-v" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="todo-c">${x.k === "ctrl" ? `<ul>${x.nomi.map(n => `<li>${esc(n.n)}</li>`).join("")}</ul>` : x.nomi.map(n => n.id ? `<button type="button" class="chip c-sand todo-p" data-a="apriPersona" data-v="${n.id}">${esc(n.n)}</button>` : `<span class="chip c-sand">${esc(n.n)}</span>`).join(" ")}</div></details>
+      ${x.b[0][0] === "#" ? `<button class="btn sm" type="button" data-a="todoVai" data-v="${x.b[0].slice(1)}">${x.b[1]}</button>` : `<button class="btn sm" type="button" data-go="${x.b[0]}">${x.b[1]}</button>`}</li>`;
+  return head(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }),
+    "Buongiorno, " + ((window.YT_ME && window.YT_ME.nome) || "Francesca"), T.length ? "Quello che conta oggi, dal più urgente. Tocca una riga per vedere i nomi." : "Oggi non c'è niente in sospeso.",
+    `<span class="chip c-sand">Stagione ${SN} · settimana ${Math.floor(OFFSET_DAYS / 7) + 1}</span>`) + strisciaFonti() +
+    `<section aria-labelledby="h-fare"><h2 id="h-fare" class="sr">Da fare</h2>
+    ${[3, 2, 1].map(u => { const l = T.filter(x => x.u === u); return l.length ? `<div class="todo-g"><span class="chip ${URG[u][0]}">${URG[u][1]}</span><ul class="todo-l">${l.map(riga).join("")}</ul></div>` : ""; }).join("")}</section>
     <section class="sec" aria-labelledby="h-num"><h2 id="h-num" class="eyebrow" style="margin-bottom:12px">Come sta andando</h2>
-    <div class="grid g4">
+    <div class="grid gk">
       ${kpi("Abbonati attivi", s.attivi, `${s.presenti30} venute in sala nell'ultimo mese`)}
-      ${kpi("Tornano la stagione dopo", Math.round(D.retention[0].tornati / D.retention[0].base * 100) + "%", `${D.retention[0].tornati} su ${D.retention[0].base} dal ${D.retention[0].da} al ${D.retention[0].a}`, "t-bad")}
+      ${kpi("Acquisti in questa stagione", P.q1, `persone; l'anno scorso a questa data ${P.q0}`)}
+      ${kpi("Incasso con il nuovo listino", spct(P.r0 ? P.d / P.r0 * 100 : 0), `${seur(P.d)} sull'anno scorso · prezzo medio ${eur(P.p0)} → ${eur(P.p1)} · <button type="button" class="lnk" data-go="prezzi">confronta</button>`, P.d < 0 ? "t-bad" : "t-ok")}
       ${kpi("Lezioni pagate da fare", fmt(s.crediti_residui), `≈ ${eur(s.crediti_residui * S.par.credito)} già incassati`, "t-warn")}
-      ${kpi("Acquisti in questa stagione", P.q1 + " persone", `l'anno scorso a questa data: ${P.q0}`)}
+      ${kpi("Tornano la stagione dopo", Math.round(D.retention[0].tornati / D.retention[0].base * 100) + "%", `${D.retention[0].tornati} su ${D.retention[0].base} dal ${D.retention[0].da} al ${D.retention[0].a}`, "t-bad")}
     </div></section>
-    ${daSeguireHTML()}
-    <section class="sec" aria-labelledby="h-rich">
+    ${tenda("seg", "Da seguire adesso", daSeguire().filter(x => !FATTI[x.k]).length, daSeguireHTML())}
+    ${tenda("rich", "Chi richiamare", R.length, `<section class="sec" aria-labelledby="h-rich">
       <div class="sec-h"><div><h2 id="h-rich" class="s">Chi richiamare</h2><p class="sub">Hanno comprato nella stagione ${PREV} e non sono ancora tornate. Il messaggio è già scritto.</p></div>
       <div class="ctl">
         ${sel("richOrd", UI.rich.ord, [["recente", "chi si è fermata da poco"], ["crediti", "chi ha più lezioni da usare"], ["nome", "nome, dalla A"]], "Ordina per", "r-ord")}
@@ -654,8 +720,8 @@ function vOggi() {
         ${UI.rich.open === r.nome ? `<tr><td colspan="5" style="background:var(--soft)"><div class="msg" id="msg-txt">${esc(testo(r))}</div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn main sm" type="button" data-a="copia">Copia il testo</button><button class="btn sm" type="button" data-a="richOpen" data-v="">Chiudi</button></div></td></tr>` : ""}`).join("") || `<tr><td colspan="5" class="t-mut">Nessuna persona con questi filtri.</td></tr>`}
       </tbody></table>
       <div style="padding:12px 16px;border-top:1px solid var(--line);background:var(--soft);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span class="t-mut" style="font-size:12.5px">${Math.min(UI.rich.n, R.length)} di ${R.length}</span>${R.length > UI.rich.n ? `<button class="btn sm" type="button" data-a="richMore">Mostrane altre</button>` : ""}</div></div>
-    </section>
-    <section class="sec" id="scad" aria-labelledby="h-scad">
+    </section>`)}
+    ${tenda("scad", "Lezioni pagate che rischiano di scadere", scadenze().length, `<section class="sec" aria-labelledby="h-scad">
       <div class="sec-h"><div><h2 id="h-scad" class="s">Lezioni pagate che rischiano di scadere</h2><p class="sub">Per ognuna: quante volte a settimana dovrebbe venire per usarle tutte prima della scadenza.</p></div>
       <div class="ctl">${sel("scadOrd", UI.scad.ord, [["urgenza", "dalla più urgente"], ["crediti", "più lezioni"], ["data", "scadenza più vicina"], ["nome", "nome"]], "Ordina per", "s-ord")}
       ${sel("scadSolo", UI.scad.solo ? "1" : "0", [["0", "tutte"], ["1", "solo chi non ce la fa"]], "Mostra", "s-solo")}</div></div>
@@ -663,7 +729,7 @@ function vOggi() {
       <div class="tbox"><table><thead><tr><th>Persona</th><th class="r">Lezioni</th><th>Scadenza</th><th>Situazione</th></tr></thead><tbody>
       ${scadenze().map(x => `<tr><td><strong>${esc(x.nome)}</strong></td><td class="r">${x.crediti}</td><td class="num">${dIt(x.scadenza)}</td><td><span class="chip ${x.cls}">${x.txt}</span></td></tr>`).join("") || `<tr><td colspan="4" class="t-mut">Nessuno a rischio.</td></tr>`}
       </tbody></table></div>
-    </section>`;
+    </section>`)}`;
 }
 /* persone da seguire adesso: nuove, contatti senza prova, chi sta calando */
 function daSeguire() {
@@ -725,6 +791,7 @@ Object.assign(ACT, {
   fatto: v => segnaFatto(v),
   nuovaOpen: v => { UI.nuove.open = UI.nuove.open === v ? null : v; render(); },
   richMore: () => { UI.rich.n += 15; render(); },
+  todoVai: v => { const el = $(v); if (el && el.tagName === "DETAILS") el.open = true; if (el) el.scrollIntoView({ behavior: motionOk() ? "smooth" : "auto", block: "start" }); },
   scadOpen: () => { const el = $("scad"); if (el) el.scrollIntoView({ behavior: "smooth" }); },
   copia: async () => {
     const el = $("msg-txt"); if (!el) return;
@@ -2164,51 +2231,53 @@ function incMsg(tipo, x) {
   if (tipo === "deb") return `Ciao ${incNome(x.nome)}, su BookyWay risultano ${x.lezioni} ${x.lezioni === 1 ? "lezione fatta" : "lezioni fatte"} senza crediti disponibili. Preferisci saldarle singolarmente o ti preparo un nuovo carnet? Grazie!\n${f}`;
   return `Ciao ${incNome(x.nome)}, ti ${x.crediti === 1 ? "resta 1 lezione" : `restano ${x.crediti} lezioni`}${x.scadenza ? ` e il tuo pacchetto scade il ${dIt(x.scadenza)}` : ""}. Vuoi che ti prepari il rinnovo, così non perdi neanche una pratica? Grazie!\n${f}`;
 }
-function incRiga(tipo, x, cols) {
+function incRiga(tipo, x, det, imp) {
   const kSol = "sol:" + x.key, kOk = tipo === "rin" ? "ok:" + x.key : x.key;
   const ok = FATTI[kOk], sol = FATTI[kSol];
-  const msg = incMsg(tipo, x), id = "msg-" + kOk.replace(/[^a-z0-9]/gi, "");
-  return `<tr${ok ? ' style="opacity:.55"' : ""}><td><strong>${esc(x.nome)}</strong></td>${cols}
-    <td style="white-space:nowrap">${ok ? `<span class="chip c-ok">${tipo === "rin" ? "Rinnovato" : "Pagato"} ${esc(dIt(ok))}</span>` : sol ? `<span class="chip c-warn">Sollecitata ${esc(dIt(sol))}</span>` : `<span class="chip c-mut">Da fare</span>`}</td>
-    <td style="white-space:nowrap"><div class="ctl" style="gap:6px;flex-wrap:nowrap">
+  const id = "msg-" + kOk.replace(/[^a-z0-9]/gi, "");
+  return `<li class="inc${ok ? " fatta" : ""}"><div class="inc-c">${D.persone.some(p => p.id == x.pid) ? `<button type="button" class="lnk inc-n" data-a="apriPersona" data-v="${x.pid}">${esc(x.nome)}</button>` : `<strong class="inc-n">${esc(x.nome)}</strong>`}
+      ${ok ? `<span class="chip c-ok">${tipo === "rin" ? "Rinnovato" : "Pagato"} ${esc(dIt(ok))}</span>` : sol ? `<span class="chip c-warn">Sollecitata ${esc(dIt(sol))}</span>` : ""}<p>${det}</p></div>
+    <div class="inc-i num">${imp}</div>
+    <div class="inc-b">${ok ? `<button class="btn sm" type="button" data-a="fatto" data-v="${esc(kOk)}">Annulla</button>` : `
       <button class="btn sm" type="button" data-a="incCopia" data-v="${id}">Copia messaggio</button>
       <button class="btn sm" type="button" data-a="fatto" data-v="${esc(kSol)}">${sol ? "Togli sollecito" : "Sollecitata"}</button>
-      <button class="btn sm main" type="button" data-a="fatto" data-v="${esc(kOk)}">${ok ? "Annulla" : tipo === "rin" ? "Ha rinnovato" : "Ha pagato"}</button></div>
-      <textarea id="${id}" class="sr" aria-hidden="true" tabindex="-1">${esc(msg)}</textarea></td></tr>`;
+      <button class="btn sm main" type="button" data-a="fatto" data-v="${esc(kOk)}">${tipo === "rin" ? "Ha rinnovato" : "Ha pagato"}</button>`}</div>
+      <textarea id="${id}" class="sr" aria-hidden="true" tabindex="-1">${esc(incMsg(tipo, x))}</textarea></li>`;
 }
 function vIncassi() {
   const I = INC();
   const nt = I.pagamenti.filter(p => p.stato === "non_trovato"), pz = I.pagamenti.filter(p => p.stato === "parziale");
-  const okp = I.pagamenti.filter(p => p.stato === "banca" || p.stato === "online");
-  const segnati = I.pagamenti.filter(p => (p.stato === "non_trovato" || p.stato === "parziale") && FATTI[p.key]);
-  const aperti = a => a.filter(x => !FATTI[x.key]).length;
-  const tab = (h, rows) => `<div class="tbox"><table><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}<th>Stato</th><th>Azioni</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  const vuoto = t => `<div class="note n-ok">${t}</div>`;
-  const sec = (t, sub, body) => `<div class="sec"><div class="sec-h"><div><h2 class="s"${/^Hanno pagato/.test(t) ? ' id="h-pagati"' : ""}>${t}</h2><p class="sub">${sub}</p></div></div>${body}</div>`;
-  return head("Ogni giorno", "Da incassare e da rinnovare",
-      `Chi ha un abbonamento attivo ma il pagamento non risulta, chi ha fatto lezioni senza crediti e chi sta per finire le lezioni. Per ognuno c'è il messaggio già scritto: si copia, si manda su WhatsApp e si segna qui. Dati al ${dIt(I.generato || D.generato)}.`)
-    + `<div class="grid g4">
-      <button type="button" class="card pad kpi card-btn" data-a="incPagati"><div class="l">Hanno pagato</div><div class="v num t-ok">${fmt(okp.length + segnati.length)}</div><div class="n">su ${fmt(I.pagamenti.length)} acquisti di questa stagione · <u>vedi chi</u></div></button>
-      ${kpi("Pagamento non trovato", fmt(aperti(nt)), `su ${fmt(nt.length)} acquisti di questa stagione da controllare`, aperti(nt) ? "t-warn" : "t-ok")}
-      ${kpi("Pagato in parte", fmt(aperti(pz)), "arrivato meno del prezzo di listino", aperti(pz) ? "t-warn" : "t-ok")}
-      ${kpi("Lezioni senza crediti", fmt(I.debiti.filter(d => !FATTI[d.key]).length), "persone in debito su BookyWay", I.debiti.length ? "t-warn" : "t-ok")}
-      ${kpi("Da rinnovare", fmt(I.rinnovi.filter(r => !FATTI["ok:" + r.key]).length), "2 lezioni o meno, o scadenza entro 30 giorni")}
+  const okp = I.pagamenti.filter(p => p.stato === "banca" || p.stato === "online"), segnati = nt.concat(pz).filter(p => FATTI[p.key]);
+  const ap = a => a.filter(x => !FATTI[x.key]), apR = I.rinnovi.filter(r => !FATTI["ok:" + r.key]);
+  const lista = r => `<ul class="inc-l">${r.join("")}</ul>`, vuoto = t => `<div class="note n-ok">${t}</div>`;
+  const sec = (id, t, n, sub, body) => `<div class="sec" id="${id}"><div class="sec-h"><div><h2 class="s">${t}${n ? ` <span class="cnt num">${fmt(n)}</span>` : ""}</h2><p class="sub">${sub}</p></div></div>${body}</div>`;
+  const chiusi = (t, body, id = "") => `<details class="chiusi"${id ? ` id="${id}"` : ""}><summary>${t}</summary>${body}</details>`;
+  const rPag = x => incRiga("pag", x, `${esc(x.prodotto)}, attivato il ${dIt(x.data)}`, incPrezzo(x.prodotto) ? eur(incPrezzo(x.prodotto)) : "—");
+  const rPar = x => incRiga("par", x, `${esc(x.prodotto)}. Arrivati: ${x.mov.pagamenti.map(p => `${eur(p.importo)} il ${dIt(p.d)}`).join(", ")}`, `${eur(x.mov.totale)} <small>su ${eur(x.mov.prezzo)}</small>`);
+  const rDeb = x => incRiga("deb", x, `Ultima presenza ${x.ultima_presenza ? dIt(x.ultima_presenza) : "non registrata"}`, `${fmt(x.lezioni)} <small>${x.lezioni === 1 ? "lezione" : "lezioni"}</small>`);
+  const rRin = x => incRiga("rin", x, `${esc(x.prodotto || "")}${x.scadenza ? `, scade il ${dIt(x.scadenza)}` : ", senza scadenza"}`, `${fmt(x.crediti)} <small>${x.crediti === 1 ? "lezione rimasta" : "lezioni rimaste"}</small>`);
+  const vai = (id, l, v, n, c) => `<button type="button" class="card pad kpi card-btn" data-a="todoVai" data-v="${id}"><div class="l">${l}</div><div class="v num ${c}">${v}</div><div class="n">${n}</div></button>`;
+  const tot = ap(nt).reduce((t, x) => t + (incPrezzo(x.prodotto) || 0), 0), manca = ap(pz).reduce((t, x) => t + Math.max(0, x.mov.prezzo - x.mov.totale), 0), debO = ap(I.debiti);
+  const fD = I.debiti.filter(x => FATTI[x.key]), fR = I.rinnovi.filter(r => FATTI["ok:" + r.key]);
+  return head("Ogni giorno", "Da incassare e da rinnovare", `Prima i casi aperti. Per ognuno il messaggio è già scritto: si copia, si manda su WhatsApp e si segna qui. Dati al ${dIt(I.generato || D.generato)}.`)
+    + `<div class="grid gk">
+      ${vai("s-nt", "Pagamento non trovato", fmt(ap(nt).length), tot ? `${eur(tot)} a prezzo di listino` : "tutto a posto", ap(nt).length ? "t-warn" : "t-ok")}
+      ${vai("s-pz", "Pagato in parte", fmt(ap(pz).length), manca ? `${eur(manca)} in meno del listino` : "tutto a posto", ap(pz).length ? "t-warn" : "t-ok")}
+      ${vai("s-rin", "Da rinnovare", fmt(apR.length), "2 lezioni o meno, o scadenza entro 30 giorni", "")}
+      ${vai("s-deb", "Lezioni senza crediti", fmt(debO.length), "persone in debito su BookyWay", debO.length ? "t-warn" : "t-ok")}
+      <button type="button" class="card pad kpi card-btn" data-a="incPagati"><div class="l">Hanno pagato</div><div class="v num t-ok">${fmt(okp.length + segnati.length)}</div><div class="n">su ${fmt(I.pagamenti.length)} acquisti di questa stagione</div></button>
     </div>`
-    + sec("Pagamento non trovato", `Abbonamenti e carnet di questa stagione caricati su BookyWay per cui non trovo l'incasso: niente pagamento online con carta, niente bonifico con quel cognome in banca. Attenzione: i contanti di questa stagione non sono ancora registrati da nessuna parte (il foglio dei contanti si ferma a gennaio 2026), quindi chi ha pagato in sala compare qui. Prima di sollecitare, Francesca segna «Ha pagato» chi ha già pagato.`,
-        nt.length ? tab(["Nome", "Attivato il", "Prodotto", "Listino"], nt.map(x => incRiga("pag", x, `<td class="num">${dIt(x.data)}</td><td>${esc(x.prodotto)}</td><td class="num">${incPrezzo(x.prodotto) ? eur(incPrezzo(x.prodotto)) : "—"}</td>`)).join("")) : vuoto("Nessuno: tutti gli acquisti hanno un pagamento abbinato."))
-    + sec("Pagato in parte", "Il pagamento trovato è più basso del prezzo di listino. Può essere una rata, uno sconto concordato o un pagamento di altro: il messaggio chiede di confermare quanto manca, non dà per scontata una cifra.",
-        pz.length ? tab(["Nome", "Prodotto", "Arrivati", "Listino", "Pagamenti trovati"], pz.map(x => incRiga("par", x, `<td>${esc(x.prodotto)}</td><td class="num"><strong>${eur(x.mov.totale)}</strong></td><td class="num">${eur(x.mov.prezzo)}</td><td class="sub">${x.mov.pagamenti.map(p => `${dIt(p.d)} · ${eur(p.importo)}`).join("<br>")}</td>`)).join("")) : vuoto("Nessuno."))
-    + sec("Lezioni fatte senza crediti", "Su BookyWay risultano prenotazioni oltre i crediti disponibili (la colonna «Debito» delle anagrafiche). Alcuni debiti sono vecchi: guarda l'ultima presenza prima di scrivere.",
-        I.debiti.length ? tab(["Nome", "Lezioni da saldare", "Ultima presenza", "Ultimo acquisto"], I.debiti.map(x => incRiga("deb", x, `<td class="num"><strong>${fmt(x.lezioni)}</strong></td><td class="num">${dIt(x.ultima_presenza)}</td><td class="num">${dIt(x.ultimo_acquisto)}</td>`)).join("")) : vuoto("Nessuno."))
-    + sec("Da rinnovare", "Chi viene in sala e ha 2 lezioni o meno, e chi ha il pacchetto in scadenza nei prossimi 30 giorni.",
-        I.rinnovi.length ? tab(["Nome", "Lezioni rimaste", "Scade il", "Prodotto"], I.rinnovi.map(x => incRiga("rin", x, `<td class="num"><strong>${fmt(x.crediti)}</strong></td><td class="num">${x.scadenza ? dIt(x.scadenza) : "senza scadenza"}${x.giorni !== null && x.giorni !== undefined && x.giorni <= 30 ? ` <span class="chip c-warn">tra ${x.giorni} giorni</span>` : ""}</td><td>${esc(x.prodotto || "")}</td>`)).join("")) : vuoto(`Nessuno per ora: tra chi viene in sala nessuno ha 2 lezioni o meno, e la prima scadenza è il ${D.scadenze && D.scadenze[0] ? dIt(D.scadenze[0].scadenza) : "—"}.`))
-    + sec(`Hanno pagato (${fmt(okp.length + segnati.length)})`, `Pagamenti trovati in banca o con carta online, più quelli che Francesca ha segnato a mano. Il riepilogo mese per mese, con il doposcuola e gli eventi, è in <button type="button" class="lnk" data-go="pagamenti">Pagamenti</button>.`,
-        `<div class="tbox"><table><thead><tr><th>Nome</th><th>Attivato il</th><th>Prodotto</th><th>Come</th><th class="r">Importo</th></tr></thead><tbody>
-      ${okp.map(x => `<tr><td><strong>${esc(x.nome)}</strong></td><td class="num">${dIt(x.data)}</td><td>${esc(x.prodotto)}</td><td>${x.stato === "online" ? '<span class="chip c-ok">Carta online</span>' : `<span class="chip c-ok">Bonifico</span> <span class="sub">${x.mov.pagamenti.map(p => `${dIt(p.d)} · ${esc(p.da)}`).join("; ")}</span>`}</td><td class="r num">${x.stato === "online" ? `<span class="t-mut" title="Stripe versa a blocchi: importo di listino">${eur(incPrezzo(x.prodotto))}</span>` : `<strong>${eur(x.mov.totale)}</strong>`}</td></tr>`).join("")}
-      ${segnati.map(x => `<tr><td><strong>${esc(x.nome)}</strong></td><td class="num">${dIt(x.data)}</td><td>${esc(x.prodotto)}</td><td><span class="chip c-pet">Segnato da Francesca il ${esc(dIt(String(FATTI[x.key]).slice(0, 10)))}</span></td><td class="r num">${eur(incPrezzo(x.prodotto))}</td></tr>`).join("")}
-      </tbody></table></div>`);
+    + sec("s-nt", "Pagamento non trovato", ap(nt).length, "Non risulta né un pagamento con carta né un bonifico con quel nome. Chi ha pagato in contanti compare qui finché non premi «Ha pagato».", ap(nt).length ? lista(ap(nt).map(rPag)) : vuoto("Nessuno: tutti gli acquisti hanno un pagamento."))
+    + sec("s-pz", "Pagato in parte", ap(pz).length, "È arrivato meno del listino. Può essere una rata o uno sconto concordato: il messaggio chiede conferma, non dà per scontata una cifra.", ap(pz).length ? lista(ap(pz).map(rPar)) : vuoto("Nessuno."))
+    + sec("s-rin", "Da rinnovare", apR.length, "Ha 2 lezioni o meno, oppure il pacchetto scade entro 30 giorni.", (apR.length ? lista(apR.map(rRin)) : vuoto("Nessuno per ora.")) + (fR.length ? chiusi(`Già rinnovati (${fR.length})`, lista(fR.map(rRin))) : ""))
+    + sec("s-deb", "Lezioni fatte senza crediti", debO.length, "Alcuni casi sono vecchi: guarda l'ultima presenza prima di scrivere.", (debO.length ? lista(debO.map(rDeb)) : vuoto("Nessuno.")) + (fD.length ? chiusi(`Già sistemati (${fD.length})`, lista(fD.map(rDeb))) : ""))
+    + `<div class="sec">${chiusi(`Hanno pagato (${fmt(okp.length + segnati.length)})`, `<p class="sub" style="margin:0 0 12px">Il riepilogo mese per mese, con doposcuola ed eventi, è in <button type="button" class="lnk" data-go="pagamenti">Pagamenti</button>.</p>
+      <div class="tbox"><table><thead><tr><th>Nome</th><th>Attivato il</th><th>Prodotto</th><th>Come</th><th class="r">Importo</th><th></th></tr></thead><tbody>
+      ${okp.map(x => `<tr><td><strong>${esc(x.nome)}</strong></td><td class="num">${dIt(x.data)}</td><td>${esc(x.prodotto)}</td><td>${x.stato === "online" ? '<span class="chip c-ok">Carta online</span>' : `<span class="chip c-ok">Bonifico</span> <span class="sub">${x.mov.pagamenti.map(p => dIt(p.d)).join(", ")}</span>`}</td><td class="r num">${x.stato === "online" ? `<span class="t-mut" title="Importo di listino">${eur(incPrezzo(x.prodotto))}</span>` : `<strong>${eur(x.mov.totale)}</strong>`}</td><td></td></tr>`).join("")}
+      ${segnati.map(x => `<tr><td><strong>${esc(x.nome)}</strong></td><td class="num">${dIt(x.data)}</td><td>${esc(x.prodotto)}</td><td><span class="chip c-pet">Segnato a mano il ${esc(dIt(String(FATTI[x.key]).slice(0, 10)))}</span></td><td class="r num">${eur(incPrezzo(x.prodotto))}</td><td class="r"><button class="btn sm" type="button" data-a="fatto" data-v="${esc(x.key)}">Annulla</button></td></tr>`).join("")}
+      </tbody></table></div>`, "h-pagati")}</div>`;
 }
-Object.assign(ACT, { incPagati: () => { const el = $("h-pagati"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+Object.assign(ACT, { incPagati: () => { const el = $("h-pagati"); if (el) el.open = true; if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } });
 Object.assign(ACT, { incCopia: async v => {
   const el = $(v); if (!el) return; const t = el.value;
   try { await navigator.clipboard.writeText(t); toast("Messaggio copiato: incollalo su WhatsApp"); }
@@ -3415,6 +3484,468 @@ function tessereHTML() {
 }
 
 
+/* ============================================================ AGGIORNA I DATI: LETTURA DEI FILE E CALCOLO
+   Legge i file scaricati da BookyWay, Sibill e Drive direttamente nel browser (nessun file viene inviato altrove)
+   e ricostruisce l'istantanea del cruscotto con le stesse regole usate finora. */
+/* ---------- lettore .xlsx senza librerie esterne */
+async function agUnzip(buf) {
+  const u = new Uint8Array(buf), dv = new DataView(buf); let e = -1;
+  for (let i = u.length - 22; i >= Math.max(0, u.length - 65600); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("non è un file Excel (.xlsx)");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const out = {}, td = new TextDecoder();
+  for (let i = 0; i < n; i++) {
+    const met = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const nome = td.decode(u.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl;
+    const ds = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true), raw = u.subarray(ds, ds + cs);
+    out[nome.replace(/^\//, "")] = async () => met === 0 ? td.decode(raw) : new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+  }
+  return out;
+}
+const agP2 = n => String(n).padStart(2, "0");
+function agSeriale(v) {
+  if (v < 1) { const s = Math.round(v * 86400); return `${agP2(Math.floor(s / 3600))}:${agP2(Math.floor(s / 60) % 60)}:${agP2(s % 60)}`; }
+  const d = new Date(Math.round((v - 25569) * 86400) * 1000);
+  return `${d.getUTCFullYear()}-${agP2(d.getUTCMonth() + 1)}-${agP2(d.getUTCDate())} ${agP2(d.getUTCHours())}:${agP2(d.getUTCMinutes())}:${agP2(d.getUTCSeconds())}`;
+}
+async function agXlsx(buf) {
+  const z = await agUnzip(buf), X = async f => z[f] ? new DOMParser().parseFromString(await z[f](), "application/xml") : null;
+  const T = (n, t) => [...n.getElementsByTagNameNS("*", t)], at = (n, k) => n.getAttribute(k);
+  const wb = await X("xl/workbook.xml"); if (!wb) throw new Error("non è un file Excel (.xlsx)");
+  const rel = {}; T(await X("xl/_rels/workbook.xml.rels"), "Relationship").forEach(r => rel[at(r, "Id")] = at(r, "Target").replace(/^\/?(xl\/)?/, "xl/"));
+  const ssx = await X("xl/sharedStrings.xml"), testo = n => T(n, "t").filter(t => t.parentNode.localName !== "rPh").map(t => t.textContent).join("");
+  const ss = ssx ? T(ssx, "si").map(testo) : [];
+  const st = await X("xl/styles.xml"), stili = [];
+  if (st) {
+    const nf = {}; T(st, "numFmt").forEach(f => nf[at(f, "numFmtId")] = at(f, "formatCode"));
+    const fills = T(st, "fill").map(f => { const p = T(f, "patternFill")[0], g = p && T(p, "fgColor")[0]; return p && at(p, "patternType") === "solid" && g ? at(g, "rgb") : null; });
+    const cx = T(st, "cellXfs")[0]; if (cx) T(cx, "xf").forEach(x => { const id = +at(x, "numFmtId"); stili.push({ data: (id >= 14 && id <= 22) || (id >= 45 && id <= 47) || (nf[id] ? /[ymdhs]/i.test(nf[id].replace(/"[^"]*"|\\.|\[[^\]]*\]/g, "")) : false), fill: fills[+at(x, "fillId")] || null }); });
+  }
+  const fogli = [];
+  for (const s of T(wb, "sheet")) {
+    const rid = at(s, "r:id") || s.getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships", "id"), xs = await X(rel[rid]), righe = [];
+    if (!xs) continue;
+    let nr = 0;
+    T(xs, "row").forEach(r => {
+      nr = +at(r, "r") || nr + 1; const riga = []; let nc = 0;
+      T(r, "c").forEach(c => {
+        const rf = at(c, "r"); if (rf) { nc = 0; for (const ch of rf.replace(/\d/g, "")) nc = nc * 26 + ch.charCodeAt(0) - 64; } else nc++;
+        const t = at(c, "t"), vn = T(c, "v")[0], fn = T(c, "f")[0], sx = stili[+at(c, "s") || 0] || {}; let v = null;
+        if (t === "inlineStr") v = testo(c); else if (vn) { const x = vn.textContent; v = t === "s" ? ss[+x] : t === "str" || t === "e" ? x : t === "b" ? x === "1" : x === "" ? null : t === "d" ? x.replace("T", " ") : sx.data ? agSeriale(+x) : +x; }
+        riga[nc - 1] = { v, f: fn ? "=" + fn.textContent : null, fill: sx.fill || null };
+      });
+      righe[nr - 1] = riga;
+    });
+    fogli.push({ nome: at(s, "name"), righe });
+  }
+  return fogli;
+}
+function agTabella(foglio) {
+  const R = foglio.righe.filter(Boolean), H = (R[0] || []).map(c => c && c.v !== null ? String(c.v).trim() : "");
+  return R.slice(1).filter(r => r.some(c => c && c.v !== null && c.v !== "")).map(r => { const o = {}; H.forEach((h, i) => { if (h) o[h] = r[i] ? r[i].v : null; }); return o; });
+}
+/* ---------- riconoscimento dei file dal contenuto, non dal nome */
+const AG_TIPI = {
+  pres: ["Presenze", ["Id", "Nome Attività", "Data Inizio", "In lista di attesa", "Istruttori", "Durata/minuti"]],
+  cred: ["Utilizzo crediti", ["Id", "Crediti", "Saldo", "Data Operazione", "Tipo Operazione", "Titolo"]],
+  scad: ["Scadenza crediti", ["Id", "Crediti disponibili", "Scadenza"]],
+  anag: ["Anagrafiche", ["Id", "Crediti disponibili", "Debito", "Data Creazione"]],
+  sib: ["Movimenti Sibill", ["Data Contabile", "Accrediti", "Addebiti", "Categoria", "Nascosta", "Istituto"]]
+};
+function agRiconosci(fogli) {
+  const H = new Set(((fogli[0] || { righe: [] }).righe.find(Boolean) || []).map(c => c && c.v !== null ? String(c.v).trim() : ""));
+  for (const k of ["anag", "pres", "cred", "sib", "scad"]) if (AG_TIPI[k][1].every(h => H.has(h))) return k;
+  const noti = new Set(((D.dop || {}).attivita || []).map(a => a.foglio.trim()));
+  if (fogli.some(f => noti.has(f.nome.trim()))) return "reg";
+  return null;
+}
+/* ---------- piccoli strumenti */
+const agMESI = ["settembre", "ottobre", "novembre", "dicembre", "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno"];
+const agNorm = s => String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z ]/g, " ").replace(/\bchole\b/g, "chloe");
+const agG = (d, n) => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const agDiff = (a, b) => Math.round((new Date(a + "T12:00:00Z") - new Date(b + "T12:00:00Z")) / 864e5);
+const agWd = d => (new Date(d + "T12:00:00Z").getUTCDay() + 6) % 7;
+const agStag = d => { const y = +d.slice(0, 4), m = +d.slice(5, 7), a = m >= 9 ? y : y - 1; return a + "/" + String(a + 1).slice(2); };
+const agR1 = x => Math.round(x * 10) / 10, agR2 = x => Math.round((+x || 0) * 100) / 100;
+const agConta = (l, f) => { const o = {}; l.forEach(x => { const k = f(x); o[k] = (o[k] || 0) + 1; }); return o; };
+const agOrd = o => Object.fromEntries(Object.entries(o).sort((a, b) => a[0] < b[0] ? -1 : 1));
+const agTop = c => c.split("/")[0].trim();
+const agErr = t => { const e = new Error(t); e.ag = true; return e; };
+const AG_PROD = [[/annuale/i, /bisett/i, "Annuale bisettimanale"], [/quadri|quandri/i, /bisett/i, "Quadrimestrale bisettimanale"], [/online/i, /quadri/i, "Online quadrimestrale"], [/online/i, /annuale/i, "Online annuale"], [/quadri|quandri/i, /./, "Quadrimestrale settimanale"], [/annuale/i, /./, "Annuale settimanale"], [/carnet 10/i, /./, "Carnet 10"], [/carnet 5/i, /./, "Carnet 5"], [/carnet 3/i, /./, "Carnet 3"], [/singola/i, /./, "Lezione singola"]];
+/* nuovi carichi di crediti dall'ultimo aggiornamento: propone il prodotto, poi conferma chi carica */
+function agNuoviCarichi(P0, cred) {
+  const da = ((P0.fonti || {}).bookyway || {}).al || P0.generato, noti = new Set(P0.acquisti.map(a => a.pid + "|" + a.data + "|" + a.crediti)), visti = new Set((((P0.fonti || {}).bookyway || {}).scartati) || []);
+  const ops = cred.filter(c => /^(Crediti aggiunti|Acquisto crediti|Crediti rimossi)$/.test(c["Tipo Operazione"] || "")).map(c => ({ pid: c.Id, nome: `${String(c.Nome || "").trim()} ${String(c.Cognome || "").trim()}`, n: +c.Crediti, d: String(c["Data Operazione"]).slice(0, 10), tit: (c.Titolo || "").trim(), nota: String(c.Motivazione || "").trim(), op: c["Tipo Operazione"] }));
+  return ops.filter(o => o.n > 0 && o.d >= da && !noti.has(o.pid + "|" + o.d + "|" + o.n) && !visti.has(o.pid + "|" + o.d + "|" + o.n)).map(o => {
+    const online = o.op === "Acquisto crediti";
+    const tolti = ops.some(x => x.pid === o.pid && x.n === -o.n && x.d >= o.d && agDiff(x.d, o.d) <= 2);
+    let prod = null; if (o.tit) { const m = AG_PROD.find(([a, b]) => a.test(o.tit) && b.test(o.tit)); prod = m ? m[2] : null; }
+    let certo = !!prod && !tolti;
+    if (!prod && !o.tit) prod = o.n === 10 ? "Carnet 10" : null;
+    if (tolti) prod = "NO";
+    return { ...o, key: o.pid + "|" + o.d + "|" + o.n, online, prod, certo };
+  }).sort((a, b) => a.d < b.d ? -1 : 1);
+}
+function agTrend(mr, mp, ora, sp, prima, inizio) {
+  if (ora === 0 && sp > 0) return "non tornata";
+  if (mp === 0 && mr === 0) return "ferma";
+  if (mp === 0) return prima >= inizio ? "nuova" : "in crescita";
+  const r = mr / mp; return r < .75 ? "in calo" : r > 1.25 ? "in crescita" : "stabile";
+}
+/* ---------- BookyWay */
+function agBookyway(N, P0, F, oggi, scelte) {
+  const vero = p => p["In lista di attesa"] !== "Si", g = p => String(p["Data Inizio"]).slice(0, 10), ora = p => String(p["Data Inizio"]).slice(11, 16), nomeA = p => p["Nome Attività"];
+  const pres = F.pres.filter(p => vero(p) && g(p) < oggi), SNx = agStag(oggi), s0 = SNx.slice(0, 4) + "-09-01", sp0 = (+SNx.slice(0, 4) - 1) + "-09-01", ieri = agG(oggi, -1);
+  if (SNx !== P0.stagione_corrente) throw agErr(`È iniziata la stagione ${SNx}: il passaggio di stagione va preparato da Roberto prima di caricare.`);
+  /* il file deve contenere tutto lo storico */
+  const mesiP = agConta(pres, p => g(p).slice(0, 7)), manca = P0.presenze_mese.filter(([m, n]) => m < P0.generato.slice(0, 7) && (mesiP[m] || 0) < n * .97 - 2);
+  if (manca.length) throw agErr(`Il report Presenze non contiene tutto lo storico (mancano lezioni di ${manca.slice(0, 3).map(x => x[0].slice(5) + "/" + x[0].slice(0, 4)).join(", ")}). Riscaricalo mettendo «Da» 01/09/2024 e «A» la data di oggi.`);
+  const uCred = F.cred.reduce((a, c) => { const d = String(c["Data Operazione"]).slice(0, 10); return d > a ? d : a; }, ""), aC = ((P0.fonti || {}).bookyway || {}).ultima_op || "";
+  if (uCred < aC) throw agErr(`Il report Utilizzo crediti è più vecchio di quello già caricato (ultima operazione ${dIt(uCred)}, nel cruscotto ${dIt(aC)}). Riscaricalo.`);
+  const pCred = F.cred.reduce((a, c) => { const d = String(c["Data Operazione"]).slice(0, 10); return d < a ? d : a; }, "9999");
+  if (pCred > P0.generato) throw agErr("Il report Utilizzo crediti parte troppo tardi: riscaricalo mettendo «Da» 01/09/2024.");
+  if (F.anag.length < P0.snapshot.anagrafica * .9) throw agErr(`Il file Anagrafiche ha solo ${F.anag.length} persone, nel cruscotto sono ${P0.snapshot.anagrafica}. Riscaricalo.`);
+  N.generato = oggi;
+  const SALA = {}; P0.sessioni.forEach(s => SALA[s[2]] = s[3]); Object.values(P0.calendario).flat().forEach(c => { if (!SALA[c.classe] || SALA[c.classe] === "?") SALA[c.classe] = c.sala; });
+  const DISC = {}; Object.values(P0.calendario).flat().forEach(c => DISC[c.classe] = c.disciplina);
+  const salaDi = n => SALA[n] || (/guild|siena/i.test(n) ? "Guild Living" : /online/i.test(n) ? "Online" : /studio/i.test(n) ? "Studio Yoga Tribe" : "?"), discDi = n => DISC[n] || (/kundalini/i.test(n) ? "Kundalini" : /hatha/i.test(n) ? "Hatha" : /60/.test(n) ? "Yoga 60+" : "Altro");
+  const nuoviCorsi = [...new Set(pres.filter(p => g(p) >= s0).map(nomeA))].filter(n => !SALA[n]);
+  /* sessioni, presenze per mese, calendario, dettaglio corsi */
+  const gr = (l, f) => { const m = new Map(); l.forEach(x => { const k = f(x); m.has(k) ? m.get(k).push(x) : m.set(k, [x]); }); return m; };
+  N.sessioni = [...gr(pres.filter(p => g(p) >= "2025-09-01"), p => [g(p), ora(p), nomeA(p)].join("|"))].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([k, l]) => { const [d, h, n] = [g(l[0]), ora(l[0]), nomeA(l[0])]; return [d, h, n, salaDi(n), l[0].Istruttori || "Francesca Buffa", l.length, l[0]["Durata/minuti"]]; });
+  N.presenze_mese = Object.entries(agOrd(mesiP));
+  const cal = [], cd = {}, idx = l => Object.fromEntries(l.map((k, i) => [k, i]));
+  gr(pres.filter(p => g(p) >= s0), p => [agWd(g(p)), ora(p), nomeA(p)].join("|")).forEach((l, k) => {
+    const [gg, h] = k.split("|"), n = nomeA(l[0]), ses = agConta(l, g), pp = gr(l, p => p.Id), c = (P0.corsi_det[SNx] || {})[k], io = idx(((c || {}).pers || []).map(r => r[0]));
+    cal.push({ gg: +gg, ora: h, classe: n, sala: salaDi(n), disciplina: discDi(n), sessioni: Object.keys(ses).length, presenze: l.length, media: agR1(l.length / Object.keys(ses).length), ist: l[0].Istruttori || "", durata: l[0]["Durata/minuti"] });
+    cd[k] = { sess: Object.entries(agOrd(ses)), pers: [...pp].map(([id, v]) => { const ds = v.map(g).sort(); return [id, v.length, ds[ds.length - 1], ds[0]]; }).sort((a, b) => b[1] - a[1] || (io[a[0]] ?? 1e6) - (io[b[0]] ?? 1e6)) };
+  });
+  const kC = c => [c.gg, c.ora, c.classe].join("|"), oC = idx((P0.calendario[SNx] || []).map(kC)), oD = idx(Object.keys(P0.corsi_det[SNx] || {}));
+  N.calendario[SNx] = cal.sort((a, b) => (oC[kC(a)] ?? 999) - (oC[kC(b)] ?? 999));
+  N.corsi_det[SNx] = Object.fromEntries(Object.entries(cd).sort((a, b) => (oD[a[0]] ?? 999) - (oD[b[0]] ?? 999)));
+  const sett = {}; pres.filter(p => g(p) >= "2025-09-01").forEach(p => { const w = agG(g(p), -agWd(g(p))); (sett[w] = sett[w] || new Set()).add(p.Id); });
+  N.andamento.persone_sett = agOrd(Object.fromEntries([...new Set([...Object.keys(P0.andamento.persone_sett), ...Object.keys(sett)])].map(w => [w, sett[w] ? sett[w].size : 0])));
+  /* mesi del confronto: gli ultimi tre mesi pieni di attività e i tre prima, senza l'estate */
+  const pieni = Object.keys(mesiP).filter(m => m < oggi.slice(0, 7) && !["06", "07", "08", "09"].includes(m.slice(5))).sort();
+  N.trend_info = { mesi_recenti: pieni.slice(-3), mesi_prima: pieni.slice(-6, -3) };
+  /* acquisti nuovi confermati */
+  const Ab = new Map(F.anag.map(a => [a.Id, a])), Sb = new Map(F.scad.map(a => [a.Id, a])), GP = gr([...pres].sort((a, b) => a["Data Inizio"] < b["Data Inizio"] ? -1 : 1), p => p.Id);
+  const nomeDi = a => `${a.Nome} ${a.Cognome}`, haP = new Map(N.persone.map(p => [p.id, p])), carichi = agNuoviCarichi(P0, F.cred), scartati = [], CITTA = {}; P0.acquisti.forEach(a => CITTA[a.sala] = a.citta);
+  const nuovaP = (id, nome) => { const p = { id, nome, crediti: 0, scadenza: "", acquisti: 0, crediti_comprati: 0, ultimo_acquisto: "", ultimo_prodotto: "", stagioni: [], presenze: 0, ultima_presenza: "", gg_assenza: null, classe: "", classi: [], mesi: {}, prima_presenza: "", trend: "ferma", ora: 0, prima: 0, stag_prec: 0, media_recente: 0, media_prima: 0 }; N.persone.push(p); haP.set(id, p); return p; };
+  const aggiunti = [];
+  carichi.forEach(o => {
+    const prod = scelte[o.key] || o.prod;
+    if (!prod) throw agErr(`Scegli che cosa ha comprato ${o.nome} il ${dIt(o.d)}.`);
+    if (prod === "NO") { scartati.push(o.key); return; }
+    const a = Ab.get(o.pid), p = haP.get(o.pid) || nuovaP(o.pid, a ? nomeDi(a) : o.nome), rinnovo = p.acquisti > 0, st = agStag(o.d);
+    p.acquisti++; p.crediti_comprati += o.n; p.ultimo_acquisto = o.d; p.ultimo_prodotto = prod; if (!p.stagioni.includes(st)) p.stagioni.push(st);
+    N.acquisti.push({ pid: o.pid, nome: p.nome, data: o.d, stagione: st, prodotto: prod, crediti: o.n, sala: "Non attribuita", citta: "Non attribuita", disciplina: "Altro", rinnovo, online: o.online, attrib: "nessuna" });
+    N.incassi.pagamenti.push({ pid: o.pid, nome: p.nome, data: o.d, prodotto: prod, crediti: o.n, stato: o.online ? "online" : "non_trovato", mov: null, key: `pag:${o.pid}:${o.d}:${o.n}` });
+    N.richiami = N.richiami.filter(r => r.nome !== p.nome); aggiunti.push(o);
+  });
+  /* chi non aveva ancora una sala: si attribuisce appena viene a lezione */
+  N.acquisti.filter(a => a.attrib === "nessuna" && a.stagione === SNx).forEach(a => {
+    const c = Object.entries(agConta((GP.get(a.pid) || []).filter(p => g(p) >= a.data), nomeA)).sort((x, y) => y[1] - x[1])[0];
+    if (c && salaDi(c[0]) !== "?") { a.sala = salaDi(c[0]); a.citta = CITTA[a.sala] || (a.sala === "Online" ? "Online" : "Non attribuita"); a.disciplina = discDi(c[0]); a.attrib = "presenze"; }
+  });
+  GP.forEach((l, id) => { if (!haP.has(id) && Ab.has(id) && g(l[0]) >= P0.generato) nuovaP(id, nomeDi(Ab.get(id))); });
+  F.anag.forEach(a => { if (!haP.has(a.Id) && +a["Crediti disponibili"] > 0) nuovaP(a.Id, nomeDi(a)); });
+  const pc = (+oggi.slice(0, 4) - 1) + oggi.slice(4);
+  N.persone.forEach(x => {
+    const l = GP.get(x.id) || [], ds = l.map(g), a = Ab.get(x.id), io = idx(x.classi.map(c => c.c)), cl = Object.entries(agConta(l, p => nomeA(p).trim())).sort((u, v) => v[1] - u[1] || (io[u[0]] ?? 99) - (io[v[0]] ?? 99)).slice(0, 5), mesi = agConta(l, p => g(p).slice(0, 7));
+    x.crediti = a ? +a["Crediti disponibili"] || 0 : 0;
+    if (Sb.has(x.id)) x.scadenza = String(Sb.get(x.id).Scadenza).slice(0, 10); else if (x.crediti === 0) x.scadenza = "";
+    /* lezioni segnate a mano fuori dal calendario BookyWay: non si perdono finché non arriva una presenza più recente */
+    const nota = F.cred.filter(c => c.Id === x.id && c["Tipo Operazione"] === "Crediti rimossi" && +c.Crediti < 0 && /lezione/i.test(c.Motivazione || "")).map(c => { const m = /(\d{1,2})\/(\d{1,2})/.exec(c.Motivazione); const op = String(c["Data Operazione"]).slice(0, 10); if (!m) return ""; let d = `${op.slice(0, 4)}-${agP2(m[2])}-${agP2(m[1])}`; if (d > op) d = (+op.slice(0, 4) - 1) + d.slice(4); return agDiff(op, d) <= 60 && +m[2] <= 12 ? d : ""; }).filter(d => d && d < oggi).sort().pop() || "";
+    const fine = [ds[ds.length - 1] || "", nota].sort().pop();
+    x.presenze = l.length; x.ultima_presenza = fine; x.prima_presenza = ds[0] || nota || ""; x.gg_assenza = fine ? agDiff(ieri, fine) : x.gg_assenza;
+    if (cl.length) x.classe = cl[0][0]; x.classi = cl.map(([c, n]) => ({ c, n })); x.mesi = agOrd(mesi);
+    x.ora = ds.filter(d => d >= s0).length; x.prima = ds.filter(d => d >= sp0 && d < pc).length; x.stag_prec = ds.filter(d => d >= sp0 && d < s0).length;
+    x.media_recente = agR1(N.trend_info.mesi_recenti.reduce((t, m) => t + (mesi[m] || 0), 0) / 3); x.media_prima = agR1(N.trend_info.mesi_prima.reduce((t, m) => t + (mesi[m] || 0), 0) / 3);
+    x.trend = agTrend(x.media_recente, x.media_prima, x.ora, x.stag_prec, x.prima_presenza || "9999", s0);
+    if (x.trend === "ferma" && x.prima_presenza >= s0) x.trend = "nuova";
+  });
+  const P = N.persone, pr30 = x => x.ultima_presenza && x.gg_assenza <= 30, som = (l, f) => l.reduce((t, x) => t + (+f(x) || 0), 0);
+  N.snapshot = { anagrafica: F.anag.length, attivi: P.filter(x => x.crediti > 0).length, presenti30: P.filter(pr30).length, dormienti: P.filter(x => x.crediti > 0 && !pr30(x)).length, crediti_residui: som(P, x => x.crediti), scad_persone: F.scad.length, scad_crediti: som(F.scad, x => x["Crediti disponibili"]) };
+  N.scadenze = F.scad.map(s => ({ nome: nomeDi(s), crediti: +s["Crediti disponibili"], scadenza: String(s.Scadenza).slice(0, 10), settimane: agDiff(String(s.Scadenza).slice(0, 10), oggi) / 7 }));
+  const pn = new Map(P.map(x => [x.nome, x])); N.richiami.forEach(r => { const x = pn.get(r.nome); if (x) { r.crediti = x.crediti; r.ultima_presenza = x.ultima_presenza; } });
+  N.andamento.storia = N.andamento.storia.filter(x => x.data !== oggi).concat({ data: oggi, attivi: N.snapshot.attivi, presenti30: N.snapshot.presenti30, dormienti: N.snapshot.dormienti, scad_crediti: N.snapshot.scad_crediti, anagrafica: F.anag.length });
+  N.incassi.generato = oggi;
+  const vd = new Map(P0.incassi.debiti.map(d => [d.pid + ":" + d.lezioni, d]));
+  N.incassi.debiti = F.anag.filter(a => +a.Debito > 0).map(a => vd.get(a.Id + ":" + a.Debito) || { pid: a.Id, nome: nomeDi(a), lezioni: +a.Debito, ultima_presenza: (haP.get(a.Id) || {}).ultima_presenza || "", ultimo_acquisto: (haP.get(a.Id) || {}).ultimo_acquisto || "", key: `deb:${a.Id}:${a.Debito}` });
+  N.incassi.rinnovi = [...P].sort((a, b) => a.crediti - b.crediti || (a.nome < b.nome ? -1 : 1)).map(x => ({ x, gi: x.scadenza && x.crediti > 0 ? agDiff(x.scadenza, oggi) : null })).filter(({ x, gi }) => (x.crediti > 0 && x.crediti <= 2) || (gi !== null && gi <= 30)).map(({ x, gi }) => ({ pid: x.id, nome: x.nome, crediti: x.crediti, scadenza: x.scadenza, giorni: gi, prodotto: x.ultimo_prodotto, key: `rin:${x.id}:${x.ultimo_acquisto}` }));
+  return { ultima_op: uCred, scartati, aggiunti, nuoviCorsi };
+}
+/* ---------- Sibill */
+function agSibIncl(x) {
+  if (x.Nascosta === "YES") return false;
+  const cp = String(x.Controparte || "").toUpperCase(), ds = String(x.Descrizione || "").trim(), conto = x["Nome conto"] || x.Istituto || "";
+  if (x.Istituto === "BPER" && cp.includes("PAYPAL") && (+x.Addebiti || ds === "Transfer")) return false;
+  if (conto.startsWith("Paypal") && !x.Controparte && (x.Descrizione === "Deposit" || x.Descrizione === "Withdrawal")) return false;
+  return true;
+}
+const agMov = x => [String(x["Data Contabile"]).slice(0, 10), agR2(x.Accrediti), agR2(x.Addebiti), String(x.Categoria || "").trim() || "Non categorizzato", (String(x.Controparte || "").trim() || String(x.Descrizione || "").trim()).slice(0, 42)];
+function agSibill(N, P0, R, oggi) {
+  const M = R.filter(agSibIncl).map(agMov), prec = P0.movimenti, min = M.reduce((a, m) => m[0] < a ? m[0] : a, "9999"), max = M.reduce((a, m) => m[0] > a ? m[0] : a, "");
+  const min0 = prec.reduce((a, m) => m[0] < a ? m[0] : a, "9999"), max0 = prec.reduce((a, m) => m[0] > a ? m[0] : a, "");
+  if (min > min0) throw agErr(`Il file di Sibill parte dal ${dIt(min)}, invece deve partire dal ${dIt(min0)}. In Sibill togli tutti i filtri e riscaricalo.`);
+  if (max < max0) throw agErr(`Il file di Sibill è più vecchio di quello già nel cruscotto (ultimo movimento ${dIt(max)}, nel cruscotto ${dIt(max0)}). Riscaricalo.`);
+  if (M.length < prec.length * .97) throw agErr(`Il file di Sibill ha solo ${fmt(M.length)} movimenti, nel cruscotto sono ${fmt(prec.length)}. In Sibill togli tutti i filtri e riscaricalo.`);
+  N.movimenti = M;
+  const me = {}, ce = {};
+  M.forEach(m => {
+    const k = m[0].slice(0, 7), o = me[k] = me[k] || { in: 0, out: 0, cat: {} }, c = agTop(m[3]), r = ce[agStag(m[0])] = ce[agStag(m[0])] || { entrate: {}, uscite: {} };
+    o.in += m[1]; o.out += m[2]; if (m[1]) { o.cat[c] = (o.cat[c] || 0) + m[1]; r.entrate[c] = (r.entrate[c] || 0) + m[1]; } if (m[2]) r.uscite[c] = (r.uscite[c] || 0) + m[2];
+  });
+  const ar = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v)]));
+  N.mensili = Object.keys(me).sort().map(k => ({ m: k, in: Math.round(me[k].in), out: Math.round(me[k].out), cat: ar(me[k].cat) }));
+  N.conto_economico = Object.fromEntries(Object.entries(ce).map(([s, r]) => [s, { entrate: Object.fromEntries(Object.entries(ar(r.entrate)).sort((a, b) => b[1] - a[1])), uscite: Object.fromEntries(Object.entries(ar(r.uscite)).sort((a, b) => b[1] - a[1])) }]));
+  const K = ["ricarica PayPal (la spesa è già sul conto PayPal)", "giroconto PayPal", "nascosto in Sibill", "accrediti Stripe nascosti in Sibill"], gi = Object.fromEntries(K.map(k => [k, 0])); let ns = 0;
+  R.forEach(x => { const a = +x.Accrediti || 0, o = +x.Addebiti || 0; if (x.Nascosta === "YES") { if (String(x.Categoria || "").trim() === "Stripe") { gi[K[3]] += a; ns++; } else gi[K[2]] += a + o; } else if (!agSibIncl(x)) { if (x.Istituto === "BPER" && o) gi[K[0]] += o; else gi[K[1]] += a + o; } });
+  N.giroconti_esclusi = ar(gi); N.stripe_nascosti = [ns, Math.round(gi[K[3]])];
+  return { ultimo: max, senzaCat: M.filter(m => m[3] === "Non categorizzato" && m[0] > max0).length };
+}
+/* pagamenti in banca per gli acquisti ancora aperti. Nome e cognome devono esserci tutti e due. */
+function agPagamenti(N, R) {
+  const out = [], movs = R.filter(x => agSibIncl(x) && +x.Accrediti > 0), usati = new Set(N.incassi.pagamenti.flatMap(p => p.mov ? p.mov.pagamenti.map(m => p.pid + "|" + m.d + "|" + m.importo) : []));
+  const NO = /doposcuola|eventi|solstizio|gestione|aps|vivitribe|conto terzi|individuale|accompagno|finanziamento|liberale|stripe|bandi/i;
+  const aperti = N.incassi.pagamenti.filter(p => (p.stato === "non_trovato" || p.stato === "parziale") && !FATTI[p.key]);
+  aperti.forEach(p => {
+    const nt = agNorm(p.nome).split(/\s+/).filter(w => w.length > 2), piu = aperti.filter(q => q.pid === p.pid).length > 1, prezzo = incPrezzo(p.prodotto);
+    movs.forEach(x => {
+      const d = String(x["Data Contabile"]).slice(0, 10), imp = agR2(x.Accrediti), cat = String(x.Categoria || "").trim();
+      const fuori = agTop(cat) && NO.test(cat), dice = /abbonament|carnet|quadrimestr|annuale/i.test(x.Descrizione || "");
+      if (d < agG(p.data, -30) || (fuori && !dice) || usati.has(p.pid + "|" + d + "|" + imp)) return;
+      const tw = new Set(agNorm(x.Controparte + " " + x.Descrizione).split(/\s+/)); if (!nt.every(w => tw.has(w))) return;
+      out.push({ id: p.key + "|" + (x.Riferimento || d + imp), key: p.key, nome: p.nome, prodotto: p.prodotto, prezzo, gia: p.mov ? p.mov.totale : 0, d, importo: imp, da: String(x.Controparte || "").slice(0, 42), cat: cat || "senza categoria", certo: !piu && !fuori && /^abbonamento/i.test(cat) && (!prezzo || imp >= prezzo * .2), causale: String(x.Descrizione || "").slice(0, 80) });
+    });
+  });
+  return out;
+}
+function agApplicaPag(N, prop, si) {
+  prop.filter(x => si[x.id] ?? x.certo).forEach(x => {
+    const p = N.incassi.pagamenti.find(q => q.key === x.key); if (!p) return;
+    p.mov = p.mov || { pagamenti: [], totale: 0, prezzo: x.prezzo }; p.mov.pagamenti = p.mov.pagamenti.concat({ d: x.d, importo: x.importo, da: x.da }).sort((a, b) => a.d < b.d ? -1 : 1);
+    p.mov.totale = agR2(p.mov.pagamenti.reduce((t, m) => t + m.importo, 0));
+    const ok = !x.prezzo || p.mov.totale >= x.prezzo - 1 || Math.abs(p.mov.totale - x.prezzo * .9) < 1; p.stato = ok ? "banca" : "parziale";
+    const a = N.acquisti.find(q => q.pid === p.pid && q.data === p.data && q.prodotto === p.prodotto); if (a && ok) a.pagato = p.mov.totale;
+  });
+}
+/* ---------- registro del doposcuola: verde = pagato, rosso = ritirato, rosa = documenti consegnati */
+function agRegFoglio(f) {
+  const R = f.righe, c = (r, k) => (R[r] && R[r][k]) || { v: null, f: null, fill: null }, S0 = v => String(v ?? "").trim(), verde = x => x.fill === "FF00FF00", nm = v => typeof v === "number" ? v : null;
+  let h = -1; for (let r = 0; r < 3; r++) if ((R[r] || []).some(x => x && S0(x.v).toLowerCase() === "ottobre")) { h = r; break; }
+  if (h < 0) return null;
+  const mc = {}; R[h].forEach((x, k) => { const m = x ? S0(x.v).toLowerCase() : ""; if (agMESI.includes(m) && !(m in mc)) mc[m] = k; });
+  let nc = R[h].findIndex(x => x && /^bambin/i.test(S0(x.v))); if (nc < 0) nc = 0;
+  const o = { bimbi: [], sett: {}, comp: {}, compp: {}, subs: [], tot: {}, mesi: agMESI.filter(m => m in mc) }, E = Object.entries(mc);
+  for (let r = h + 1; r < R.length; r++) {
+    const lab = S0(c(r, nc).v), somma = E.some(([, k]) => S0(c(r, k).f).toUpperCase().startsWith("=SUM"));
+    if (r === h + 1 && !lab) { E.forEach(([m, k]) => { const v = nm(c(r, k).v); if (v !== null) o.sett[m] = Math.trunc(v); }); continue; }
+    if (!lab || /^[\d.,\s]+$/.test(lab)) { if (somma) E.forEach(([m, k]) => o.tot[m] = nm(c(r, k).v) || 0); continue; }
+    const low = lab.toLowerCase();
+    if (low.startsWith("quota per yt")) continue;
+    if (low.startsWith("quota")) { E.forEach(([m, k]) => { const v = nm(c(r, k).v); if (v !== null) { o.comp[m] = v; o.compp[m] = verde(c(r, k)); } }); continue; }
+    if (low.startsWith("sostituz")) { E.forEach(([m, k]) => { const v = nm(c(r, k).v); if (v) o.subs.push({ mese: m, importo: v, pagata: verde(c(r, k)), nota: lab }); }); continue; }
+    const mesi = {}; E.forEach(([m, k]) => { const v = nm(c(r, k).v); if (v !== null && v > 0 && !c(r, k).f) mesi[m] = { dovuto: v, pagato: verde(c(r, k)) }; });
+    const t = lab.split(/\s+/); o.bimbi.push({ nome: t[0][0].toUpperCase() + t[0].slice(1).toLowerCase() + " " + t.slice(1).map(w => w[0].toUpperCase() + ".").join(" "), full: lab, mesi, fill: c(r, nc).fill });
+  }
+  return o;
+}
+function agRegistro(N, fogli, oggi) {
+  const T = N.dop, av = [], full = new Map(), REG = {};
+  T.attivita.forEach(a => { const f = fogli.find(x => x.nome.trim() === a.foglio.trim()), r = f && agRegFoglio(f); if (r) REG[a.id] = r; else av.push(`Nel registro non trovo più il foglio «${a.foglio}»: i dati di quel corso restano quelli di prima.`); });
+  fogli.forEach(f => { if (!T.attivita.some(a => a.foglio.trim() === f.nome.trim()) && agRegFoglio(f)) av.push(`Nel registro c'è un foglio nuovo, «${f.nome}»: va collegato da Roberto, per ora non è contato.`); });
+  if (!Object.keys(REG).length) throw agErr("Non riconosco i fogli del registro doposcuola.");
+  T.attivita.forEach(a => {
+    const r = REG[a.id]; if (!r) return; const resto = r.bimbi.slice();
+    T.iscrizioni.filter(i => i.att === a.id).forEach(i => {
+      const k = resto.findIndex(b => b.nome.toLowerCase() === i.nome.toLowerCase()); if (k < 0) { av.push(`${i.nome} (${a.foglio}) non è più nel registro: resta con i dati di prima.`); return; }
+      const b = resto.splice(k, 1)[0], vecchi = i.mesi; i.mesi = {}; full.set(i, b.full);
+      Object.entries(b.mesi).forEach(([m, v]) => { i.mesi[m] = { ...v }; if (vecchi[m] && vecchi[m].banca && !v.pagato) i.mesi[m].banca = vecchi[m].banca; });
+      if (b.fill === "FFD5A6BD") i.doc = true;
+    });
+    let ult = T.iscrizioni.reduce((u, i, k) => i.att === a.id ? k : u, T.iscrizioni.length - 1);
+    resto.forEach(b => {
+      const stesso = T.iscrizioni.find(i => i.nome.toLowerCase() === b.nome.toLowerCase() && (!full.has(i) || agNorm(full.get(i)) === agNorm(b.full)));
+      let hsh = 5381; for (const ch of agNorm(b.full)) hsh = (hsh * 33 ^ ch.charCodeAt(0)) >>> 0;
+      const i = { att: a.id, nome: b.nome, key: stesso ? stesso.key : "n" + hsh.toString(16), doc: b.fill === "FFD5A6BD" || !!(stesso && stesso.doc), ritiro_dal: null, mesi: b.mesi };
+      T.iscrizioni.splice(++ult, 0, i); full.set(i, b.full); av.push(`Nuova iscrizione al doposcuola: ${b.nome} (${a.scuola}).`);
+    });
+    r.bimbi.filter(b => b.fill === "FFFF0000").forEach(b => { const i = T.iscrizioni.find(x => x.att === a.id && x.nome.toLowerCase() === b.nome.toLowerCase()); if (i && !i.ritiro_dal) { const u = Math.max(-1, ...Object.keys(i.mesi).map(m => agMESI.indexOf(m))); i.ritiro_dal = agMESI[Math.min(u + 1, 9)]; av.push(`${b.nome} (${a.scuola}) è in rosso nel registro: segnato ritirato da ${i.ritiro_dal}.`); } });
+    a.settimane = r.sett; a.compenso = r.comp; a.compenso_pagato = Object.fromEntries(Object.keys(r.comp).map(m => [m, !!r.compp[m]])); a.sostituzioni = r.subs;
+    a.quadratura = Object.fromEntries(a.mesi.map(m => [m, [r.tot[m] || 0, T.iscrizioni.filter(i => i.att === a.id).reduce((t, i) => t + ((i.mesi[m] || {}).dovuto || 0), 0)]]));
+    a.mesi.forEach(m => { const [x, y] = a.quadratura[m]; if (Math.abs(x - y) > .01) av.push(`${a.foglio}, ${m}: il totale del foglio è ${eur(x)}, la somma dei bambini ${eur(y)}.`); });
+    a.bambini_full = undefined; delete a.bambini_full;
+  });
+  T.oggi = oggi; return { av, full };
+}
+/* quote del doposcuola arrivate in banca ma non ancora verdi nel registro: serve nome e cognome, e l'importo giusto */
+function agQuoteBanca(N, full, R, dal, s0) {
+  const dubbi = [], sl = []; full.forEach((nome, i) => Object.entries(i.mesi).forEach(([m, v]) => sl.push({ i, m, v, tk: agNorm(nome).split(/\s+/).filter(w => w.length > 2) }))); let n = 0;
+  R.filter(x => agSibIncl(x) && +x.Accrediti > 0 && String(x["Data Contabile"]).slice(0, 10) >= s0 && /^doposcuola/i.test(String(x.Categoria || "").trim() || "doposcuola")).sort((a, b) => a["Data Contabile"] < b["Data Contabile"] ? -1 : 1).forEach(x => {
+    const d = String(x["Data Contabile"]).slice(0, 10), imp = agR2(x.Accrediti), tw = new Set(agNorm(x.Controparte + " " + x.Descrizione).split(/\s+/)), isDop = /^doposcuola/i.test(String(x.Categoria || "").trim());
+    const c = sl.filter(s => s.tk.filter(w => tw.has(w)).length >= 2), info = { d, importo: imp, da: String(x.Controparte || "").slice(0, 42) };
+    if (!c.length) {
+      const forse = sl.filter(s => s.tk.some(w => w.length > 3 && tw.has(w))), k = agMESI.find(m => tw.has(m) || tw.has(m.slice(0, 3))) || agMESI[(+d.slice(5, 7) + 3) % 12];
+      if (forse.length && forse.filter(s => s.m === k).every(s => s.v.pagato || s.v.banca)) return; /* quota già verde: nome scritto male nella causale */
+      if (isDop && d > dal) dubbi.push({ ...info, testo: String(x.Descrizione || "").slice(0, 80) }); return; }
+    let mm = agMESI.filter(m => tw.has(m)); const espl = mm.length > 0;
+    if (!espl) { let k = +d.slice(5, 7) + (+d.slice(8) >= 25 ? 1 : 0); if (k > 12) k = 1; mm = [agMESI[(k + 3) % 12]].filter(Boolean); }
+    let q = c.filter(s => mm.includes(s.m)); if (Math.abs(q.reduce((t, s) => t + s.v.dovuto, 0) - imp) > .01) { const u = q.filter(s => Math.abs(s.v.dovuto - imp) < .01); q = u.length === 1 ? u : []; }
+    if (!q.length) { if (d > dal && c.some(s => mm.includes(s.m) ? !s.v.pagato && !s.v.banca : false)) dubbi.push({ ...info, testo: String(x.Descrizione || "").slice(0, 80) }); return; }
+    q.forEach(s => { if (!s.v.pagato && !s.v.banca) { s.v.banca = { ...info, importo: q.length > 1 ? s.v.dovuto : imp, come: espl ? "esplicito" : "mese dedotto" }; n++; } });
+  });
+  return { n, dubbi };
+}
+/* ---------- tutto insieme: parte dall'istantanea in uso e cambia solo quello che i file caricati contengono */
+function agCalcola(P0, F, oggi, chi, scelte = {}, si = {}) {
+  const N = JSON.parse(JSON.stringify(P0)), av = [], es = {}; N.fonti = N.fonti || {};
+  const segna = (k, al, extra) => N.fonti[k] = { al, caricato: oggi, da: chi, ...extra };
+  if (F.pres && F.cred && F.scad && F.anag) { es.bw = agBookyway(N, P0, F, oggi, scelte); segna("bookyway", oggi, { ultima_op: es.bw.ultima_op, scartati: [...(((P0.fonti || {}).bookyway || {}).scartati || []), ...es.bw.scartati].slice(-200) }); es.bw.nuoviCorsi.forEach(n => av.push(`Corso nuovo in BookyWay: «${n}». Controlla la sala in Attività e insegnanti.`)); }
+  if (F.sib) { es.sib = agSibill(N, P0, F.sib, oggi); segna("sibill", es.sib.ultimo); if (es.sib.senzaCat) av.push(`${es.sib.senzaCat} movimenti nuovi senza categoria in Sibill: finché non la metti restano in «Non categorizzato».`); }
+  if (F.reg) { es.reg = agRegistro(N, F.reg, oggi); segna("registro", oggi); av.push(...es.reg.av); }
+  if (F.sib) { es.prop = agPagamenti(N, F.sib); agApplicaPag(N, es.prop, si); }
+  if (F.sib && F.reg) { es.quote = agQuoteBanca(N, es.reg.full, F.sib, P0.generato, N.stagione_corrente.slice(0, 4) + "-09-01"); es.quote.dubbi.forEach(q => av.push(`Doposcuola, ${eur(q.importo)} del ${dIt(q.d)} da ${q.da || "nome assente"}: non riesco ad abbinarlo a una quota. Causale: ${q.testo}`)); }
+  if (F.soc) {
+    const s = F.soc, so = N.social, uP = so.profilo[so.profilo.length - 1] || {}, uN = so.newsletter[so.newsletter.length - 1] || {}, agg = (l, r) => l.filter(x => x.data !== oggi).concat({ ...(l.find(x => x.data === oggi) || {}), ...r });
+    if (s.ig) { so.profilo = agg(so.profilo, { data: oggi, ...(s.ig ? { ig_follower: s.ig } : {}), ...(s.fb ? { fb_follower: s.fb } : {}) }); so.aggiornato = oggi; }
+    if (s.contatti || s.iscritti) so.newsletter = agg(so.newsletter, { data: oggi, contatti: s.contatti || uN.contatti, iscritti: s.iscritti || uN.iscritti, ...(s.disiscritti ? { disiscritti: s.disiscritti } : {}), nota: "Numeri scritti a mano da " + chi });
+    segna("social", oggi);
+  }
+  N.da_controllare = { data: oggi, voci: av };
+  return { N, av, es };
+}
+
+
+/* ============================================================ AGGIORNA I DATI: LA PAGINA
+   1. si scaricano i file dai siti, così come sono   2. si trascinano qui   3. si controlla   4. si salva */
+const AGG = { F: {}, nomi: {}, err: [], lav: false, ris: null, scelte: {}, si: {}, soc: {}, link: "", vers: null, pw: false };
+const agOggi = () => isoD(new Date());
+const agFonte = k => fonti().find(f => f.k === k) || { gg: 0, d: "", cls: "warn" };
+const AG_LINK = { bw: "https://admin.bookyway.com/v2/statistics", sib: "https://app.sibill.com/transactions/movements" };
+/* chi può salvare: serve la password, anche se si è entrati con il link privato. La stessa regola è nel database. */
+async function agConPassword() {
+  if (window.YT_ANTEPRIMA) return true;
+  try {
+    const s = (await window.YTSB.auth.getSession()).data.session; if (!s) return false;
+    const p = JSON.parse(decodeURIComponent(escape(atob(s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")))));
+    return (p.amr || []).some(a => a.method === "password" && a.timestamp > Date.now() / 1000 - 12 * 3600 + 60);
+  } catch (e) { return false; }
+}
+function vAggiorna() {
+  const h = head("Aggiornamento", "Aggiorna i dati", "Scarica i file dai siti, così come sono, e trascinali qui. Il cruscotto li riconosce da solo e prima di salvare ti fa vedere che cosa cambia.");
+  if (AGG.pw === null) return h + `<p class="sub">Un attimo…</p>`;
+  if (!AGG.pw) return h + `<div class="agg-w" style="max-width:460px">${AGG.err.map(e => `<div class="note n-warn" role="alert">${esc(e)}</div>`).join("")}<form class="agg-c" id="ag-pw" style="grid-template-columns:1fr"><h2>Serve la password</h2><p class="sub">Questa pagina cambia i numeri di tutto il cruscotto. La password vale 12 ore.</p>
+      <input type="email" value="${esc((window.YT_ME || {}).email || "")}" autocomplete="username" readonly class="sr" tabindex="-1" aria-hidden="true">
+      <label class="fl" style="margin-top:8px">Password di ${esc((window.YT_ME || {}).email || "")}<input type="password" id="ag-pass" autocomplete="current-password" required></label>
+      <button class="btn main" type="submit" style="margin-top:8px">Continua</button><button class="lnk" type="button" data-a="agReset" style="margin-top:8px">Non ce l'ho o non la ricordo</button><p class="sub" id="ag-pm" role="status"></p></form></div>`;
+  if (AGG.ris) return h + agRevisione();
+  const bw = ["pres", "cred", "scad", "anag"], nBw = bw.filter(k => AGG.F[k]).length, c = (k, l) => `<span class="chip ${AGG.F[k] ? "c-ok" : "c-mut"}">${AGG.F[k] ? "✓ " : ""}${l}</span>`;
+  const st = k => { const f = agFonte(k); return `<span class="chip c-${f.cls === "ok" ? "ok" : f.cls}">${f.d ? "aggiornato " + quando(f.gg) : "mai caricato"}</span>`; };
+  const pronto = nBw === 4 || AGG.F.sib || AGG.F.reg || +AGG.soc.ig || +AGG.soc.contatti;
+  return h + `<div class="agg-w">
+    <section class="agg-c"><div><h2>BookyWay ${st("bookyway")}</h2><p class="sub">Quattro file dalla pagina Report. In «presenze» e «utilizzo crediti» metti <b>Da 01/09/2024</b>, <b>A ${dIt(agOggi())}</b>. In «scadenza dei crediti» metti <b>Da ${dIt(agOggi())}</b>, <b>A 31/12/2027</b>. Le anagrafiche non hanno date.</p></div><a class="btn" href="${AG_LINK.bw}" target="_blank" rel="noopener">Apri BookyWay</a>
+      <div class="agg-f">${c("pres", "Presenze")}${c("cred", "Utilizzo crediti")}${c("scad", "Scadenza crediti")}${c("anag", "Anagrafiche")}</div>${nBw && nBw < 4 ? `<p class="t-bad" style="grid-column:1/-1;font-size:13.5px">Servono tutti e quattro: ${bw.filter(k => !AGG.F[k]).map(k => AG_TIPI[k][0]).join(", ")} ${4 - nBw === 1 ? "manca" : "mancano"} ancora.</p>` : ""}</section>
+    <section class="agg-c"><div><h2>Sibill ${st("sibill")}</h2><p class="sub">In Movimenti togli tutti i filtri, poi premi l'icona di download in alto a destra.</p></div><a class="btn" href="${AG_LINK.sib}" target="_blank" rel="noopener">Apri Sibill</a><div class="agg-f">${c("sib", "Movimenti")}</div></section>
+    <section class="agg-c"><div><h2>Registro doposcuola ${st("registro")}</h2><p class="sub">Il foglio «Yoga nelle scuole 2026-2027»: File, Scarica, Microsoft Excel.</p></div><a class="btn" href="${esc(AGG.link || "https://drive.google.com/drive/search?q=Yoga%20nelle%20scuole%202026-2027")}" target="_blank" rel="noopener">${AGG.link ? "Apri il registro" : "Cercalo su Drive"}</a><div class="agg-f">${c("reg", "Registro")}</div></section>
+    <div class="agg-d" id="ag-drop"><strong>${AGG.lav ? "Leggo i file…" : "Trascina qui i file scaricati"}</strong><p>Anche tutti insieme. Restano sul tuo computer: nel cruscotto finiscono solo i numeri.</p>
+      <label class="btn main" for="ag-file">Scegli i file</label><input id="ag-file" type="file" multiple accept=".xlsx" class="sr"></div>
+    ${AGG.err.map(e => `<div class="note n-bad" role="alert">${esc(e)}</div>`).join("")}
+    <section class="agg-c"><div><h2>Social e newsletter ${st("social")}</h2><p class="sub">Questi si scrivono a mano. Lascia vuoto quello che non hai sotto mano: resta il numero di prima.</p></div>
+      <div class="agg-r">${[["ig", "Follower Instagram"], ["fb", "Follower Facebook"], ["contatti", "Contatti Mailchimp"], ["iscritti", "Iscritti Mailchimp"], ["disiscritti", "Disiscritti Mailchimp"]].map(([k, l]) => `<label class="fl">${l}<input type="number" min="1" inputmode="numeric" data-ags="${k}" value="${esc(AGG.soc[k] || "")}"></label>`).join("")}</div></section>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn main" type="button" data-a="agControlla" id="ag-go" ${pronto && !AGG.lav ? "" : "disabled"}>Controlla che cosa cambia</button><span class="sub">Non salva ancora niente.</span></div>
+    ${agVersioniHTML()}</div>`;
+}
+function agRevisione() {
+  const { N, av, es } = AGG.ris, a = D.snapshot, b = N.snapshot, T = [], r = (l, x, y, f = fmt) => T.push([l, f(x), f(y), y - x, f]);
+  if (es.bw) { r("Abbonati attivi", a.attivi, b.attivi); r("Venute in sala nell'ultimo mese", a.presenti30, b.presenti30); r("Hanno pagato e non vengono", a.dormienti, b.dormienti); r("Lezioni pagate da fare", a.crediti_residui, b.crediti_residui); r("Persone in anagrafica", a.anagrafica, b.anagrafica); r("Da rinnovare", D.incassi.rinnovi.length, N.incassi.rinnovi.length); }
+  const ap = X => X.incassi.pagamenti.filter(p => (p.stato === "non_trovato" || p.stato === "parziale") && !FATTI[p.key]).length; if (es.bw || es.sib) r("Pagamenti da chiarire", ap(D), ap(N));
+  if (es.sib) { const e = X => X.movimenti.filter(m => agStag(m[0]) === SN), s = (X, i) => Math.round(e(X).reduce((t, m) => t + m[i], 0)); r("Movimenti in banca", D.movimenti.length, N.movimenti.length); r("Entrate della stagione", s(D, 1), s(N, 1), eur); r("Uscite della stagione", s(D, 2), s(N, 2), eur); }
+  if (es.reg) { const q = X => X.dop.iscrizioni.reduce((t, i) => t + Object.values(i.mesi).filter(m => m.pagato || m.banca).length, 0); r("Iscrizioni al doposcuola", D.dop.iscrizioni.length, N.dop.iscrizioni.length); r("Quote doposcuola pagate", q(D), q(N)); }
+  if (AGG.ris.soc) { const u = (X, k, c) => { const l = X.social[k].filter(x => x[c]); return (l[l.length - 1] || {})[c] || 0; }; if (+AGG.soc.ig) r("Follower Instagram", u(D, "profilo", "ig_follower"), u(N, "profilo", "ig_follower")); if (+AGG.soc.contatti) r("Contatti Mailchimp", u(D, "newsletter", "contatti"), u(N, "newsletter", "contatti")); }
+  const prod = Object.keys((S.listino || {})[SN] || {}).concat(["Carnet gravidanza"]), manca = AGG.carichi.filter(o => !(AGG.scelte[o.key] || o.prod));
+  return `<div class="agg-w">
+    <section class="agg-c" style="grid-template-columns:minmax(0,1fr)"><h2>Che cosa cambia</h2><div class="agg-tb"><table class="agg-t"><thead><tr><th>Numero</th><th class="r">Prima</th><th class="r">Dopo</th><th class="r">Differenza</th></tr></thead><tbody>${T.map(([l, x, y, d, f]) => `<tr><td>${l}</td><td class="num">${x}</td><td class="num"><strong>${y}</strong></td><td class="num ${d ? "" : "t-mut"}">${d ? (d > 0 ? "+" : "−") + f(Math.abs(d)) : "uguale"}</td></tr>`).join("")}</tbody></table></div></section>
+    ${AGG.carichi.length ? `<section><h2 class="s">Acquisti nuovi</h2><p class="sub" style="margin:4px 0 12px">Crediti caricati su BookyWay dall'ultimo aggiornamento. Controlla che cosa hanno comprato: se era una correzione o un recupero, dillo qui.</p><ul class="inc-l">${AGG.carichi.map(o => { const v = AGG.scelte[o.key] || o.prod || ""; return `<li class="inc"><div class="inc-c"><strong class="inc-n">${esc(o.nome)}</strong>${o.certo ? "" : '<span class="chip c-warn">Da confermare</span>'}<p>${dIt(o.d)}, ${o.online ? "pagato con carta" : "caricato a mano"}${o.tit ? ", " + esc(o.tit) : ""}${o.nota && !o.online ? ", nota: " + esc(o.nota) : ""}</p></div><div class="inc-i num">${o.n} <small>${o.n === 1 ? "lezione" : "lezioni"}</small></div><div class="inc-b"><select data-agp="${esc(o.key)}" aria-label="Che cosa ha comprato ${esc(o.nome)}"><option value="">Scegli…</option>${[...new Set(prod.concat(v && v !== "NO" ? [v] : []))].map(p => `<option ${p === v ? "selected" : ""}>${esc(p)}</option>`).join("")}<option value="NO" ${v === "NO" ? "selected" : ""}>Non è un acquisto</option></select></div></li>`; }).join("")}</ul></section>` : ""}
+    ${(es.prop || []).length ? `<section><h2 class="s">Pagamenti trovati in banca</h2><p class="sub" style="margin:4px 0 12px">Il nome corrisponde. Togli la spunta se il bonifico era per altro. Quelli incerti non sono spuntati.</p><div class="inc-l">${es.prop.map(x => `<label class="agg-ck"><input type="checkbox" data-agx="${esc(x.id)}" ${(AGG.si[x.id] ?? x.certo) ? "checked" : ""}><span><strong>${esc(x.nome)}</strong>, ${eur(x.importo)} il ${dIt(x.d)} per ${esc(x.prodotto)}<small>${x.prezzo ? `Listino ${eur(x.prezzo)}${x.gia ? `, già arrivati ${eur(x.gia)}` : ""}. ` : ""}In Sibill: ${esc(x.cat)}${x.causale ? ", causale «" + esc(x.causale) + "»" : ""}</small></span></label>`).join("")}</div></section>` : ""}
+    ${av.length ? `<section class="note n-warn"><strong>Da controllare</strong><ul style="margin:6px 0 0;padding-left:18px">${av.map(v => `<li>${esc(v)}</li>`).join("")}</ul><p style="margin-top:8px">Puoi salvare lo stesso: queste voci restano in Oggi.</p></section>` : `<div class="note n-ok">Nessun dubbio: i file tornano.</div>`}
+    ${AGG.err.map(e => `<div class="note n-bad" role="alert">${esc(e)}</div>`).join("")}
+    ${manca.length ? `<div class="note n-bad">Prima scegli che cosa ha comprato: ${manca.map(o => esc(o.nome)).join(", ")}.</div>` : ""}
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main" type="button" data-a="agSalva" ${manca.length || AGG.lav ? "disabled" : ""}>${AGG.lav ? "Salvo…" : "Salva e aggiorna il cruscotto"}</button><button class="btn" type="button" data-a="agIndietro">Torna ai file</button></div></div>`;
+}
+function agVersioniHTML() {
+  if (!AGG.vers || AGG.vers.length < 2) return "";
+  return `<details class="chiusi"><summary>Versioni salvate (${AGG.vers.length})</summary><p class="sub" style="margin-bottom:10px">Se un aggiornamento è sbagliato puoi tornare a quello prima. Non si cancella niente.</p><ul class="inc-l">${AGG.vers.map((v, i) => `<li class="inc"><div class="inc-c"><strong class="inc-n">Dati al ${dIt(v.data)}</strong>${v.id === window.YT_IST ? '<span class="chip c-ok">In uso</span>' : ""}<p>${esc(v.fonte || "")}</p></div><div></div><div class="inc-b">${v.id === window.YT_IST ? "" : `<button class="btn sm" type="button" data-a="agRipristina" data-v="${v.id}">${AGG.conf === v.id ? "Conferma: usa questa" : "Usa questa"}</button>`}</div></li>`).join("")}</ul></details>`;
+}
+const agRender = () => { if (VIEW === "aggiorna") render(); };
+after.aggiorna = async () => {
+  const f = $("ag-pw"); if (f) f.onsubmit = agEntra;
+  const z = $("ag-drop"), i = $("ag-file");
+  if (z) { ["dragover", "dragenter"].forEach(e => z.addEventListener(e, x => { x.preventDefault(); z.classList.add("su"); })); ["dragleave", "drop"].forEach(e => z.addEventListener(e, x => { x.preventDefault(); z.classList.remove("su"); })); z.addEventListener("drop", x => agLeggi([...x.dataTransfer.files])); i.onchange = () => agLeggi([...i.files]); }
+  if (!AGG.visto) { AGG.visto = true; await agPrepara(); }
+};
+async function agPrepara() {
+  AGG.pw = await agConPassword();
+  if (AGG.pw && window.YTSB) {
+    const [v, l] = await Promise.all([window.YTSB.from("istantanee").select("id,data,fonte").order("data", { ascending: false }).order("id", { ascending: false }).limit(8), DB ? DB.doc("impostazioni/fonti").get().catch(() => null) : null]);
+    if (!v.error) AGG.vers = v.data; if (l && l.exists) { const u = String((l.data() || {}).registro || ""); if (/^https:\/\/docs\.google\.com\//.test(u)) AGG.link = u; }
+  }
+  agRender();
+}
+async function agEntra(e) {
+  e.preventDefault(); const m = $("ag-pm"); m.textContent = "Controllo…";
+  const r = await window.YTSB.auth.signInWithPassword({ email: window.YT_ME.email, password: $("ag-pass").value });
+  if (r.error) { m.textContent = /invalid/i.test(r.error.message) ? "Password non corretta." : "Non riesco a entrare: " + r.error.message; return; }
+  AGG.err = []; await agPrepara();
+}
+async function agLeggi(files) {
+  if (!files.length) return; AGG.lav = true; AGG.err = []; agRender();
+  for (const f of files) {
+    try {
+      if (!/\.xlsx$/i.test(f.name)) throw agErr("non è un file Excel (.xlsx). Se è uno zip, aprilo prima con un doppio clic.");
+      const g = await agXlsx(await f.arrayBuffer()), k = agRiconosci(g);
+      if (!k) throw agErr("non lo riconosco: non è uno dei file richiesti qui sopra.");
+      AGG.F[k] = k === "reg" ? g : agTabella(g[0]); if (k !== "reg" && !AGG.F[k].length) { delete AGG.F[k]; throw agErr("è vuoto: controlla le date scelte nel download."); }
+    } catch (e) { AGG.err.push(`${f.name}: ${e.ag ? e.message : "non riesco a leggerlo (" + e.message + ")."}`); }
+  }
+  AGG.lav = false; agRender();
+}
+function agRicalcola() {
+  const F = { ...AGG.F }; if (!["pres", "cred", "scad", "anag"].every(k => F[k])) ["pres", "cred", "scad", "anag"].forEach(k => delete F[k]);
+  const s = Object.fromEntries(Object.entries(AGG.soc).filter(([, v]) => +v > 0).map(([k, v]) => [k, Math.round(+v)])); if (s.ig || s.contatti || s.iscritti) F.soc = s;
+  AGG.carichi = F.cred ? agNuoviCarichi(D, F.cred) : [];
+  /* finché manca una scelta il calcolo la considera "non un acquisto"; il salvataggio resta bloccato */
+  const sc = { ...AGG.scelte }; AGG.carichi.forEach(o => { if (!sc[o.key] && !o.prod) sc[o.key] = "NO"; });
+  AGG.ris = agCalcola(D, F, agOggi(), (window.YT_ME || {}).nome || "", sc, AGG.si); AGG.ris.soc = !!F.soc; AGG.ris.quali = [F.pres && "BookyWay", F.sib && "Sibill", F.reg && "registro doposcuola", F.soc && "social"].filter(Boolean);
+}
+const agProva = () => { AGG.err = []; try { agRicalcola(); } catch (e) { AGG.ris = null; AGG.err = [e.ag ? e.message : "Il calcolo si è fermato (" + e.message + "). Non ho salvato niente: segnalalo a Roberto."]; } agRender(); };
+async function agInserisci(dati, data, fonte) {
+  const SB = window.YTSB, u = await SB.from("istantanee").select("id").order("data", { ascending: false }).order("id", { ascending: false }).limit(1);
+  if (u.error) throw new Error(u.error.message);
+  if (u.data[0] && u.data[0].id !== window.YT_IST) throw agErr("Nel frattempo qualcun altro ha aggiornato il cruscotto. Ricarica la pagina e riprova.");
+  const r = await SB.from("istantanee").insert({ data, dati, fonte });
+  if (r.error) { if (r.error.code === "42501") { AGG.pw = false; AGG.visto = true; throw agErr("Per salvare serve di nuovo la password."); } throw new Error(r.error.message); }
+}
+Object.assign(ACT, {
+  agReset: async () => { const m = $("ag-pm"), r = await window.YTSB.auth.resetPasswordForEmail(window.YT_ME.email, { redirectTo: location.origin + location.pathname }); m.textContent = r.error ? "Non sono riuscito a mandare l'email: " + r.error.message : "Ti ho mandato un'email a " + window.YT_ME.email + " con il link per scegliere la password."; },
+  agControlla: () => { AGG.scelte = {}; AGG.si = {}; agProva(); window.scrollTo({ top: 0 }); },
+  agIndietro: () => { AGG.ris = null; AGG.err = []; agRender(); },
+  agSalva: async () => {
+    if (AGG.lav || !AGG.ris) return; if (window.YT_ANTEPRIMA) { toast("Questa è l'anteprima: qui non si salva niente"); return; } AGG.lav = true; AGG.err = []; agRender();
+    try { await agInserisci(AGG.ris.N, AGG.ris.N.fonti && isoD(new Date()), `Caricato da ${(window.YT_ME || {}).nome || "?"}: ${AGG.ris.quali.join(", ")}`); try { sessionStorage.setItem("yt-fatto", "1"); } catch (e) { } history.replaceState(null, "", location.pathname + "#oggi"); location.reload(); }
+    catch (e) { AGG.lav = false; AGG.err = [e.ag ? e.message : "Non sono riuscito a salvare: " + e.message + ". I dati di prima sono ancora lì."]; agRender(); }
+  },
+  agRipristina: async v => {
+    const id = +v; if (AGG.conf !== id) { AGG.conf = id; agRender(); const d = document.querySelector("#main details.chiusi"); if (d) d.open = true; return; }
+    try { const r = await window.YTSB.from("istantanee").select("dati,data").eq("id", id).single(); if (r.error) throw new Error(r.error.message); await agInserisci(r.data.dati, agOggi(), `Ripristinati i dati del ${dIt(r.data.data)} da ${(window.YT_ME || {}).nome || "?"}`); location.reload(); }
+    catch (e) { AGG.conf = null; AGG.err = [e.ag ? e.message : "Non sono riuscito a ripristinare: " + e.message]; agRender(); }
+  }
+});
+document.addEventListener("input", e => { const k = e.target.dataset && e.target.dataset.ags; if (k) { AGG.soc[k] = e.target.value; const b = $("ag-go"); if (b && (+AGG.soc.ig || +AGG.soc.contatti)) b.disabled = false; } });
+document.addEventListener("change", e => { const d = e.target.dataset || {}; if (d.agp) { AGG.scelte[d.agp] = e.target.value; agProva(); } else if (d.agx) { AGG.si[d.agx] = e.target.checked; agProva(); } });
+try { if (sessionStorage.getItem("yt-fatto")) { sessionStorage.removeItem("yt-fatto"); setTimeout(() => toast("Cruscotto aggiornato"), 900); } } catch (e) { }
+
+
 /* ============================================================ avvio */
 render();
 boot();
@@ -3521,7 +4052,7 @@ window.go = go;
 (function () {
   "use strict";
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-05T15:18:08";
+  window.YT_BUILD = "2026-12-29T09:31:39";
   try {
     if (/^https?:/.test(location.protocol)) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
@@ -3590,7 +4121,7 @@ window.go = go;
       }
       window.YT_ME = { id: me.id, email: me.email, nome: prof.data[0].nome, ruolo: prof.data[0].ruolo };
       var res = await Promise.all([
-        SB.from("istantanee").select("data,dati").order("data", { ascending: false }).limit(1),
+        SB.from("istantanee").select("id,data,dati").order("data", { ascending: false }).order("id", { ascending: false }).limit(1),
         SB.from("parametri").select("chiave,valore").in("chiave", ["piano"]),
         SB.from("tipi_attivita").select("*"),
         SB.from("sedi").select("*"),
@@ -3601,7 +4132,7 @@ window.go = go;
       ]);
       for (var i = 0; i < res.length; i++) if (res[i].error) throw res[i].error;
       if (!res[0].data.length) throw new Error("non ci sono ancora dati caricati");
-      window.__YT__ = res[0].data[0].dati;
+      window.__YT__ = res[0].data[0].dati; window.YT_IST = res[0].data[0].id;
       var piano = res[1].data.find(function (r) { return r.chiave === "piano"; });
       window.__PIANO__ = piano ? piano.valore : null;
       var pers = {}; res[7].data.forEach(function (p) { pers[p.id] = p.nome; });
