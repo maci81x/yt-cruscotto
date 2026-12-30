@@ -326,7 +326,7 @@ function defaults() {
     v: 4, personali: PERSONALI_BASE.slice(), sale, corsi, costi, insegnanti: insegnantiBase(D.costi_foglio),
     listino: clone(D.listino_storico), promo: clone(D.promo_storico || {}),
     individuali: {}, extra: { "Gravidanza castellina": 0, "Senior guild": 0 }, azioni: clone(D.azioni_base || []),
-    par: { credito: 11, tariffa: 20, fraFisso: 800, fraVar: 20, mesiAttivi: 9, saldo: 22574, quotaDopo: 30, individuale: 54, oreGestGiorno: 3, giorniGest: 5, tessera: 20, objClassi: 90, objListaBase: 870, objLista: 50, objFoll: 50000 }
+    par: { credito: 11, tariffa: 20, fraFisso: 800, fraVar: 20, mesiAttivi: 9, saldo: 22574, quotaDopo: 30, individuale: 54, oreGestGiorno: 3, giorniGest: 5, tessera: 20, objClassi: 90, objListaBase: 870, objLista: 50, objFoll: 15000 }
   };
 }
 let S = defaults();
@@ -4613,7 +4613,7 @@ window.go = go;
 (function () {
   "use strict";
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-30T18:49:40";
+  window.YT_BUILD = "2026-12-30T19:07:53";
   try {
     if (/^https?:/.test(location.protocol)) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
