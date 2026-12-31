@@ -3944,7 +3944,7 @@ function agRevisione() {
 }
 function agVersioniHTML() {
   if (!AGG.vers || AGG.vers.length < 2) return "";
-  return `<details class="chiusi"><summary>Versioni salvate (${AGG.vers.length})</summary><p class="sub" style="margin-bottom:10px">Se un aggiornamento è sbagliato puoi tornare a quello prima. Non si cancella niente.</p><ul class="inc-l">${AGG.vers.map((v, i) => `<li class="inc"><div class="inc-c"><strong class="inc-n">Dati al ${dIt(v.data)}</strong>${v.id === window.YT_IST ? '<span class="chip c-ok">In uso</span>' : ""}<p>${esc(v.fonte || "")}</p></div><div></div><div class="inc-b">${v.id === window.YT_IST ? "" : `<button class="btn sm" type="button" data-a="agRipristina" data-v="${v.id}">${AGG.conf === v.id ? "Conferma: usa questa" : "Usa questa"}</button>`}</div></li>`).join("")}</ul></details>`;
+  return `<details class="chiusi"><summary>Versioni salvate (${AGG.vers.length})</summary><p class="sub" style="margin-bottom:10px">Se un aggiornamento è sbagliato puoi tornare a quello prima. Non si cancella niente.</p><ul class="inc-l">${AGG.vers.map((v, i) => `<li class="inc"><div class="inc-c"><strong class="inc-n">Dati al ${dIt(v.data)}${v.creato ? ", salvati alle " + new Date(v.creato).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }) : ""}</strong>${v.id === window.YT_IST ? '<span class="chip c-ok">In uso</span>' : ""}<p>${esc(v.fonte || "")}</p></div><div></div><div class="inc-b">${v.id === window.YT_IST ? "" : `<button class="btn sm" type="button" data-a="agRipristina" data-v="${v.id}">${AGG.conf === v.id ? "Conferma: usa questa" : "Usa questa"}</button>`}</div></li>`).join("")}</ul></details>`;
 }
 const agRender = () => { if (VIEW === "aggiorna") render(); };
 after.aggiorna = async () => {
@@ -3956,7 +3956,7 @@ after.aggiorna = async () => {
 async function agPrepara() {
   AGG.pw = await agConPassword();
   if (AGG.pw && window.YTSB) {
-    const [v, l] = await Promise.all([window.YTSB.from("istantanee").select("id,data,fonte").order("data", { ascending: false }).order("id", { ascending: false }).limit(8), DB ? DB.doc("impostazioni/fonti").get().catch(() => null) : null]);
+    const [v, l] = await Promise.all([window.YTSB.from("istantanee").select("id,data,fonte,creato").order("data", { ascending: false }).order("id", { ascending: false }).limit(8), DB ? DB.doc("impostazioni/fonti").get().catch(() => null) : null]);
     if (!v.error) AGG.vers = v.data; if (l && l.exists) { const u = String((l.data() || {}).registro || ""); if (/^https:\/\/docs\.google\.com\//.test(u)) AGG.link = u; }
   }
   agRender();
@@ -4000,7 +4000,7 @@ async function agInserisci(dati, data, fonte) {
   if (u.error) throw new Error(u.error.message);
   if (u.data[0] && u.data[0].id !== window.YT_IST) throw agErr("Nel frattempo qualcun altro ha aggiornato il cruscotto. Ricarica la pagina e riprova.");
   const r = await SB.from("istantanee").insert({ data, dati, fonte });
-  if (r.error) { if (r.error.code === "23505") throw agErr("Per oggi c'è già un aggiornamento salvato: il prossimo si può fare domani."); if (r.error.code === "42501") { AGG.pw = false; AGG.visto = true; throw agErr("Per salvare serve di nuovo la password."); } throw new Error(r.error.message); }
+  if (r.error) { if (r.error.code === "42501") { AGG.pw = false; AGG.visto = true; throw agErr("Per salvare serve di nuovo la password."); } throw new Error(r.error.message); }
 }
 Object.assign(ACT, {
   agNuova: () => { AGG.nuova = !AGG.nuova; agRender(); const p = $("ag-pass"); if (p) p.focus(); },
@@ -4628,7 +4628,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T09:58:54";
+  window.YT_BUILD = "2026-12-31T10:14:28";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
