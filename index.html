@@ -1507,7 +1507,7 @@ function vSoldi() {
       <div class="card pad"><h2 class="s">Le spese fisse, dalla più grande</h2><p class="sub">Da Impostazioni. Affitti compresi.</p>
         <table style="margin-top:10px"><tbody>${[...S.costi.map(c => [c.voce, c.mensile * c.mesi]), ...Object.entries(S.sale).filter(([, s]) => s.affitto).map(([k, s]) => ["Affitto " + k, s.affitto * 12])].sort((a, b) => b[1] - a[1]).map(([v, a]) => `<tr><td>${esc(v)}</td><td class="r">${eur(a)}</td></tr>`).join("")}
         <tr><td><strong>Totale</strong></td><td class="r"><strong>${eur(costoFissiAnno())}</strong></td></tr></tbody></table></div>
-      <div class="card pad"><h2 class="s">Gli eventi, uno per uno</h2><p class="sub">Dal foglio incassi. Margine prima del lavoro di chi li organizza.</p>
+      <div class="card pad"><h2 class="s">Gli eventi, uno per uno</h2><p class="sub">Dal foglio incassi. I costi dei retreat comprendono già il compenso di Francesca.</p>
         <table style="margin-top:10px"><thead><tr><th>Evento</th><th class="r">Incasso</th><th class="r">Margine</th></tr></thead><tbody>${D.eventi.slice().reverse().map(e => `<tr><td><strong>${esc(e.nome)}</strong><div class="t-mut" style="font-size:12px">${e.anno} · ${esc(e.durata)}</div></td><td class="r">${eur(e.incasso)}</td><td class="r ${e.incasso - e.costi >= 0 ? "t-ok" : "t-bad"}">${seur(e.incasso - e.costi)}</td></tr>`).join("")}</tbody></table></div>
     </section>`;
 }
@@ -1703,7 +1703,7 @@ function vImpostazioni() {
       ["tariffa", "Compenso di chi non è in elenco", "€ a lezione", "Per un'insegnante non ancora inserita in Insegnanti."], ["individuale", "Prezzo di partenza di un'individuale", "€", "Se l'importo della singola individuale non è scritto. 0 = non contarla."],
       ["mesiAttivi", "Mesi di attività", "mesi", "Da settembre a maggio sono 9."], ["oreGestGiorno", "Ore di gestione di Francesca al giorno", "ore", "Tutto il lavoro fuori dalla sala: messaggi, iscrizioni, social, fatturazione, preparazione, riunioni, scuole. Si contano tutte le settimane tranne agosto."], ["giorniGest", "Giorni di gestione a settimana", "giorni", "Con 3 ore per 5 giorni sono 15 ore a settimana."],
       ["quotaDopo", "Quota doposcuola", "€ al mese", "Per bambino."], ["tessera", "Tessera annuale adulti", "€ all'anno", "Si rinnova a gennaio, in contanti o dal sito. Per i bambini del doposcuola è compresa nella prima quota."], ["objClassi", "Obiettivo: classi piene", "%", "Posti occupati in media, tutte le classi in sala."], ["objListaBase", "Lista email di partenza", "contatti", "Quanti erano a novembre 2026."], ["objLista", "Obiettivo: crescita della lista", "%", "In più rispetto alla partenza."], ["objFoll", "Obiettivo: follower Instagram", "follower", "Entro fine 2027."],
-      ["cassaMin", "Scorta di sicurezza", "€", "Sotto questa cifra Pianifica dice «per ora no»."], ["paySoglia", "Persone comprese nel fisso di Francesca", "persone", "Da questa in poi scatta la parte variabile, classe per classe."]];
+      ["cassaMin", "Scorta di sicurezza", "€", "Sotto questa cifra Pianifica dice «per ora no»."]];
     body = `<div class="grid g3">${P.map(([k, l, u, h]) => `<label class="card pad fld" for="par-${k}"><span>${l}</span><div style="display:flex;align-items:center;gap:8px"><input id="par-${k}" type="number" min="0" step="1" value="${S.par[k]}" data-c="par" data-k="${k}" ${dis} style="flex:1"><span class="t-mut" style="font-size:12.5px;white-space:nowrap">${u}</span></div><span style="font-weight:400;letter-spacing:0">${h}</span></label>`).join("")}</div>
       <label class="card pad fld" for="par-pers" style="margin-top:14px"><span>Parole che indicano un impegno personale</span><input id="par-pers" type="text" value="${esc((S.personali || []).join(", "))}" data-c="personali" ${dis}><span style="font-weight:400;letter-spacing:0">Gli eventi dei calendari che contengono una di queste parole restano fuori da ore di lavoro e compensi. Separale con una virgola.</span></label>`;
   } else if (t === "listino") {
@@ -4529,7 +4529,7 @@ new MutationObserver(() => {
    Tre colori con un solo significato: giallo = premi qui o posto da riempire, turchese = persone e cose che vanno bene, lilla = soldi.
    Pagine: Oggi, Pianifica, Classi e compensi, Segna un movimento. Spese in piano e movimenti di banca scritti a mano sono schede a sé
    (piano/…, mov/…): non si cancellano, si annullano. */
-const NV = { piano: [], mov: [], non: {}, corr: null, err: null, lav: false, alt: false };
+const NV = { piano: [], mov: [], compenso: [], bozza: null, non: {}, corr: null, err: null, lav: false, alt: false };
 UI.pia = { nome: "Marketing", imp: 250, tipo: "m", da: null, posti: 0 };
 UI.ret = { fx: 2300, cp: 0, pt: 113, mn: 9, mx: 13, yq: 10 };
 UI.seg = { verso: "u", come: "contanti", imp: "", cosa: "", cat: "", data: null };
@@ -4541,39 +4541,64 @@ const nvFra = n => /francesca/i.test(n || ""), nvLez = k => k <= 4 || k >= 8, nv
 const nvDopo = (ym, n) => { const t = +ym.slice(0, 4) * 12 + +ym.slice(5) - 1 + n; return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0"); };
 const nvMese = ym => MESI_L[+ym.slice(5) - 1].toLowerCase(), nvMeseA = ym => nvMese(ym) + (ym.slice(0, 4) === D.generato.slice(0, 4) || ym < nvDopo(D.generato.slice(0, 7), 12) ? "" : " " + ym.slice(0, 4));
 /* ---------- classi e compenso */
-const nvVar = (m, cap) => Math.max(0, m - S.par.paySoglia) * (cap && m >= cap * S.par.objClassi / 100 - 1e-9 ? S.par.payPieno : S.par.payVar);
+/* la regola del compenso di Francesca vale da un mese in poi: cambiarla non tocca i mesi prima. Le cifre stanno su Supabase, qui solo la forma */
+const NV_REG = "2027-01-01", NV_CK = ["lez", "ind", "gest", "gest2", "posti", "grav", "dop"];
+const nvRegole = () => NV.compenso.filter(r => !r.annullato).sort((a, b) => a.da === b.da ? (a.quando < b.quando ? -1 : 1) : a.da < b.da ? -1 : 1);
+const nvRegola = ym => { if (NV.bozza && ym >= NV.bozza.da) return NV.bozza; const L = nvRegole(); return L.filter(r => r.da <= ym).pop() || L[0] || { da: NV_REG.slice(0, 7), lez: S.par.tariffa, ind: 0, gest: 0, gest2: 0, posti: 0, grav: 0, dop: 0 }; };
+const nvOra = () => { const o = agOggi().slice(0, 7), r = NV_REG.slice(0, 7); return o > r ? o : r; };
+const nvGest = (r, occ) => r.posti && occ >= r.posti ? r.gest2 : r.gest;
+const nvConBozza = (b, f) => { const p = NV.bozza; NV.bozza = b; try { return f(); } finally { NV.bozza = p; } };
+/* posti occupati in una settimana media: la gestione di un mese guarda l'ultimo mese di lezioni già finito */
+const nvOccOggi = (posti = 0) => Math.round(nvSom(nvClassi(posti), "m"));
+function nvOcc(ym) {
+  const M = {}; let ult = ""; (D.sessioni || []).forEach(([d, o, nm, sala, , n]) => { const y = d.slice(0, 7); if (y >= ym || y >= D.generato.slice(0, 7) && D.generato.slice(8) < nvUlt(y) || /online/i.test(sala)) return; if (y > ult) ult = y; const k = [(new Date(d + "T12:00:00").getDay() + 6) % 7, o, sala].join("|"), c = (M[y] = M[y] || {}); (c[k] = c[k] || []).push(n); });
+  return ult ? Math.round(Object.values(M[ult]).reduce((t, a) => t + a.reduce((x, y) => x + y, 0) / a.length, 0)) : nvOccOggi();
+}
 const nvCorsi0 = contiCorsi;
 contiCorsi = function () {
-  const L = nvCorsi0(), fr = L.filter(c => nvFra(c.insegnante)), fisso = S.par.payFisso * 12 / Math.max(1, L.length * SETT * S.par.mesiAttivi);
-  L.forEach(c => { if (nvFra(c.insegnante)) c.docente = nvVar(c.media, c.cap); if (fr.length) c.over += fisso; c.costo = c.docente + c.affSess + c.over; c.margine = c.ricavo - c.costo; c.pareggio = Math.ceil(c.costo / S.par.credito); });
+  const L = nvCorsi0(), g = nvRegola(nvOra()), fisso = nvGest(g, nvOccOggi()) * 12 / Math.max(1, L.length * SETT * S.par.mesiAttivi), fr = L.some(c => nvFra(c.insegnante));
+  L.forEach(c => { if (nvFra(c.insegnante)) c.docente = g.lez; if (fr) c.over += fisso; c.costo = c.docente + c.affSess + c.over; c.margine = c.ricavo - c.costo; c.pareggio = Math.ceil(c.costo / S.par.credito); });
   return L;
 };
 function nvClassi(posti = 0) {
+  const g = nvRegola(nvOra());
   const R = nvCorsi0().filter(c => c.cap && c.sala !== "Online").map(c => { const n = nvPari(c.media), ob = Math.ceil(c.cap * S.par.objClassi / 100 - 1e-9); return { c, n, manca: Math.max(0, ob - n), dist: Math.max(0, ob - c.media) }; }), tot = R.reduce((t, r) => t + r.dist, 0);
-  R.forEach(r => { r.m = r.c.media + (tot ? Math.min(1, posti / tot) * r.dist : 0); r.inc = r.m * S.par.credito; r.sala = r.c.affSess; r.vari = nvFra(r.c.insegnante) ? nvVar(r.m, r.c.cap) : costoLezione(insDi(r.c.insegnante), r.m, r.inc, r.c.durata); r.resta = r.inc - r.sala - r.vari; });
+  R.forEach(r => { r.m = r.c.media + (tot ? Math.min(1, posti / tot) * r.dist : 0); r.inc = r.m * S.par.credito; r.sala = r.c.affSess; r.vari = nvFra(r.c.insegnante) ? g.lez : costoLezione(insDi(r.c.insegnante), r.m, r.inc, r.c.durata); r.resta = r.inc - r.sala - r.vari; });
   return R;
 }
 const nvSom = (R, k) => R.reduce((t, r) => t + r[k], 0);
-/* dal 2027 Francesca ha un fisso al mese più la parte variabile; prima resta il conto a ore */
+/* dal 2027 Francesca è pagata a lezione, come le altre insegnanti, più una cifra decisa prima per la gestione */
 const nvMesiInt = (da, a) => { let t = 0; for (let y = da.slice(0, 7); y <= a.slice(0, 7); y = nvDopo(y, 1)) { const u = nvUlt(y); t += ((y === a.slice(0, 7) ? +a.slice(8) : u) - (y === da.slice(0, 7) ? +da.slice(8) : 1) + 1) / u; } return t; };
-const NV_REG = "2027-01-01", nvLez0 = lezioniTutte;
+const nvLez0 = lezioniTutte, nvCosto = (l, r) => l.tipo === "gruppo" ? r.lez : l.tipo === "individuale" ? r.ind * (l.min || 60) / 60 : l.tipo === "doposcuola" ? r.dop : l.tipo === "extra" ? r.grav : 0;
 lezioniTutte = function () {
-  const L = nvLez0(); L.forEach(l => { if (l.d < NV_REG || !nvFra(l.insN)) return; const g = (new Date(l.d + "T12:00:00").getDay() + 6) % 7, c = S.corsi.find(x => x.gg === g && x.ora === l.o); l.costo = l.tipo === "gruppo" ? nvVar(l.presenti, c ? (c.cap ?? (S.sale[c.sala] || {}).cap) : 0) : 0; l.margine = l.ricavo - l.costo - l.salaC; });
+  const L = nvLez0(); L.forEach(l => { if (l.d < NV_REG || !nvFra(l.insN)) return; l.costo = nvCosto(l, nvRegola(l.d.slice(0, 7))); l.margine = l.ricavo - l.costo - l.salaC; });
   return L;
 };
+/* lezioni fuori dalle classi in un mese medio: dal calendario di Francesca, solo mesi finiti e con lezioni */
+function nvFuori() {
+  const da = (D.calendari || {}).dal || "9999", al = D.generato, M = new Set(), t = { ind: 0, n: 0, dop: 0, grav: 0 };
+  nvLez0().forEach(l => { const y = l.d.slice(0, 7); if (l.fonte !== "Calendario" || y + "-01" < da || y + "-" + nvUlt(y) > al || !nvLez(+y.slice(5) - 1)) return; M.add(y); if (l.tipo === "individuale") { t.ind += (l.min || 60) / 60; t.n++; } else if (l.tipo === "doposcuola") t.dop++; else if (l.tipo === "extra") t.grav++; });
+  const n = Math.max(1, M.size); return { ind: t.ind / n, n: t.n / n, dop: t.dop / n, grav: t.grav / n };
+}
+/* se nel mese di riferimento il calendario non c'era ancora, le individuali di oggi portano anche il loro incasso, tolto quello già riconosciuto in banca */
+const nvIncInd = (q, F) => !q || q + "-01" >= ((D.calendari || {}).dal || "9999") || !nvLez(+q.slice(5) - 1) ? 0 : Math.max(0, F.n * (S.par.individuale || 0) - (D.pagamenti_individuali || []).reduce((t, x) => t + (x.d.slice(0, 7) === q && /individual|accompagno/i.test(x.voce) ? x.importo : 0), 0));
+function nvPaga(ym, posti = 0, F = nvFuori()) {
+  const r = nvRegola(ym), lez = nvLez(+ym.slice(5) - 1), n = nvClassi().filter(x => nvFra(x.c.insegnante)).length * SETT, o = { cl: lez ? n * r.lez : 0, ind: lez ? F.ind * r.ind : 0, alt: lez ? F.grav * r.grav + F.dop * r.dop : 0, gest: nvGest(r, nvOccOggi(posti)) };
+  o.tot = o.cl + o.ind + o.alt + o.gest; return o;
+}
 const nvComp0 = compensi;
 compensi = function (da, a) {
   if (a < NV_REG) return nvComp0(da, a);
   const dopo = nvComp0(da > NV_REG ? da : NV_REG, a); let f = dopo.find(r => nvFra(r.nome));
   if (!f) { const i = S.insegnanti.find(x => nvFra(x.nome)); if (i) { f = { nome: i.nome, ins: i, lez: [], n: 0, ore: 0, oreG: 0, presenti: 0, ricavo: 0, lezC: 0 }; dopo.push(f); } }
-  if (f) { f.gestione = 0; f.mensile = S.par.payFisso * nvMesiInt(da > NV_REG ? da : NV_REG, a); f.tot = f.lezC + f.mensile; f.orario = f.ore + f.oreG ? f.tot / (f.ore + f.oreG) : null; }
+  if (f) { f.mensile = 0; f.gestione = 0; { const d0 = da > NV_REG ? da : NV_REG; for (let y = d0.slice(0, 7); y <= a.slice(0, 7); y = nvDopo(y, 1)) { const u = y + "-" + nvUlt(y), x = y + "-01"; f.gestione += nvGest(nvRegola(y), nvOcc(y)) * nvMesiInt(d0 > x ? d0 : x, a < u ? a : u); } } f.tot = f.lezC + f.gestione; f.orario = f.ore + f.oreG ? f.tot / (f.ore + f.oreG) : null; }
   if (da >= NV_REG) return dopo.sort((x, y) => y.tot - x.tot);
   const by = new Map(nvComp0(da, "2026-12-31").map(r => [r.nome, r]));
   dopo.forEach(r => { const p = by.get(r.nome); if (!p) { by.set(r.nome, r); return; } ["n", "ore", "oreG", "presenti", "ricavo", "lezC", "mensile", "gestione", "tot"].forEach(k => p[k] += r[k]); p.lez = p.lez.concat(r.lez); p.orario = p.ore + p.oreG ? p.tot / (p.ore + p.oreG) : null; });
   return [...by.values()].sort((x, y) => y.tot - x.tot);
 };
 const nvVComp0 = vCompensi;
-vCompensi = function () { const h = nvVComp0(), i = h.indexOf('<div class="grid g4">'); return h.slice(0, i) + `<div class="note n-pet" style="margin-bottom:16px">Dal 1° gennaio 2027 per Francesca vale la regola nuova: ${nvE(S.par.payFisso)} al mese più la parte variabile per classe. Fino a dicembre 2026 il conto resta a ore. <button type="button" class="lnk" data-go="classi">Vedi classi e compensi</button></div>` + h.slice(i); };
+vCompensi = function () { const h = nvVComp0(), i = h.indexOf('<div class="grid g4">'); return h.slice(0, i) + `<div class="note n-pet" style="margin-bottom:16px">Dal 1° gennaio 2027 per Francesca vale la regola nuova: ${nvE(nvRegola(nvOra()).lez)} a lezione, ${nvE(nvRegola(nvOra()).ind)} l'ora per le individuali e una cifra al mese per la gestione. Fino a dicembre 2026 il conto resta a ore. <button type="button" class="lnk" data-go="classi">Vedi classi e compensi</button></div>` + h.slice(i); };
 /* ---------- soldi: saldo vero e mesi che arrivano */
 /* solo denaro passato davvero da banca e PayPal: via gli elenchi scritti a mano in Sibill (Stripe, cassa), dentro i bonifici Stripe arrivati in banca */
 const nvBanca = () => {
@@ -4585,7 +4610,7 @@ const nvK = m => [m[0], m[1], m[2], m[4]].join("|");
 function nvGrossi() {
   const gen = D.generato, da = nvDopo(gen.slice(0, 7), -12), B = nvBanca().filter(m => m[0].slice(0, 7) > da && !/finanziamento soci/i.test(m[3]) && !(m[2] && /\bbuffa\b/i.test(m[4] || ""))), mesi = {};
   B.forEach(m => { const k = (m[4] || "").toUpperCase(); (mesi[k] = mesi[k] || new Set()).add(m[0].slice(0, 7)); });
-  return B.filter(m => m[1] + m[2] >= 400 && !/stripe|^pdv /i.test(m[4]) && !/abbonamento/i.test(m[3]) && mesi[(m[4] || "").toUpperCase()].size < 5).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  return B.filter(m => NV.non[nvK(m)] || m[1] + m[2] >= 400 && !/stripe|^pdv /i.test(m[4]) && !/abbonamento/i.test(m[3]) && mesi[(m[4] || "").toUpperCase()].size < 5).sort((a, b) => a[0] < b[0] ? -1 : 1);
 }
 /* un movimento di banca scritto a mano si unisce a quello vero quando arriva da Sibill: stesso verso, stessa cifra, entro sei giorni */
 const nvCh = m => m.slice(0, 5).join("|"), nvSimili = (verso, n, data) => nvBanca().filter(m => csR2(verso === "e" ? m[1] : m[2]) === n && Math.abs(agDiff(m[0], data)) <= 6);
@@ -4606,10 +4631,10 @@ function nvConto(piu = [], posti = 0) {
   const gen = D.generato, ym0 = gen.slice(0, 7), B = nvBanca(), rif = {}, liq = nvLiq(), R0 = nvClassi(), RP = posti ? nvClassi(posti) : R0;
   B.forEach(m => { if (NV.non[nvK(m)]) return; const k = m[0].slice(0, 7), o = rif[k] = rif[k] || { i: 0, o: 0 }; if (!/finanziamento soci/i.test(m[3])) o.i += m[1]; if (m[2] && !/\bbuffa\b/i.test(m[4] || "") && !/finanziamento soci/i.test(m[3])) o.o += m[2]; });
   const cerca = k => { for (let y = +gen.slice(0, 4); y > 2023; y--) { const q = y + "-" + String(k + 1).padStart(2, "0"); if (rif[q] && q + "-" + nvUlt(q) <= gen) return { q, ...rif[q] }; } return { q: "", i: 0, o: 0 }; };
-  const resto = (nvUlt(ym0) - +gen.slice(8)) / nvUlt(ym0), L = (resto > 0 ? [[ym0, resto]] : []).concat(Array.from({ length: 12 }, (_, i) => [nvDopo(ym0, i + 1), 1])), dInc = (nvSom(RP, "inc") - nvSom(R0, "inc")) * SETT, va = nvSom(RP.filter(r => nvFra(r.c.insegnante)), "vari") * SETT, P = nvPiano().concat(piu);
+  const resto = (nvUlt(ym0) - +gen.slice(8)) / nvUlt(ym0), L = (resto > 0 ? [[ym0, resto]] : []).concat(Array.from({ length: 12 }, (_, i) => [nvDopo(ym0, i + 1), 1])), dInc = (nvSom(RP, "inc") - nvSom(R0, "inc")) * SETT, FU = nvFuori(), P = nvPiano().concat(piu);
   let c = liq ? liq.tot : 0, min = c, minM = null, ent = 0;
   const mesi = L.map(([ym, q], ix) => {
-    const k = +ym.slice(5) - 1, r = cerca(k), lez = nvLez(k), i = (r.i + (lez ? dInc : 0)) * q, fr = (S.par.payFisso + (lez ? va : 0)) * q;
+    const k = +ym.slice(5) - 1, r = cerca(k), lez = nvLez(k), i = (r.i + (lez ? dInc : 0) + nvIncInd(r.q, FU)) * q, fr = ym < NV_REG.slice(0, 7) ? 0 : nvPaga(ym, posti, FU).tot * q;
     const pi = P.reduce((t, p) => t + ((p.tipo === "m" ? ym >= p.da : ym === p.da || (ix === 0 && p.da < ym && p.da >= ym0)) ? (p.verso === "e" ? 1 : -1) * p.importo : 0), 0), net = i - r.o * q - fr + pi;
     c += net; ent += i; if (c < min) { min = c; minM = ym; } return { ym, q, i, o: r.o * q, fr, pi, net, c, rif: r.q };
   });
@@ -4629,7 +4654,7 @@ function nvVerdetto(q, posti) {
 /* ---------- lettura e scrittura */
 async function nvCarica() {
   const SB = window.YTSB; if (!SB) { const p = window.YT_NV_PROVA; if (p) Object.assign(NV, p); return; }
-  try { const [a, b] = await Promise.all(["piano/%", "mov/%"].map(x => SB.from("documenti").select("path,data").like("path", x).order("path").limit(1000))); if (a.error || b.error) throw a.error || b.error; const f = r => r.data.map(x => ({ ...x.data, id: x.path })); NV.piano = f(a); NV.mov = f(b); NV.err = null; const c = await SB.from("documenti").select("path,data").in("path", ["impostazioni/banca_corr", "impostazioni/non_ripete"]); if (c.error) throw c.error; c.data.forEach(x => { if (/corr$/.test(x.path)) NV.corr = x.data; else NV.non = x.data.lista || {}; }); } catch (e) { NV.err = e.message || "errore"; }
+  try { const [a, b, k_] = await Promise.all(["piano/%", "mov/%", "compenso/%"].map(x => SB.from("documenti").select("path,data").like("path", x).order("path").limit(1000))); if (a.error || b.error || k_.error) throw a.error || b.error || k_.error; const f = r => r.data.map(x => ({ ...x.data, id: x.path })); NV.piano = f(a); NV.mov = f(b); NV.compenso = f(k_); NV.err = null; const c = await SB.from("documenti").select("path,data").in("path", ["impostazioni/banca_corr", "impostazioni/non_ripete"]); if (c.error) throw c.error; c.data.forEach(x => { if (/corr$/.test(x.path)) NV.corr = x.data; else NV.non = x.data.lista || {}; }); } catch (e) { NV.err = e.message || "errore"; }
 }
 const nvCs0 = csCarica; csCarica = async function () { await nvCs0(); await nvCarica(); };
 async function nvSalva(dove, r) {
@@ -4681,6 +4706,7 @@ function nvAggiorna() {
   $("nv-qt").textContent = nvE(+u.imp || 0) + (u.tipo === "m" ? " al mese" : ""); $("nv-pt").textContent = u.posti ? u.posti + " a settimana" : "come oggi";
 }
 const NV_ES = [["Marketing", 250, "m"], ["Più ads", 100, "m"], ["Corso o attrezzatura", 1200, "u"]];
+const nvPrezzoR = () => { const s = UI.ret, mn = Math.max(1, Math.min(s.mn, s.mx)); return Math.ceil(((s.fx + s.cp) / mn + s.pt) / (1 - s.yq / 100)); };
 function nvRetreat() {
   const s = UI.ret, mn = Math.max(1, Math.min(s.mn, s.mx)), P = Math.ceil(((s.fx + s.cp) / mn + s.pt) / (1 - s.yq / 100)), re = P * s.mx * (1 - s.yq / 100) - s.fx - s.cp - s.pt * s.mx;
   return `<p>Prezzo minimo a persona</p><strong class="nv-pz num">${nvE(P)}</strong><p>Paga tutto e lascia il ${s.yq}% a Yoga Tribe già con ${mn} iscritte.</p><dl><div><dt>Costi da pagare comunque</dt><dd>${nvE(s.fx + s.cp)}</dd></div><div><dt>A Yoga Tribe se è pieno</dt><dd>${nvE(P * s.mx * s.yq / 100)}</dd></div><div><dt>Resta da dividere se è pieno</dt><dd>${nvE(re)}</dd></div></dl><p class="nv-av">Sotto le ${mn} iscritte si annulla prima di pagare il saldo della struttura.</p>`;
@@ -4698,10 +4724,10 @@ function vPianifica() {
     <section id="nv-esito" class="nv-v v${e.v}" aria-live="polite">${e.a}</section></div>
     <section class="nv-c"><div class="nv-r"><h2>Quanto mettere da parte, mese per mese</h2><p>Con la spesa che stai provando già dentro. Entrate e uscite come negli stessi mesi dell'ultimo anno</p></div><div class="nv-sx" tabindex="0" role="region" aria-label="Mesi, si scorre"><div id="nv-mesi" class="nv-mesi" style="--n:${A.mesi.length}">${e.b}</div></div>
       <p>Turchese: quello che metti da parte. Lilla: quello che riprendi. In fondo a ogni mese, quanto resta sul conto${A.mesi[0].q < 1 ? ". * Solo i giorni che mancano" : ""}.</p>
-      <details class="nv-d"><summary>Da dove vengono questi numeri</summary><p>Si parte da ${nvE(L.banca)} su banca e PayPal${L.cont === null ? " (i contanti non sono contati: la cassa va contata una volta)" : ` e ${nvE(L.cont)} in contanti`}. Le entrate e le uscite di ogni mese sono quelle passate davvero da banca e PayPal l'ultima volta che c'è stato quel mese, senza i prestiti dei soci e senza gli elenchi scritti a mano in Sibill. I pagamenti a Francesca dell'anno passato sono tolti e al loro posto ci sono ${nvE(S.par.payFisso)} al mese più la parte variabile. Se un mese è stato fuori dal normale, lo è anche la previsione.</p><button type="button" class="btn sm" data-a="nvSaldo">Il saldo non è giusto?</button></details></section>
-    ${(G => G.length ? `<section class="nv-c"><h2>Si ripete anche quest'anno?</h2><p>Sono le cifre grosse dell'ultimo anno. Togli quelle che non torneranno: la previsione cambia subito.</p><ul class="inc-l nv-pl">${G.map(m => { const k = nvK(m), no = NV.non[k]; return `<li class="inc${no ? " cs-ann" : ""}"><div class="inc-c"><strong class="inc-n">${esc(m[4])}</strong><p>${dIt(m[0])} · ${no === "francesca" ? "Dato a Francesca: è già nel suo compenso, qui non si conta" : esc(m[3])}</p></div><div class="inc-i num ${m[1] ? "t-ok" : ""}">${m[1] ? "+" : "−"}${nvE(m[1] || m[2])}</div><div class="inc-b"><button type="button" class="btn sm" aria-pressed="${!!no}" data-a="nvNon" data-v="${esc(k)}">${no ? "Rimettila" : "Non si ripete"}</button></div></li>`; }).join("")}</ul></section>` : "")(nvGrossi())}
+      <details class="nv-d"><summary>Da dove vengono questi numeri</summary><p>Si parte da ${nvE(L.banca)} su banca e PayPal${L.cont === null ? " (i contanti non sono contati: la cassa va contata una volta)" : ` e ${nvE(L.cont)} in contanti`}. Le entrate e le uscite di ogni mese sono quelle passate davvero da banca e PayPal l'ultima volta che c'è stato quel mese, senza i prestiti dei soci e senza gli elenchi scritti a mano in Sibill. I pagamenti a Francesca dell'anno passato sono tolti e al loro posto c'è la regola di Classi e compensi: lezioni, individuali (${nvOreT(nvFuori().ind)} al mese, la media dei mesi già nel calendario) e gestione. Per i mesi in cui le individuali non erano ancora nel calendario si aggiunge anche il loro incasso, a ${nvE(S.par.individuale)} l'una. Se un mese è stato fuori dal normale, lo è anche la previsione.</p><button type="button" class="btn sm" data-a="nvSaldo">Il saldo non è giusto?</button></details></section>
+    ${(G => G.length ? `<section class="nv-c"><h2>Si ripete anche quest'anno?</h2><p>Sono le cifre grosse dell'ultimo anno. Togli quelle che non torneranno: la previsione cambia subito.</p><ul class="inc-l nv-pl">${G.map(m => { const k = nvK(m), no = NV.non[k]; return `<li class="inc${no ? " cs-ann" : ""}"><div class="inc-c"><strong class="inc-n">${esc(m[4] || "Senza nome")}</strong><p>${dIt(m[0])} · ${no === "francesca" ? "Dato a Francesca: è già nel suo compenso, qui non si conta" : esc(m[3])}</p></div><div class="inc-i num ${m[1] ? "t-ok" : ""}">${m[1] ? "+" : "−"}${nvE(m[1] || m[2])}</div><div class="inc-b"><button type="button" class="btn sm" aria-pressed="${!!no}" data-a="nvNon" data-v="${esc(k)}">${no ? "Rimettila" : "Non si ripete"}</button></div></li>`; }).join("")}</ul></section>` : "")(nvGrossi())}
     <section class="nv-c"><h2>In piano</h2><p>Quello che metti qui entra già nei mesi qui sopra.</p>${P.length ? `<ul class="inc-l nv-pl">${P.map(p => `<li class="inc"><div class="inc-c"><strong class="inc-n">${esc(p.nome)}</strong><p>${p.tipo === "m" ? "ogni mese da " + nvMese(p.da) : nvA(p.da)} ${p.da.slice(0, 4)}${p.chi ? " · " + esc(p.chi) : ""}</p></div><div class="inc-i num ${p.verso === "e" ? "t-ok" : ""}">${p.verso === "e" ? "+" : "−"}${nvE(p.importo)}</div><div class="inc-b"><button type="button" class="btn sm" data-a="nvTogli" data-v="${p.id}">Togli</button></div></li>`).join("")}</ul>` : `<p style="margin-top:10px;font-weight:600">Ancora niente. Premi «Mettila in piano» per aggiungere la spesa.</p>`}</section>
-    <section class="nv-c nv-2 nv-rt"><div><h2>Il prezzo di un retreat</h2><p>Si parte dai costi del Solstizio 2026, dal foglio di Francesca. I compensi lì non c'erano: aggiungili.</p>${F.map(([k, t, a, b, p, eu]) => `<label class="nv-l"><span>${t}</span><strong id="nv-r-${k}">${eu ? nvE(UI.ret[k]) : UI.ret[k]}</strong><input type="range" min="${a}" max="${b}" step="${p}" value="${UI.ret[k]}" data-i="nvRet" data-k="${k}" data-eu="${eu}"></label>`).join("")}</div><div id="nv-ret" class="nv-s2">${nvRetreat()}</div></section>`;
+    <section class="nv-c nv-2 nv-rt"><div><h2>Il prezzo di un retreat</h2><p>Si parte dai costi del Solstizio 2026, dal foglio di Francesca. I compensi lì non c'erano: aggiungili.</p>${F.map(([k, t, a, b, p, eu]) => `<label class="nv-l"><span>${t}</span><strong id="nv-r-${k}">${eu ? nvE(UI.ret[k]) : UI.ret[k]}</strong><input type="range" min="${a}" max="${b}" step="${p}" value="${UI.ret[k]}" data-i="nvRet" data-k="${k}" data-eu="${eu}"></label>`).join("")}</div><div><div id="nv-ret" class="nv-s2">${nvRetreat()}</div><label class="nv-l" style="margin-top:14px"><span>Nome del retreat</span><input type="text" maxlength="50" id="nv-rn" value="${esc(UI.ret.nome || "")}" data-i="nvRNome"></label><label class="nv-l"><span>In che mese</span><select data-c="nvRDa">${A.mesi.map(m => `<option value="${m.ym}" ${m.ym === UI.ret.da ? "selected" : ""}>${nvMese(m.ym)} ${m.ym.slice(0, 4)}</option>`).join("")}</select></label><p>Entra in piano con le iscritte minime: quote e costi, due voci separate.</p><button type="button" class="btn main" style="margin-top:10px" data-a="nvRPiano">Metti il retreat in piano</button></div></section>`;
 }
 function nvDialogoSaldo() {
   const d = csDlg(), L = nvLiq();
@@ -4713,15 +4739,30 @@ function nvDialogoSaldo() {
 }
 /* ============================================================ CLASSI E COMPENSI */
 function nvTabella() {
-  const R = nvClassi(), fr = nvSom(R.filter(r => nvFra(r.c.insegnante)), "vari") * SETT, S_ = k => nvSom(R, k) * SETT, n1 = x => x.toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  return { fr, h: `<table class="nv-t"><thead><tr><th>Classe</th><th>Posti</th><th class="r">Persone in media</th><th class="r">Incasso</th><th class="r">Sala</th><th class="r">Variabile</th><th class="r">Resta a lezione</th><th class="r">Resta al mese</th></tr></thead><tbody>${R.map(r => { const c = r.resta >= 30 ? "t-ok" : "t-warn", nm = `${GG[r.c.gg]} ${r.c.ora}`; return `<tr><th scope="row">${nm}<small>${esc(corsoNome(r.c))}, ${esc(r.c.sala)}</small></th><td data-l="Posti"><span class="nv-st"><button type="button" aria-label="Un posto in meno, ${nm}" data-a="nvPosti" data-v="${r.c.id}|-1">−</button><b class="num">${r.c.cap}</b><button type="button" aria-label="Un posto in più, ${nm}" data-a="nvPosti" data-v="${r.c.id}|1">+</button></span></td><td class="r" data-l="Persone in media">${n1(r.c.media)}<small class="${r.manca ? "t-warn" : "t-ok"}">${r.manca ? (r.manca === 1 ? "ne manca 1" : "ne mancano " + r.manca) : "al traguardo"}</small></td><td class="r" data-l="Incasso">${nvE(r.inc)}</td><td class="r" data-l="Sala">${nvE(r.sala)}</td><td class="r" data-l="Variabile">${nvE(r.vari, 2)}</td><td class="r ${c}" data-l="Resta a lezione"><b>${nvE(r.resta)}</b></td><td class="r ${c}" data-l="Resta al mese"><b>${nvE(r.resta * SETT)}</b></td></tr>`; }).join("")}</tbody><tfoot><tr><th scope="row">Tutte le classi, al mese</th><td data-l="Posti">${R.reduce((t, r) => t + r.c.cap, 0)} a settimana</td><td class="r" data-l="Persone in media">${n1(R.reduce((t, r) => t + r.c.media, 0))} a settimana</td><td class="r" data-l="Incasso">${nvE(S_("inc"))}</td><td class="r" data-l="Sala">${nvE(S_("sala"))}</td><td class="r" data-l="Variabile">${nvE(S_("vari"))}</td><td></td><td class="r" data-l="Resta al mese"><b>${nvE(S_("resta"))}</b></td></tr></tfoot></table>` };
+  const R = nvClassi(), S_ = k => nvSom(R, k) * SETT, n1 = x => x.toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return { h: `<table class="nv-t"><thead><tr><th>Classe</th><th>Posti</th><th class="r">Persone in media</th><th class="r">Incasso</th><th class="r">Sala</th><th class="r">Insegnante</th><th class="r">Resta a lezione</th><th class="r">Resta al mese</th></tr></thead><tbody>${R.map(r => { const c = r.resta >= 30 ? "t-ok" : "t-warn", nm = `${GG[r.c.gg]} ${r.c.ora}`; return `<tr><th scope="row">${nm}<small>${esc(corsoNome(r.c))}, ${esc(r.c.sala)}</small></th><td data-l="Posti"><span class="nv-st"><button type="button" aria-label="Un posto in meno, ${nm}" data-a="nvPosti" data-v="${r.c.id}|-1">−</button><b class="num">${r.c.cap}</b><button type="button" aria-label="Un posto in più, ${nm}" data-a="nvPosti" data-v="${r.c.id}|1">+</button></span></td><td class="r" data-l="Persone in media">${n1(r.c.media)}<small class="${r.manca ? "t-warn" : "t-ok"}">${r.manca ? (r.manca === 1 ? "ne manca 1" : "ne mancano " + r.manca) : "al traguardo"}</small></td><td class="r" data-l="Incasso">${nvE(r.inc)}</td><td class="r" data-l="Sala">${nvE(r.sala)}</td><td class="r" data-l="Insegnante">${nvE(r.vari)}</td><td class="r ${c}" data-l="Resta a lezione"><b>${nvE(r.resta)}</b></td><td class="r ${c}" data-l="Resta al mese"><b>${nvE(r.resta * SETT)}</b></td></tr>`; }).join("")}</tbody><tfoot><tr><th scope="row">Tutte le classi, al mese</th><td data-l="Posti">${R.reduce((t, r) => t + r.c.cap, 0)} a settimana</td><td class="r" data-l="Persone in media">${n1(R.reduce((t, r) => t + r.c.media, 0))} a settimana</td><td class="r" data-l="Incasso">${nvE(S_("inc"))}</td><td class="r" data-l="Sala">${nvE(S_("sala"))}</td><td class="r" data-l="Insegnante">${nvE(S_("vari"))}</td><td></td><td class="r" data-l="Resta al mese"><b>${nvE(S_("resta"))}</b></td></tr></tfoot></table>` };
 }
-const nvTeste = fr => `<div><p>Francesca, in un mese di lezioni</p><strong class="num">${nvE(S.par.payFisso + fr)}</strong><small>${nvE(S.par.payFisso)} fissi e ${nvE(fr)} variabili, con le presenze di oggi</small></div><div><p>In un anno</p><strong class="num">${nvE(S.par.payFisso * 12 + fr * S.par.mesiAttivi)}</strong><small>Fisso per 12 mesi, variabile per ${S.par.mesiAttivi}</small></div>`;
+const nvOreT = h => { const n = Math.round(h * 10) / 10; return n.toLocaleString("it-IT") + (n === 1 ? " ora" : " ore"); };
+const nvUguali = (a, b) => NV_CK.every(k => +a[k] === +b[k]);
+const nvBz = () => UI.cmp || (UI.cmp = { ...Object.fromEntries(NV_CK.map(k => [k, +nvRegola(nvOra())[k] || 0])), da: nvOra() });
+/* tutti i numeri della prova: mese di lezioni, estate, anno e conto */
+function nvTeste() {
+  const b = nvBz(), M = Array.from({ length: 12 }, (_, i) => nvDopo(nvOra(), i)), al = nvLez(+b.da.slice(5) - 1) ? b.da : M.find(y => y >= b.da && nvLez(+y.slice(5) - 1)) || b.da;
+  return nvConBozza(b, () => {
+    const F = nvFuori(), p = nvPaga(al, 0, F), e = nvPaga(b.da.slice(0, 4) + "-08" >= b.da ? b.da.slice(0, 4) + "-08" : (+b.da.slice(0, 4) + 1) + "-08", 0, F), an = M.reduce((t, y) => t + nvPaga(y, 0, F).tot, 0), A = nvLiq() ? nvConto() : null, occ = nvOccOggi();
+    return `<div><p>Francesca, in un mese di lezioni</p><strong class="num">${nvE(p.tot)}</strong><small>${nvE(p.cl)} classi, ${nvE(p.ind)} individuali (${nvOreT(F.ind)}), ${p.alt ? nvE(p.alt) + " altre lezioni, " : ""}${nvE(p.gest)} gestione</small></div><div><p>In un mese senza lezioni</p><strong class="num">${nvE(e.tot)}</strong><small>Solo la gestione. Le lezioni fatte d'estate si aggiungono</small></div><div><p>In dodici mesi</p><strong class="num">${nvE(an)}</strong><small>Con le classi e le individuali di oggi</small></div>${A ? `<div><p>${A.anno < 0 ? "Mancano a Yoga Tribe, in dodici mesi" : "Restano a Yoga Tribe, in dodici mesi"}</p><strong class="num">${nvE(Math.abs(A.anno))}</strong><small>Il conto scende al minimo ${A.minM ? nvA(A.minM) : "oggi"}: ${nvE(A.min)}</small></div>` : ""}<div><p>Posti occupati a settimana</p><strong class="num">${occ}</strong><small>${!b.posti ? "Nessun traguardo per la gestione" : occ >= b.posti ? "Traguardo raggiunto: gestione a " + nvE(b.gest2) : `Ne ${b.posti - occ === 1 ? "manca 1" : "mancano " + (b.posti - occ)} per la gestione a ${nvE(b.gest2)}`}</small></div>`;
+  });
+}
+const nvBar = () => { const b = nvBz(), r = nvRegola(b.da), diversa = !nvUguali(b, r); return `<label class="nv-l"><span>Vale da</span><select data-c="nvCDa">${Array.from({ length: 12 }, (_, i) => nvDopo(nvOra(), i)).map(y => `<option value="${y}" ${y === b.da ? "selected" : ""}>${nvMese(y)} ${y.slice(0, 4)}</option>`).join("")}</select></label><p>${diversa ? "Stai provando: finché non salvi non cambia niente." : "È la regola in vigore. Sposta un valore per provarne un'altra."} I mesi prima restano come sono.</p><div class="nv-pi" style="margin-top:12px"><button type="button" class="btn main nv-big" data-a="nvCSalva" ${diversa && CAN_EDIT ? "" : "disabled"}>Salva la regola</button>${diversa ? `<button type="button" class="btn nv-w" data-a="nvCRip" style="margin-top:0">Lascia com'era</button>` : ""}</div>`; };
+const nvCRiga = r => `${nvE(r.lez)} a lezione, ${nvE(r.ind)} l'ora per le individuali, ${nvE(r.gest)} al mese di gestione${r.posti ? `, ${nvE(r.gest2)} da ${r.posti} posti` : ""}${+r.grav ? `, ${nvE(r.grav)} gravidanza` : ""}${+r.dop ? `, ${nvE(r.dop)} doposcuola` : ""}`;
+function nvCAgg() { $("nv-tab").innerHTML = nvConBozza({ ...nvBz(), da: nvOra() }, nvTabella).h; $("nv-tes").innerHTML = nvTeste(); $("nv-cb").innerHTML = nvBar(); }
 function vClassi() {
-  const t = nvTabella(), I = [["payFisso", "Fisso al mese", 0, 3000, 50, 0], ["payVar", `Per ogni persona oltre la ${["", "prima", "seconda", "terza", "quarta", "quinta", "sesta", "settima", "ottava"][S.par.paySoglia] || S.par.paySoglia + "ª"}`, 0, 10, .5, 2], ["payPieno", `Se la classe è piena al ${S.par.objClassi}%`, 0, 10, .5, 2]];
-  return nvTit("Classi e compensi", "I posti arrivano dalla sala scelta per la classe. Se una classe ne ha di più o di meno, li correggi qui.") +
-    `<section class="nv-s nv-s3"><div id="nv-tes" class="nv-tes">${nvTeste(t.fr)}</div><div>${I.map(([k, l, a, b, p, d]) => `<label class="nv-l"><span>${l}</span><strong id="nv-p-${k}">${nvE(S.par[k], d)}</strong><input type="range" min="${a}" max="${b}" step="${p}" value="${S.par[k]}" data-i="nvPar" data-k="${k}" data-d="${d}" ${CAN_EDIT ? "" : "disabled"}></label>`).join("")}</div></section>
-    <section class="nv-c"><div class="nv-sx" id="nv-tab">${t.h}</div><p>«Resta» è quello che la classe lascia per il fisso di Francesca, le spese generali e la quota di Yoga Tribe (dal 5 al 10%). Incasso calcolato a ${nvE(S.par.credito)} a presenza. Le lezioni individuali per ora sono comprese nel fisso.</p><div class="nv-pi"><button type="button" class="btn sm" data-go="attivita">Aggiungi o cambia una classe</button><button type="button" class="btn sm" data-go="compensi">Compensi di tutte le insegnanti</button></div></section>`;
+  const b = nvBz(), G1 = [["lez", "A lezione, per ogni classe", 0, 60, 1], ["ind", "Individuali, all'ora", 0, 80, 1], ["gest", "Gestione, al mese", 0, 1500, 10], ["gest2", "Gestione quando le classi si riempiono", 0, 1500, 10], ["posti", "Posti occupati che la fanno salire", 0, 120, 1]], G2 = [["grav", "Corso gravidanza, a lezione", 0, 60, 1], ["dop", "Doposcuola, a lezione", 0, 60, 1]], F = nvFuori(), n1 = x => x.toLocaleString("it-IT", { maximumFractionDigits: 1 }),
+    sl = L => L.map(([k, l, a, z, p]) => `<label class="nv-l"><span>${l}</span><strong id="nv-p-${k}">${k === "posti" ? b[k] : nvE(b[k])}</strong><input type="range" min="${a}" max="${z}" step="${p}" value="${b[k]}" data-i="nvCmp" data-k="${k}"></label>`).join(""), H = nvRegole().slice().reverse();
+  return nvTit("Classi e compensi", "Francesca può cambiare qui il suo compenso quando vuole. I posti arrivano dalla sala: se una classe ne ha di più o di meno, li correggi nella tabella.") +
+    `<section class="nv-s nv-s3"><div id="nv-tes" class="nv-tes">${nvTeste()}</div><div>${sl(G1)}<details class="nv-d"${+b.grav || +b.dop ? " open" : ""}><summary>Altre lezioni di Francesca</summary><p>Corso gravidanza (circa ${n1(F.grav)} al mese) e doposcuola (circa ${n1(F.dop)}). A zero sono comprese nella gestione.</p>${sl(G2)}</details><div id="nv-cb">${nvBar()}</div></div></section>
+    <section class="nv-c"><div class="nv-sx" id="nv-tab">${nvConBozza({ ...b, da: nvOra() }, nvTabella).h}</div><p>«Resta» è quello che la classe lascia per la gestione, le spese generali e la quota di Yoga Tribe (dal 5 al 10%). Incasso calcolato a ${nvE(S.par.credito)} a presenza. La gestione sale il mese dopo aver raggiunto i posti.</p><div class="nv-pi"><button type="button" class="btn sm" data-go="attivita">Aggiungi o cambia una classe</button><button type="button" class="btn sm" data-go="compensi">Compensi di tutte le insegnanti</button></div></section>
+    <section class="nv-c"><h2>Regole salvate</h2>${H.length ? `<ul class="inc-l nv-pl">${H.map(r => `<li class="inc"><div class="inc-c"><strong class="inc-n">Da ${nvMese(r.da)} ${r.da.slice(0, 4)}</strong><p>${nvCRiga(r)}${r.chi ? ". Salvata da " + esc(r.chi) : ""}, ${dIt(r.quando.slice(0, 10))}</p></div><div class="inc-b">${H.length > 1 ? `<button type="button" class="btn sm" data-a="nvCTogli" data-v="${r.id}">${NV.conf === r.id ? "Conferma" : "Togli"}</button>` : ""}</div></li>`).join("")}</ul>` : `<p style="margin-top:8px">Ancora nessuna: scegli i valori e premi «Salva la regola».</p>`}</section>`;
 }
 let nvT = null; const nvDopoSalva = m => { clearTimeout(nvT); nvT = setTimeout(() => salva(m), 900); };
 /* ============================================================ SEGNA UN MOVIMENTO */
@@ -4760,21 +4801,29 @@ Object.assign(ACT, {
   nvMetti: async () => { const q = nvQ(); if (!(q.importo > 0)) return toast("Scrivi quanto costa"); if (NV.lav) return; NV.lav = true; try { await nvSalva("piano", { ...q, nome: q.nome.trim() || "Spesa" }); UI.pia.imp = 0; UI.pia.nome = ""; render(); toast("Messa in piano"); } catch (e) { toast(e.ag ? e.message : "Non salvata: " + e.message); } NV.lav = false; },
   nvTogli: async v => { try { await nvAnnulla(v); render(); toast("Tolta dal piano"); } catch (e) { toast("Non sono riuscito a toglierla: " + e.message); } },
   nvNon: async v => { if (NV.lav || !CAN_EDIT) return; NV.lav = true; const p = { ...NV.non }, n = { ...p }; if (n[v]) delete n[v]; else n[v] = agOggi(); NV.non = n; render(); try { if (window.YT_ANTEPRIMA) throw new Error("anteprima"); await DB.doc("impostazioni/non_ripete").set({ lista: n, aggiornato: new Date().toISOString() }); } catch (e) { NV.non = p; render(); toast("Non sono riuscito a salvare. Riprova."); } NV.lav = false; },
-  nvPosti: v => { if (!CAN_EDIT) return; const [id, d] = v.split("|"), c = S.corsi.find(x => String(x.id) === id); if (!c) return; c.cap = Math.max(1, (c.cap ?? (S.sale[c.sala] || {}).cap ?? 0) + +d); const t = nvTabella(); $("nv-tab").innerHTML = t.h; $("nv-tes").innerHTML = nvTeste(t.fr); const b = $("nv-tab").querySelector(`[data-v="${v}"]`); if (b) b.focus(); nvDopoSalva("Posti salvati"); },
+  nvPosti: v => { if (!CAN_EDIT) return; const [id, d] = v.split("|"), c = S.corsi.find(x => String(x.id) === id); if (!c) return; c.cap = Math.max(1, (c.cap ?? (S.sale[c.sala] || {}).cap ?? 0) + +d); const t = nvConBozza({ ...nvBz(), da: nvOra() }, nvTabella); $("nv-tab").innerHTML = t.h; $("nv-tes").innerHTML = nvTeste(); const b = $("nv-tab").querySelector(`[data-v="${v}"]`); if (b) b.focus(); nvDopoSalva("Posti salvati"); },
   nvVerso: v => { UI.seg.verso = v; UI.seg.cat = ""; render(); }, nvCome: v => { UI.seg.come = v; UI.seg.data = null; render(); },
   nvVia: async v => { if (NV.conf !== v) { NV.conf = v; render(); return; } NV.conf = null; try { if (v.startsWith("cassa/")) await csAnnulla(v); else await nvAnnulla(v); render(); toast("Annullato"); } catch (e) { render(); toast("Non sono riuscito ad annullare: " + e.message); } }
 });
-Object.assign(CHG, { nvDa: v => { UI.pia.da = v; nvAggiorna(); } });
+Object.assign(ACT, {
+  nvCSalva: async () => { const b = nvBz(); if (NV.lav || !CAN_EDIT) return; if (nvUguali(b, nvRegola(b.da))) return toast("È già la regola in vigore"); NV.lav = true; try { await nvSalva("compenso", { ...b }); UI.cmp = null; render(); toast("Salvata: vale da " + nvMese(b.da) + " " + b.da.slice(0, 4)); } catch (e) { toast(e.ag ? e.message : "Non salvata: " + e.message); } NV.lav = false; },
+  nvCRip: () => { UI.cmp = null; render(); },
+  nvCTogli: async v => { if (NV.conf !== v) { NV.conf = v; render(); return; } NV.conf = null; try { await nvAnnulla(v); UI.cmp = null; render(); toast("Regola tolta"); } catch (e) { render(); toast("Non sono riuscito a toglierla: " + e.message); } },
+  nvRPiano: async () => { const s = UI.ret, nome = (s.nome || "").trim(), P = nvPrezzoR(), n = Math.max(1, Math.min(s.mn, s.mx)), M = nvMesiF(), q = M.includes(s.da) ? s.da : M[0]; if (!nome) { $("nv-rn").focus(); return toast("Scrivi il nome del retreat"); } if (NV.lav) return; NV.lav = true; try { await nvSalva("piano", { nome: nome + ", quote di " + n + " iscritte", importo: P * n, tipo: "u", da: q, verso: "e" }); await nvSalva("piano", { nome: nome + ", costi", importo: s.fx + s.cp + s.pt * n, tipo: "u", da: q, verso: "u" }); s.nome = ""; render(); toast("Retreat in piano: quote e costi"); } catch (e) { render(); toast(e.ag ? e.message : "Controlla «In piano»: non tutto è stato salvato. " + e.message); } NV.lav = false; }
+});
+Object.assign(CHG, { nvCDa: v => { nvBz().da = v; nvCAgg(); }, nvRDa: v => { UI.ret.da = v; }, nvDa: v => { UI.pia.da = v; nvAggiorna(); } });
 Object.assign(INP, {
   nvPia: (v, el) => { const k = el.dataset.k; UI.pia[k] = k === "nome" ? v : Math.max(0, +v || 0); if (k === "nome") return; if (k === "imp") document.querySelectorAll('[data-i=nvPia][data-k=imp]').forEach(x => { if (x !== el) x.value = v; }); nvAggiorna(); },
+  nvRNome: v => { UI.ret.nome = v; },
   nvRet: (v, el) => { UI.ret[el.dataset.k] = +v; $("nv-r-" + el.dataset.k).textContent = +el.dataset.eu ? nvE(+v) : v; $("nv-ret").innerHTML = nvRetreat(); },
-  nvPar: (v, el) => { const k = el.dataset.k; S.par[k] = +v; $("nv-p-" + k).textContent = nvE(+v, +el.dataset.d); const t = nvTabella(); $("nv-tab").innerHTML = t.h; $("nv-tes").innerHTML = nvTeste(t.fr); nvDopoSalva("Regola salvata"); },
+  nvCmp: (v, el) => { const k = el.dataset.k; nvBz()[k] = +v; $("nv-p-" + k).textContent = k === "posti" ? v : nvE(+v); nvCAgg(); },
   nvSeg: (v, el) => { UI.seg[el.dataset.k] = v; const e = $("nv-s-e"); if (e) e.textContent = ""; }
 });
 XL.piano = () => ({ n: "In piano", h: ["Nome", "Verso", "Importo", "Quando", "Dal mese", "Scritto da"], r: nvPiano().map(p => [p.nome, p.verso === "e" ? "Entrata" : "Uscita", XE(p.importo), p.tipo === "m" ? "Ogni mese" : "Una volta", p.da, p.chi || ""]) });
 XL.previsione = () => ({ n: "Previsione", h: ["Mese", "Entrate", "Uscite", "Francesca", "In piano", "Differenza", "Resta sul conto", "Mese di riferimento"], r: nvConto().mesi.map(m => [m.ym, XE(m.i), XE(m.o), XE(m.fr), XE(m.pi), XE(m.net), XE(m.c), m.rif]) });
+XL.compenso = () => ({ n: "Regole compenso", h: ["Da", "A lezione", "Individuali all'ora", "Gestione al mese", "Gestione al traguardo", "Posti del traguardo", "Gravidanza", "Doposcuola", "Salvata da"], r: nvRegole().map(r => [r.da, XE(r.lez), XE(r.ind), XE(r.gest), XE(r.gest2), r.posti, XE(r.grav), XE(r.dop), r.chi || ""]) });
 XL.segnati = () => ({ n: "Segnati in banca", h: ["Data", "Che cosa", "Verso", "Importo", "Trovato in Sibill", "Scritto da"], r: (nvAbbina(), NV.mov.filter(r => !r.annullato).map(r => [XD(r.data), r.cosa, r.verso === "e" ? "Entrata" : "Uscita", XE(r.importo), r.trovato ? XD(r.trovato) : "", r.chi || ""])) });
-Object.assign(XL_VISTE, { pianifica: () => [XL.previsione(), XL.piano()], classi: () => [XL.corsi(), ...xlPagina($("main"))], segna: () => [XL.segnati(), XL.piano(), XL.cassa()] });
+Object.assign(XL_VISTE, { pianifica: () => [XL.previsione(), XL.piano()], classi: () => [XL.corsi(), XL.compenso(), ...xlPagina($("main"))], segna: () => [XL.segnati(), XL.piano(), XL.cassa()] });
 /* ============================================================ MENU */
 VIEWS.push(["pianifica", "Pianifica", '<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/><path d="M4 21h16"/>'], ["classi", "Classi e compensi", '<rect x="4" y="4" width="6" height="9" rx="1.5"/><rect x="14" y="4" width="6" height="9" rx="1.5"/><path d="M4 18h16"/>'], ["segna", "Segna un movimento", '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>']);
 const NV_ORD = ["oggi", "pianifica", "classi", "segna", "incassi", "doposcuola", "persone", "social", "aggiorna", "cassa", "pagamenti", "settimana", "attivita", "percorsi", "soldi", "andamento", "prezzi", "compensi", "strategia", "impostazioni", "segnalazioni"];
@@ -4933,7 +4982,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T10:58:56";
+  window.YT_BUILD = "2026-12-31T11:20:30";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
