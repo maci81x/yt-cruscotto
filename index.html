@@ -258,6 +258,8 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 "use strict";
 /* ============================================================ base */
 const D = window.__YT__;
+/* riga «Corso Yoga» del registro letta per errore come un bambino il 31/12/2026: via anche dai dati già salvati */
+if (D.dop && D.dop.iscrizioni) D.dop.iscrizioni = D.dop.iscrizioni.filter(i => i.nome !== "Corso Y.");
 const SN = D.stagione_corrente;
 const TODAY = new Date(D.generato + "T12:00:00");
 const GG = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
@@ -3998,7 +4000,7 @@ async function agInserisci(dati, data, fonte) {
   if (u.error) throw new Error(u.error.message);
   if (u.data[0] && u.data[0].id !== window.YT_IST) throw agErr("Nel frattempo qualcun altro ha aggiornato il cruscotto. Ricarica la pagina e riprova.");
   const r = await SB.from("istantanee").insert({ data, dati, fonte });
-  if (r.error) { if (r.error.code === "42501") { AGG.pw = false; AGG.visto = true; throw agErr("Per salvare serve di nuovo la password."); } throw new Error(r.error.message); }
+  if (r.error) { if (r.error.code === "23505") throw agErr("Per oggi c'è già un aggiornamento salvato: il prossimo si può fare domani."); if (r.error.code === "42501") { AGG.pw = false; AGG.visto = true; throw agErr("Per salvare serve di nuovo la password."); } throw new Error(r.error.message); }
 }
 Object.assign(ACT, {
   agNuova: () => { AGG.nuova = !AGG.nuova; agRender(); const p = $("ag-pass"); if (p) p.focus(); },
@@ -4626,7 +4628,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T09:50:46";
+  window.YT_BUILD = "2026-12-31T09:58:54";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
