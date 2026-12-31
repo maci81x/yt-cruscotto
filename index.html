@@ -3900,10 +3900,11 @@ const agElenco = (ks, corto) => `<ul class="gd-l">${ks.map(k => { const d = GUID
 function vAggiorna() {
   const h = head("Aggiornamento", "Aggiorna i dati", "Scarica i file dai siti, così come sono, e trascinali qui. Il cruscotto li riconosce da solo e prima di salvare ti fa vedere che cosa cambia.");
   if (AGG.pw === null) return h + `<p class="sub">Un attimo…</p>`;
-  if (!AGG.pw) return h + `<div class="row"><div class="agg-w" style="max-width:460px">${AGG.err.map(e => `<div class="note n-warn" role="alert">${esc(e)}</div>`).join("")}<form class="agg-c" id="ag-pw" style="grid-template-columns:1fr"><h2>Serve la password</h2><p class="sub">Questa pagina cambia i numeri di tutto il cruscotto. La password vale 12 ore.</p>
+  if (!AGG.pw) return h + `<div class="row"><div class="agg-w" style="max-width:460px">${AGG.err.map(e => `<div class="note n-warn" role="alert">${esc(e)}</div>`).join("")}<form class="agg-c" id="ag-pw" style="grid-template-columns:1fr"><h2>${AGG.nuova ? "Scegli la password" : "Serve la password"}</h2><p class="sub">${AGG.nuova ? "Almeno 8 caratteri. Vale da subito e sostituisce quella di prima." : "Questa pagina cambia i numeri di tutto il cruscotto. La password vale 12 ore."}</p>
       <input type="email" value="${esc((window.YT_ME || {}).email || "")}" autocomplete="username" readonly class="sr" tabindex="-1" aria-hidden="true">
-      <label class="fl" style="margin-top:8px">Password di ${esc((window.YT_ME || {}).email || "")}<input type="password" id="ag-pass" autocomplete="current-password" required></label>
-      <button class="btn main" type="submit" style="margin-top:8px">Continua</button><button class="lnk" type="button" data-a="agReset" style="margin-top:8px">Non ce l'ho o non la ricordo</button><p class="sub" id="ag-pm" role="status"></p></form></div><section class="agg-c" style="grid-template-columns:1fr"><h2>Intanto scarica i file</h2><p class="sub">Tocca la «i» per i passaggi da fare su ogni sito.</p>${agElenco(["pres", "cred", "scad", "anag", "sib", "reg", "soc"])}</section></div>`;
+      <label class="fl" style="margin-top:8px">${AGG.nuova ? "Password nuova" : "Password"} di ${esc((window.YT_ME || {}).email || "")}<input type="password" id="ag-pass" autocomplete="${AGG.nuova ? "new-password" : "current-password"}" ${AGG.nuova ? 'minlength="8"' : ""} required></label>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13.5px;min-height:32px"><input type="checkbox" id="ag-vedi"> Mostra quello che scrivo</label>
+      <button class="btn main" type="submit" style="margin-top:8px">${AGG.nuova ? "Salva la password e continua" : "Continua"}</button><button class="lnk" type="button" data-a="agNuova" style="margin-top:8px">${AGG.nuova ? "Ho già una password" : "Non ce l'ho o non la ricordo: ne scelgo una nuova"}</button><p class="sub" id="ag-pm" role="status"></p></form></div><section class="agg-c" style="grid-template-columns:1fr"><h2>Intanto scarica i file</h2><p class="sub">Tocca la «i» per i passaggi da fare su ogni sito.</p>${agElenco(["pres", "cred", "scad", "anag", "sib", "reg", "soc"])}</section></div>`;
   if (AGG.ris) return h + agRevisione();
   const bw = ["pres", "cred", "scad", "anag"], nBw = bw.filter(k => AGG.F[k]).length;
   const st = k => { const f = agFonte(k); return `<span class="chip c-${f.cls === "ok" ? "ok" : f.cls}">${f.d ? "aggiornato " + quando(f.gg) : "mai caricato"}</span>`; };
@@ -3944,7 +3945,7 @@ function agVersioniHTML() {
 }
 const agRender = () => { if (VIEW === "aggiorna") render(); };
 after.aggiorna = async () => {
-  const f = $("ag-pw"); if (f) f.onsubmit = agEntra;
+  const f = $("ag-pw"); if (f) { f.onsubmit = agEntra; $("ag-vedi").onchange = e => { $("ag-pass").type = e.target.checked ? "text" : "password"; }; }
   const z = $("ag-drop"), i = $("ag-file");
   if (z) { ["dragover", "dragenter"].forEach(e => z.addEventListener(e, x => { x.preventDefault(); z.classList.add("su"); })); ["dragleave", "drop"].forEach(e => z.addEventListener(e, x => { x.preventDefault(); z.classList.remove("su"); })); z.addEventListener("drop", x => agLeggi([...x.dataTransfer.files])); i.onchange = () => agLeggi([...i.files]); }
   if (!AGG.visto) { AGG.visto = true; await agPrepara(); }
@@ -3959,9 +3960,16 @@ async function agPrepara() {
 }
 async function agEntra(e) {
   e.preventDefault(); const m = $("ag-pm"); m.textContent = "Controllo…";
-  const r = await window.YTSB.auth.signInWithPassword({ email: window.YT_ME.email, password: $("ag-pass").value });
+  const pw = $("ag-pass").value;
+  if (AGG.nuova) {
+    if (pw.length < 8) { m.textContent = "Servono almeno 8 caratteri."; return; }
+    const u = await window.YTSB.auth.updateUser({ password: pw }), c = (u.error || {}).code || "";
+    if (/reauth/i.test(c)) { await ACT.agReset(); return; }
+    if (u.error && c !== "same_password") { m.textContent = /weak/i.test(c) ? "È troppo semplice: usane una più lunga, con lettere e numeri." : "Non sono riuscito a salvarla: " + u.error.message; return; }
+  }
+  const r = await window.YTSB.auth.signInWithPassword({ email: window.YT_ME.email, password: pw });
   if (r.error) { m.textContent = /invalid/i.test(r.error.message) ? "Password non corretta." : "Non riesco a entrare: " + r.error.message; return; }
-  AGG.err = []; await agPrepara();
+  AGG.err = []; AGG.nuova = false; await agPrepara();
 }
 async function agLeggi(files) {
   if (!files.length) return; AGG.lav = true; AGG.err = []; agRender();
@@ -3992,6 +4000,7 @@ async function agInserisci(dati, data, fonte) {
   if (r.error) { if (r.error.code === "42501") { AGG.pw = false; AGG.visto = true; throw agErr("Per salvare serve di nuovo la password."); } throw new Error(r.error.message); }
 }
 Object.assign(ACT, {
+  agNuova: () => { AGG.nuova = !AGG.nuova; agRender(); const p = $("ag-pass"); if (p) p.focus(); },
   agReset: async () => { const m = $("ag-pm"), r = await window.YTSB.auth.resetPasswordForEmail(window.YT_ME.email, { redirectTo: location.origin + location.pathname }); m.textContent = r.error ? "Non sono riuscito a mandare l'email: " + r.error.message : "Ti ho mandato un'email a " + window.YT_ME.email + " con il link per scegliere la password."; },
   agControlla: () => { AGG.scelte = {}; AGG.si = {}; agProva(); window.scrollTo({ top: 0 }); },
   agIndietro: () => { AGG.ris = null; AGG.err = []; agRender(); },
@@ -4612,17 +4621,20 @@ window.go = go;
 <script>
 (function () {
   "use strict";
+  // link «scegli la password»: lo ricordo in questa scheda, così un ricaricamento non lo fa perdere
+  var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
+  try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-30T19:07:53";
+  window.YT_BUILD = "2026-12-31T09:31:44";
   try {
-    if (/^https?:/.test(location.protocol)) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+    if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
       if (m && m[1] !== window.YT_BUILD && sessionStorage.getItem("yt-ricaricata") !== m[1]) { sessionStorage.setItem("yt-ricaricata", m[1]); location.replace(location.pathname + "?v=" + m[1] + location.hash); }
     }).catch(function () { });
   } catch (e) { }
   var SUPA_URL = "https://tyywzcwlekkekrunyxzo.supabase.co";
   var SUPA_KEY = "sb_publishable_ylJ5BZITspb8ZViJiN08Ag_j0pytYkX";
-  var hashTipo = (location.hash.match(/type=([a-z]+)/) || [])[1] || "";
+  var hashTipo = tipoUrl;
   // link privato: #k=... si salva su questo dispositivo e sparisce dalla barra degli indirizzi
   var LK = "yt-link";
   var kUrl = (location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{32,100})/) || [])[1] || "";
@@ -4663,7 +4675,10 @@ window.go = go;
       if (a.length < 8) { say("La password deve avere almeno 8 caratteri.", "err"); return; }
       if (a !== b) { say("Le due password non coincidono.", "err"); return; }
       var r = await SB.auth.updateUser({ password: a });
-      if (r.error) { say("Non sono riuscito a salvarla: " + r.error.message, "err"); return; }
+      if (r.error && r.error.code !== "same_password") { say(/weak/i.test(r.error.code || "") ? "È troppo semplice: usane una più lunga, con lettere e numeri." : "Non sono riuscito a salvarla: " + r.error.message, "err"); return; }
+      try { sessionStorage.removeItem(RP); } catch (x) { }
+      // entro subito con la password nuova: da qui valgono le 12 ore per aggiornare i dati
+      var me = (await SB.auth.getUser()).data.user; if (me) await SB.auth.signInWithPassword({ email: me.email, password: a });
       history.replaceState(null, "", location.pathname); hashTipo = ""; say(""); avvia();
     };
   }
@@ -4746,10 +4761,11 @@ window.go = go;
       avvia();
     } catch (e) { formLogin(); say("Non riesco ad aprire il cruscotto adesso. Controlla la connessione e riprova.", "err"); }
   }
-  SB.auth.onAuthStateChange(function (ev) { if (ev === "PASSWORD_RECOVERY") formNuovaPassword(false); });
+  SB.auth.onAuthStateChange(function (ev) { if (ev === "PASSWORD_RECOVERY" && hashTipo) formNuovaPassword(false); });
   (async function () {
     var sess = (await SB.auth.getSession()).data.session;
     if (sess && (hashTipo === "invite" || hashTipo === "recovery")) { formNuovaPassword(hashTipo === "invite"); return; }
+    try { sessionStorage.removeItem(RP); } catch (e) { } hashTipo = "";
     if (sess) { avvia(); return; }
     var k = chiave();
     if (k) entraConLink(k); else formLogin();
