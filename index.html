@@ -4996,7 +4996,7 @@ const grCopiaGG = () => GR.copia ? agDiff(agOggi(), GR.copia.quando.slice(0, 10)
 function grCopiaHTML() { const g = grCopiaGG(); return `<section class="nv-c"><h2>Copia di sicurezza</h2><p>${g === null ? "Non è ancora stata fatta." : `L'ultima è del ${dIt(GR.copia.quando.slice(0, 10))}, fatta da ${esc(GR.copia.chi || "")}.`} Un file con tutto quello che c'è nel cruscotto: se il servizio si ferma o si cancella qualcosa, si riparte da lì. Una al mese basta.</p><p>Dentro ci sono nomi e pagamenti: tienilo sul computer, non inoltrarlo.</p><button type="button" class="btn ${g === null || g > 30 ? "main" : ""} nv-big" style="margin-top:12px" data-a="grCopia">Scarica la copia</button></section>`; }
 async function grTutto() {
   const SB = window.YTSB, out = { tipo: "copia-cruscotto-yoga-tribe", versione: 1, fatta: new Date().toISOString(), pagina: window.YT_BUILD, tabelle: {} };
-  for (const t of GR_TAB) { const passo = t === "istantanee" ? 5 : 500, ord = t === "documenti" ? "path" : t === "parametri" ? "chiave" : "id"; let r = [], da = 0; for (;;) { const x = await SB.from(t).select("*").order(ord).range(da, da + passo - 1); if (x.error) throw new Error(t + ": " + x.error.message); r = r.concat(x.data); if (x.data.length < passo) break; da += passo; } out.tabelle[t] = r; }
+  for (const t of GR_TAB) { const passo = t === "istantanee" ? 5 : 500, ord = t === "documenti" ? "path" : t === "parametri" ? "chiave" : t === "tipi_attivita" ? "codice" : "id"; let r = [], da = 0, tot = null; for (;;) { const x = await SB.from(t).select("*", { count: "exact" }).order(ord).range(da, da + passo - 1); if (x.error) throw new Error(t + ": " + x.error.message); r = r.concat(x.data); tot = x.count; if (x.data.length < passo) break; da += passo; } if (tot !== null && tot !== undefined && r.length !== tot) throw new Error(t + ": lette " + r.length + " righe su " + tot); out.tabelle[t] = r; }
   if (!out.tabelle.istantanee.length || !out.tabelle.documenti.length) throw new Error("la copia risulta vuota"); return out;
 }
 /* ============================================================ AZIONI */
@@ -5231,7 +5231,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T11:42:31";
+  window.YT_BUILD = "2026-12-31T11:46:45";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
