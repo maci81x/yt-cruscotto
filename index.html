@@ -7,12 +7,12 @@
    Tema unico e deliberato: i colori del brand Yoga Tribe (yogatribe.it), chiari, su ogni host. */
 :root{
   color-scheme: light;
-  --ground:#F4F2ED; --surface:#FFFFFF; --soft:#FAF8F4; --line:#E4E0D6; --line-2:#EFECE4;
-  --ink:#2C3C41; --muted:#5E6E72; --nav:#2C3C41; --nav-ink:#C9D4D6; --nav-dim:#93A6AA; --nav-hi:#3A4E54;
-  --petrol:#577881; --petrol-dk:#3E5A62; --petrol-soft:#E3EBEC;
-  --coral:#E7836F; --coral-dk:#DD6D57; --coral-ink:#9A4430;
-  --sand:#CEC29A; --sand-soft:#F1ECDD; --sand-ink:#6B5D2E; --taupe:#B7A599;
-  --ok:#2F6449; --ok-soft:#E1EEE6; --warn:#7D4F10; --warn-soft:#F5E9D3; --bad:#A63F35; --bad-soft:#F6E0DC;
+  --ground:#F5F9F9; --surface:#FFFFFF; --soft:#F5F9F9; --line:#D9E6E6; --line-2:#E7F3F2;
+  --ink:#12363B; --muted:#475F66; --nav:#12363B; --nav-ink:#C9D4D6; --nav-dim:#8AA5A6; --nav-hi:#3A4E54;
+  --petrol:#0F7A70; --petrol-dk:#0F665C; --petrol-soft:#DDF5F1;
+  --coral:#A594E0; --coral-dk:#C9BDEB; --coral-ink:#5B3FA6;
+  --sand:#C9BDEB; --sand-soft:#EEE9FB; --sand-ink:#4B3A86; --taupe:#A594E0;
+  --ok:#0F665C; --ok-soft:#DDF5F1; --warn:#7A5200; --warn-soft:#FFF3D1; --bad:#8A2F6B; --bad-soft:#F9E6F2;
   --f-disp:"Playfair Display", Georgia, "Times New Roman", serif;
   --f-ui:"Montserrat", "Helvetica Neue", Arial, sans-serif;
 }
@@ -65,18 +65,18 @@ h2.s{font-family:var(--f-disp);font-size:22px;font-weight:600}
 .c-ok{background:var(--ok-soft);color:var(--ok)} .c-warn{background:var(--warn-soft);color:var(--warn)} .c-bad{background:var(--bad-soft);color:var(--bad)}
 .c-mut{background:var(--line-2);color:var(--muted)} .c-pet{background:var(--petrol-soft);color:var(--petrol-dk)} .c-sand{background:var(--sand-soft);color:var(--sand-ink)}
 .t-ok{color:var(--ok)} .t-bad{color:var(--bad)} .t-warn{color:var(--warn)} .t-mut{color:var(--muted)}
-.btn{border-radius:10px;border:1px solid #D3DCDD;background:#fff;color:var(--petrol-dk);padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn{border-radius:10px;border:1px solid #C5D8D7;background:#fff;color:var(--petrol-dk);padding:9px 15px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn:hover{background:var(--petrol-soft);border-color:var(--petrol)}
 .btn.main{background:var(--petrol);border-color:var(--petrol);color:#fff}
 .btn.main:hover{background:var(--petrol-dk)}
-.btn.coral{background:#EDA08F;border-color:#EDA08F;color:var(--ink)}
+.btn.coral{background:#DCD3F7;border-color:#DCD3F7;color:var(--ink)}
 .btn.coral:hover{background:var(--coral-dk)}
 .btn.sm{min-height:36px;padding:6px 12px;font-size:12.5px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end}
 .fld{display:flex;flex-direction:column;gap:5px;min-width:0}
 .fld>span{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.03em}
-select,input[type=text],input[type=search],input[type=number],input[type=time]{border:1px solid #D3DCDD;border-radius:10px;background:#fff;padding:9px 11px;min-height:44px;font-size:13.5px;max-width:100%}
+select,input[type=text],input[type=search],input[type=number],input[type=time]{border:1px solid #C5D8D7;border-radius:10px;background:#fff;padding:9px 11px;min-height:44px;font-size:13.5px;max-width:100%}
 input[type=number]{font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;accent-color:var(--petrol);min-height:30px}
 .segs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--line-2);padding:4px;border-radius:11px}
@@ -94,7 +94,7 @@ th button.sort:hover{color:var(--ink)}
 .bar{height:8px;background:var(--line-2);border-radius:5px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:5px;background:var(--petrol)}
 .note{border-radius:12px;padding:14px 17px;font-size:14px;line-height:1.6}
-.n-ok{background:var(--ok-soft);color:#2B5A42} .n-bad{background:var(--bad-soft);color:#7A2E27} .n-warn{background:var(--warn-soft);color:#6E4710} .n-pet{background:var(--petrol-soft);color:var(--petrol-dk)} .n-sand{background:var(--sand-soft);color:var(--sand-ink)}
+.n-ok{background:var(--ok-soft);color:#0F665C} .n-bad{background:var(--bad-soft);color:#742659} .n-warn{background:var(--warn-soft);color:#6B4800} .n-pet{background:var(--petrol-soft);color:var(--petrol-dk)} .n-sand{background:var(--sand-soft);color:var(--sand-ink)}
 .card-btn{text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit}
 .card-btn:hover{border-color:var(--petrol)}
 .card-btn[aria-pressed="true"]{border-color:var(--petrol);box-shadow:0 0 0 2px var(--petrol)}
@@ -115,9 +115,9 @@ th button.sort:hover{color:var(--ink)}
 .ev{border-radius:10px;padding:8px 10px;margin-bottom:8px;display:flex;flex-direction:column;gap:2px}
 .ev .o{font-size:11.5px;color:var(--muted)}
 .path{display:flex;list-style:none;margin:14px 0 0;padding:0;gap:4px;counter-reset:f}
-.path li{flex:1;font-size:11.5px;font-weight:600;text-align:center;padding:7px 4px;border-radius:8px;background:#EFECE4;color:var(--muted);line-height:1.2}
+.path li{flex:1;font-size:11.5px;font-weight:600;text-align:center;padding:7px 4px;border-radius:8px;background:#E7F3F2;color:var(--muted);line-height:1.2}
 .path li.on{background:var(--petrol);color:#fff}
-.path li.skip{background:#E4ECEE;color:var(--petrol-dk)}
+.path li.skip{background:#DDF5F1;color:var(--petrol-dk)}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:5px}
 .tl li{position:relative;padding:0 0 12px 16px;display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:baseline}
 .tl .dot{position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #fff}
@@ -192,7 +192,7 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 /* ===== fonti, lista delle cose da fare, righe da incassare, pagina aggiorna ===== */
 .fnt{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:26px;border-radius:14px;background:var(--petrol-soft)}
 .fnt-l{display:flex;flex-wrap:wrap;gap:6px 20px}.fnt-i{font-size:13px;color:var(--petrol-dk);display:inline-flex;align-items:center;gap:7px}.fnt-i b{color:var(--ink)}
-.dot{width:9px;height:9px;border-radius:50%;flex:none}.d-ok{background:var(--ok)}.d-warn{background:#C9861F}.d-bad{background:var(--bad)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}.d-ok{background:var(--ok)}.d-warn{background:#E0A21B}.d-bad{background:var(--bad)}
 .todo-g{display:grid;grid-template-columns:138px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:18px}.todo-g>.chip{justify-self:start;margin-top:18px}
 .todo-l,.inc-l{list-style:none;margin:0;padding:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .todo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;padding:0 16px 0 0;border-top:1px solid var(--line-2)}.todo:first-child,.inc:first-child{border-top:0}
@@ -224,7 +224,7 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 @media (prefers-reduced-motion:reduce){.todo-v{transition:none}}
 
 /* ===== cassa contanti ===== */
-.cs-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--nav,#2C3C41);color:#fff;border-radius:18px;padding:24px 26px;margin-bottom:14px}.cs-top .l{font-size:13px;opacity:.85}.cs-top p{font-size:13.5px;opacity:.9;margin-top:4px;max-width:60ch}.cs-v{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.cs-v.neg{color:#F2A595}
+.cs-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--nav,#12363B);color:#fff;border-radius:18px;padding:24px 26px;margin-bottom:14px}.cs-top .l{font-size:13px;opacity:.85}.cs-top p{font-size:13.5px;opacity:.9;margin-top:4px;max-width:60ch}.cs-v{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.cs-v.neg{color:#E3C8F0}
 .cs-az{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.cs-ann{opacity:.6}.cs-ann .inc-i{text-decoration:line-through}
 .cs-dlg{border:0;border-radius:20px;padding:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;color:var(--ink);background:#fff;box-shadow:0 24px 60px rgba(28,42,46,.28)}.cs-dlg::backdrop{background:rgba(28,42,46,.45)}
 .cs-dlg form{display:grid;gap:16px;padding:24px}.cs-dlg h2{margin:0}.cs-dlg .sub{margin:-10px 0 0}.cs-dlg fieldset{border:0;padding:0;margin:0;min-width:0}.cs-dlg legend,.cs-dlg label{font-size:13px;font-weight:600}.cs-dlg legend{padding:0;margin-bottom:7px}
@@ -236,7 +236,7 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 <div class="shell">
   <nav class="side" aria-label="Sezioni del cruscotto">
     <div class="brand brand-logo">
-      <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yoga Tribe" width="150" height="85" viewBox="0 0 198.212 112.941"><g transform="translate(12.441 0.162)"><path d="M82.879,86.612l-.348-7.31L70,66.771,95.41,25.7l26.106,40.376L98.544,88V44.668l-5.4,2.087V69.382l-9.745-8.7L80.27,66.248,92.453,78.083v35.506l6.265-6.265v-10.1l30.805-30.805L97.674,15.778,107.593.81h-7.136L95.41,7.946,90.886.81H83.75l9.571,15.142L62.17,67.641Z" transform="translate(-62.17 -0.81)" fill="#FFFFFF"/><path d="M256.11,270.945V279.3l8.355-8.353-3.134-4.875Z" transform="translate(-217.3 -212.989)" fill="#FFFFFF"/></g><g transform="translate(82.584 28.62)"><g><path d="M434.514,150.14l-8.389,14.272v10.094h-5.047v-10.06L412.69,150.14h5.673l5.221,9.815,5.255-9.815h5.673Z" transform="translate(-412.69 -148.715)" fill="#FFFFFF"/><path d="M546.563,155.28a12.052,12.052,0,0,1,6.806-6.648,14.6,14.6,0,0,1,10.216,0,12.315,12.315,0,0,1,4.09,2.627,11.832,11.832,0,0,1,2.716,4.02,14.069,14.069,0,0,1,0,10.2,12.394,12.394,0,0,1-2.679,4.09,12.06,12.06,0,0,1-4.072,2.7,14.444,14.444,0,0,1-10.338,0,12.255,12.255,0,0,1-4.09-2.7,12.03,12.03,0,0,1-2.679-4.09,13.609,13.609,0,0,1-.941-5.1,13.08,13.08,0,0,1,.975-5.1Zm5.255,9.241a7.755,7.755,0,0,0,10.616,2.854,7.262,7.262,0,0,0,2.664-2.854,8.724,8.724,0,0,0,.956-4.142,8.862,8.862,0,0,0-.94-4.142,7.134,7.134,0,0,0-2.645-2.854,7.51,7.51,0,0,0-4-1.045,7.26,7.26,0,0,0-6.648,3.9,9.29,9.29,0,0,0,0,8.285Z" transform="translate(-518.995 -146.771)" fill="#FFFFFF"/><path d="M725.965,159.535h12.009a15.965,15.965,0,0,1-.644,5.257A12.324,12.324,0,0,1,735,169.16a11.087,11.087,0,0,1-3.916,2.976,12.56,12.56,0,0,1-5.325,1.079,14.067,14.067,0,0,1-5.2-.941,12.432,12.432,0,0,1-4.142-2.645,11.7,11.7,0,0,1-2.716-4.072,13.7,13.7,0,0,1-.956-5.187,13.133,13.133,0,0,1,.993-5.169,11.644,11.644,0,0,1,2.768-4.02,12.424,12.424,0,0,1,4.176-2.575,14.667,14.667,0,0,1,5.221-.9,13.649,13.649,0,0,1,4.506.7,11.9,11.9,0,0,1,3.55,1.933,12.484,12.484,0,0,1,2.663,2.942l-4.246,2.471a7.136,7.136,0,0,0-2.523-2.593,7.416,7.416,0,0,0-3.95-.993,8.169,8.169,0,0,0-4,.993,7.328,7.328,0,0,0-2.872,2.838,8.642,8.642,0,0,0-1.063,4.386,8.908,8.908,0,0,0,1.045,4.4,7.519,7.519,0,0,0,2.838,2.942,7.9,7.9,0,0,0,4.056,1.045,8.359,8.359,0,0,0,2.68-.4,6.118,6.118,0,0,0,2.037-1.131,7.369,7.369,0,0,0,1.445-1.671,7.769,7.769,0,0,0,.9-2.053h-7v-3.968Z" transform="translate(-652.697 -146.763)" fill="#FFFFFF"/><path d="M875.713,160.736l.1,1.115-3.2,6.962H867.01l12.357-25.792,12.357,25.792h-5.639l-3.132-6.754.07-1.253-3.654-8.459-3.654,8.389Z" transform="translate(-776.096 -143.02)" fill="#FFFFFF"/></g><g transform="translate(13.355 36.372)"><rect width="12.229" height="3.12" transform="translate(74.986 0)" fill="#FFFFFF"/><g><path d="M479.43,324.78h14.034v3.314h-5.207v16.179h-3.648V328.094H479.43Z" transform="translate(-479.43 -324.78)" fill="#FFFFFF"/><path d="M585.74,324.78v19.493h-3.62V324.78Zm-1.421,0h4.066a8.8,8.8,0,0,1,3.828.766,5.791,5.791,0,0,1,2.465,2.131,6.479,6.479,0,0,1,0,6.46,5.641,5.641,0,0,1-2.465,2.145,8.929,8.929,0,0,1-3.828.752h-4.066v-2.924h3.87a4.556,4.556,0,0,0,1.907-.362,2.908,2.908,0,0,0,1.253-1.059,3.289,3.289,0,0,0,0-3.356,3.051,3.051,0,0,0-1.253-1.059,4.428,4.428,0,0,0-1.907-.376h-3.87Zm5.9,10.3,6.488,9.189h-4.344l-6.015-9.189h3.87Z" transform="translate(-561.571 -324.78)" fill="#FFFFFF"/><path d="M691.136,324.78v19.493H687.46V324.78Z" transform="translate(-645.831 -324.78)" fill="#FFFFFF"/><path d="M750.879,332.584h3.146a3.941,3.941,0,0,0,1.531-.278,2.222,2.222,0,0,0,1.421-2.143,2.139,2.139,0,0,0-.807-1.811,3.46,3.46,0,0,0-2.145-.612h-2.283v13.59h2.645a5.245,5.245,0,0,0,1.893-.32,2.818,2.818,0,0,0,1.323-1,3.3,3.3,0,0,0,.208-3.05,2.5,2.5,0,0,0-.78-.918,3.59,3.59,0,0,0-1.169-.542,5.676,5.676,0,0,0-1.477-.18h-3.508v-1.977h3.786a11.594,11.594,0,0,1,2.7.306,7.2,7.2,0,0,1,2.283.961,4.873,4.873,0,0,1,1.587,1.671,4.748,4.748,0,0,1,.584,2.409,5.214,5.214,0,0,1-.9,3.174,5.371,5.371,0,0,1-2.505,1.825,10.654,10.654,0,0,1-3.746.6H748.12V324.79H754.3a9.366,9.366,0,0,1,3.328.542,4.938,4.938,0,0,1,2.255,1.629,4.452,4.452,0,0,1,.822,2.758,3.847,3.847,0,0,1-.822,2.477,5.132,5.132,0,0,1-2.255,1.573,9.366,9.366,0,0,1-3.328.542h-3.426v-1.727Z" transform="translate(-694.352 -324.788)" fill="#FFFFFF"/><rect width="11.534" height="3.064" transform="translate(74.986 7.574)" fill="#FFFFFF"/><rect width="12.229" height="3.12" transform="translate(74.986 16.373)" fill="#FFFFFF"/></g></g></g><path d="M29.546,14.772A14.773,14.773,0,1,1,14.772,0,14.772,14.772,0,0,1,29.546,14.772ZM14.772,5.6a9.175,9.175,0,1,0,9.175,9.175A9.176,9.176,0,0,0,14.772,5.6Z" fill="#FFFFFF"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yoga Tribe" width="150" height="85" viewBox="0 0 198.212 112.941"><g transform="translate(12.441 0.162)"><path d="M82.879,86.612l-.348-7.31L70,66.771,95.41,25.7l26.106,40.376L98.544,88V44.668l-5.4,2.087V69.382l-9.745-8.7L80.27,66.248,92.453,78.083v35.506l6.265-6.265v-10.1l30.805-30.805L97.674,15.778,107.593.81h-7.136L95.41,7.946,90.886.81H83.75l9.571,15.142L62.17,67.641Z" transform="translate(-62.17 -0.81)" fill="#12363B"/><path d="M256.11,270.945V279.3l8.355-8.353-3.134-4.875Z" transform="translate(-217.3 -212.989)" fill="#12363B"/></g><g transform="translate(82.584 28.62)"><g><path d="M434.514,150.14l-8.389,14.272v10.094h-5.047v-10.06L412.69,150.14h5.673l5.221,9.815,5.255-9.815h5.673Z" transform="translate(-412.69 -148.715)" fill="#12363B"/><path d="M546.563,155.28a12.052,12.052,0,0,1,6.806-6.648,14.6,14.6,0,0,1,10.216,0,12.315,12.315,0,0,1,4.09,2.627,11.832,11.832,0,0,1,2.716,4.02,14.069,14.069,0,0,1,0,10.2,12.394,12.394,0,0,1-2.679,4.09,12.06,12.06,0,0,1-4.072,2.7,14.444,14.444,0,0,1-10.338,0,12.255,12.255,0,0,1-4.09-2.7,12.03,12.03,0,0,1-2.679-4.09,13.609,13.609,0,0,1-.941-5.1,13.08,13.08,0,0,1,.975-5.1Zm5.255,9.241a7.755,7.755,0,0,0,10.616,2.854,7.262,7.262,0,0,0,2.664-2.854,8.724,8.724,0,0,0,.956-4.142,8.862,8.862,0,0,0-.94-4.142,7.134,7.134,0,0,0-2.645-2.854,7.51,7.51,0,0,0-4-1.045,7.26,7.26,0,0,0-6.648,3.9,9.29,9.29,0,0,0,0,8.285Z" transform="translate(-518.995 -146.771)" fill="#12363B"/><path d="M725.965,159.535h12.009a15.965,15.965,0,0,1-.644,5.257A12.324,12.324,0,0,1,735,169.16a11.087,11.087,0,0,1-3.916,2.976,12.56,12.56,0,0,1-5.325,1.079,14.067,14.067,0,0,1-5.2-.941,12.432,12.432,0,0,1-4.142-2.645,11.7,11.7,0,0,1-2.716-4.072,13.7,13.7,0,0,1-.956-5.187,13.133,13.133,0,0,1,.993-5.169,11.644,11.644,0,0,1,2.768-4.02,12.424,12.424,0,0,1,4.176-2.575,14.667,14.667,0,0,1,5.221-.9,13.649,13.649,0,0,1,4.506.7,11.9,11.9,0,0,1,3.55,1.933,12.484,12.484,0,0,1,2.663,2.942l-4.246,2.471a7.136,7.136,0,0,0-2.523-2.593,7.416,7.416,0,0,0-3.95-.993,8.169,8.169,0,0,0-4,.993,7.328,7.328,0,0,0-2.872,2.838,8.642,8.642,0,0,0-1.063,4.386,8.908,8.908,0,0,0,1.045,4.4,7.519,7.519,0,0,0,2.838,2.942,7.9,7.9,0,0,0,4.056,1.045,8.359,8.359,0,0,0,2.68-.4,6.118,6.118,0,0,0,2.037-1.131,7.369,7.369,0,0,0,1.445-1.671,7.769,7.769,0,0,0,.9-2.053h-7v-3.968Z" transform="translate(-652.697 -146.763)" fill="#12363B"/><path d="M875.713,160.736l.1,1.115-3.2,6.962H867.01l12.357-25.792,12.357,25.792h-5.639l-3.132-6.754.07-1.253-3.654-8.459-3.654,8.389Z" transform="translate(-776.096 -143.02)" fill="#12363B"/></g><g transform="translate(13.355 36.372)"><rect width="12.229" height="3.12" transform="translate(74.986 0)" fill="#12363B"/><g><path d="M479.43,324.78h14.034v3.314h-5.207v16.179h-3.648V328.094H479.43Z" transform="translate(-479.43 -324.78)" fill="#12363B"/><path d="M585.74,324.78v19.493h-3.62V324.78Zm-1.421,0h4.066a8.8,8.8,0,0,1,3.828.766,5.791,5.791,0,0,1,2.465,2.131,6.479,6.479,0,0,1,0,6.46,5.641,5.641,0,0,1-2.465,2.145,8.929,8.929,0,0,1-3.828.752h-4.066v-2.924h3.87a4.556,4.556,0,0,0,1.907-.362,2.908,2.908,0,0,0,1.253-1.059,3.289,3.289,0,0,0,0-3.356,3.051,3.051,0,0,0-1.253-1.059,4.428,4.428,0,0,0-1.907-.376h-3.87Zm5.9,10.3,6.488,9.189h-4.344l-6.015-9.189h3.87Z" transform="translate(-561.571 -324.78)" fill="#12363B"/><path d="M691.136,324.78v19.493H687.46V324.78Z" transform="translate(-645.831 -324.78)" fill="#12363B"/><path d="M750.879,332.584h3.146a3.941,3.941,0,0,0,1.531-.278,2.222,2.222,0,0,0,1.421-2.143,2.139,2.139,0,0,0-.807-1.811,3.46,3.46,0,0,0-2.145-.612h-2.283v13.59h2.645a5.245,5.245,0,0,0,1.893-.32,2.818,2.818,0,0,0,1.323-1,3.3,3.3,0,0,0,.208-3.05,2.5,2.5,0,0,0-.78-.918,3.59,3.59,0,0,0-1.169-.542,5.676,5.676,0,0,0-1.477-.18h-3.508v-1.977h3.786a11.594,11.594,0,0,1,2.7.306,7.2,7.2,0,0,1,2.283.961,4.873,4.873,0,0,1,1.587,1.671,4.748,4.748,0,0,1,.584,2.409,5.214,5.214,0,0,1-.9,3.174,5.371,5.371,0,0,1-2.505,1.825,10.654,10.654,0,0,1-3.746.6H748.12V324.79H754.3a9.366,9.366,0,0,1,3.328.542,4.938,4.938,0,0,1,2.255,1.629,4.452,4.452,0,0,1,.822,2.758,3.847,3.847,0,0,1-.822,2.477,5.132,5.132,0,0,1-2.255,1.573,9.366,9.366,0,0,1-3.328.542h-3.426v-1.727Z" transform="translate(-694.352 -324.788)" fill="#12363B"/><rect width="11.534" height="3.064" transform="translate(74.986 7.574)" fill="#12363B"/><rect width="12.229" height="3.12" transform="translate(74.986 16.373)" fill="#12363B"/></g></g></g><path d="M29.546,14.772A14.773,14.773,0,1,1,14.772,0,14.772,14.772,0,0,1,29.546,14.772ZM14.772,5.6a9.175,9.175,0,1,0,9.175,9.175A9.176,9.176,0,0,0,14.772,5.6Z" fill="#12363B"/></svg>
       <small>Controllo di gestione</small>
     </div>
     <div class="menu" id="menu"></div>
@@ -246,7 +246,7 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
       <button class="btn sm" type="button" data-go="aggiorna">Aggiorna i dati</button>
     </div>
   </nav>
-  <main class="main" id="main" tabindex="-1"><div style="padding:24px;font:15px/1.6 system-ui,sans-serif;color:#2C3C41;max-width:520px"><strong>Il cruscotto si sta caricando.</strong><br>Se questa pagina resta così, l'app che la mostra non esegue i programmi delle pagine (succede nell'anteprima dei file su iPhone e nelle app di posta). Aprila nel browser: tocca Condividi e scegli "Apri in Safari" o "Apri in Chrome". </div></main>
+  <main class="main" id="main" tabindex="-1"><div style="padding:24px;font:15px/1.6 system-ui,sans-serif;color:#12363B;max-width:520px"><strong>Il cruscotto si sta caricando.</strong><br>Se questa pagina resta così, l'app che la mostra non esegue i programmi delle pagine (succede nell'anteprima dei file su iPhone e nelle app di posta). Aprila nel browser: tocca Condividi e scegli "Apri in Safari" o "Apri in Chrome". </div></main>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -328,7 +328,7 @@ function defaults() {
     v: 4, personali: PERSONALI_BASE.slice(), sale, corsi, costi, insegnanti: insegnantiBase(D.costi_foglio),
     listino: clone(D.listino_storico), promo: clone(D.promo_storico || {}),
     individuali: {}, extra: { "Gravidanza castellina": 0, "Senior guild": 0 }, azioni: clone(D.azioni_base || []),
-    par: { credito: 11, tariffa: 20, fraFisso: 800, fraVar: 20, mesiAttivi: 9, saldo: 22574, quotaDopo: 30, individuale: 54, oreGestGiorno: 3, giorniGest: 5, tessera: 20, objClassi: 90, objListaBase: 870, objLista: 50, objFoll: 15000 }
+    par: { credito: 11, tariffa: 20, fraFisso: 800, fraVar: 20, mesiAttivi: 9, saldo: 22574, quotaDopo: 30, individuale: 54, oreGestGiorno: 3, giorniGest: 5, tessera: 20, objClassi: 90, objListaBase: 870, objLista: 50, objFoll: 15000, banca: 0, bancaAl: 0, cassaMin: 6000, payFisso: 1000, paySoglia: 5, payVar: 2, payPieno: 4 }
   };
 }
 let S = defaults();
@@ -637,7 +637,7 @@ function render() {
   $("agg").textContent = TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
   $("menu").innerHTML = VIEWS.map(([k, l, ic]) =>
     (GRUPPI[k] !== undefined ? `<div class="grp">${GRUPPI[k]}</div>` : "") + `<button class="nav" type="button" data-go="${k}" ${VIEW === k ? 'aria-current="page"' : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
-  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, aggiorna: vAggiorna, cassa: vCassa, persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
+  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, aggiorna: vAggiorna, cassa: vCassa, pianifica: () => vPianifica(), classi: () => vClassi(), segna: () => vSegna(), persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
   $("main").innerHTML = (PROVA ? `<div class="note n-warn" style="margin-bottom:16px"><strong>Versione di prova.</strong> Puoi cambiare impostazioni, importi e contatti per provare: restano solo su questo dispositivo. La versione condivisa è quella con il tuo accesso.</div>` : "") + fn();
   after[VIEW] && after[VIEW]();
   // su telefono la voce aperta resta visibile nella barra del menu
@@ -908,10 +908,10 @@ function curPV() { const u = UI.pv; const R = pv(u.A, u.B, u.liv, u.per); return
 function drawPonte() {
   const x = curPV(), el = $("ponte"); if (!el) return;
   const steps = [
-    { l: UI.pv.A, v: x.r0, base: 0, c: "#B7A599", tot: true },
-    { l: "persone", v: x.vol, base: x.r0, c: x.vol >= 0 ? "#2F6449" : "#A63F35" },
-    { l: "prezzo", v: x.prz, base: x.r0 + x.vol, c: x.prz >= 0 ? "#2F6449" : "#A63F35" },
-    { l: UI.pv.B, v: x.r1, base: 0, c: "#577881", tot: true }
+    { l: UI.pv.A, v: x.r0, base: 0, c: "#A594E0", tot: true },
+    { l: "persone", v: x.vol, base: x.r0, c: x.vol >= 0 ? "#0F665C" : "#8A2F6B" },
+    { l: "prezzo", v: x.prz, base: x.r0 + x.vol, c: x.prz >= 0 ? "#0F665C" : "#8A2F6B" },
+    { l: UI.pv.B, v: x.r1, base: 0, c: "#0F7A70", tot: true }
   ];
   const W = 520, H = 250, pl = 58, pr = 12, pt = 26, pb = 40, iw = W - pl - pr, ih = H - pt - pb;
   const tops = steps.map(s => s.tot ? s.v : Math.max(s.base, s.base + s.v)), bots = steps.map(s => s.tot ? 0 : Math.min(s.base, s.base + s.v));
@@ -919,18 +919,18 @@ function drawPonte() {
   const y = v => pt + ih - (v - lo) / (hi - lo) * ih;
   const step = hi > 20000 ? 5000 : hi > 8000 ? 2000 : hi > 3000 ? 1000 : 500;
   let g = "";
-  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#EFECE4"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5E6E72">${fmt(v)}</text>`;
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E7F3F2"/><text x="${pl - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#475F66">${fmt(v)}</text>`;
   const bw = iw / steps.length;
   const bars = steps.map((s, i) => {
     const x0 = pl + i * bw + bw * .18, w = bw * .64;
     const t = s.tot ? s.v : Math.max(s.base, s.base + s.v), b = s.tot ? 0 : Math.min(s.base, s.base + s.v);
     const lbl = s.tot ? eur(s.v) : seur(s.v);
-    const conn = i < steps.length - 1 ? `<line x1="${x0 + w}" x2="${x0 + bw}" y1="${y(s.tot ? s.v : s.base + s.v)}" y2="${y(s.tot ? s.v : s.base + s.v)}" stroke="#93A6AA" stroke-dasharray="3 3"/>` : "";
+    const conn = i < steps.length - 1 ? `<line x1="${x0 + w}" x2="${x0 + bw}" y1="${y(s.tot ? s.v : s.base + s.v)}" y2="${y(s.tot ? s.v : s.base + s.v)}" stroke="#8AA5A6" stroke-dasharray="3 3"/>` : "";
     return `<rect x="${x0}" y="${y(t)}" width="${w}" height="${Math.max(1.5, y(b) - y(t))}" rx="3" fill="${s.c}"/>${conn}
-      <text x="${x0 + w / 2}" y="${y(t) - 7}" text-anchor="middle" font-size="12" font-weight="700" fill="#2C3C41">${lbl}</text>
-      <text x="${x0 + w / 2}" y="${H - 14}" text-anchor="middle" font-size="12" fill="#5E6E72">${esc(s.l)}</text>`;
+      <text x="${x0 + w / 2}" y="${y(t) - 7}" text-anchor="middle" font-size="12" font-weight="700" fill="#12363B">${lbl}</text>
+      <text x="${x0 + w / 2}" y="${H - 14}" text-anchor="middle" font-size="12" fill="#475F66">${esc(s.l)}</text>`;
   }).join("");
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;min-width:420px" role="img" aria-label="Ponte da ${eur(x.r0)} a ${eur(x.r1)}: effetto persone ${seur(x.vol)}, effetto prezzo ${seur(x.prz)}">${g}<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#93A6AA"/>${bars}</svg>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;min-width:420px" role="img" aria-label="Ponte da ${eur(x.r0)} a ${eur(x.r1)}: effetto persone ${seur(x.vol)}, effetto prezzo ${seur(x.prz)}">${g}<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#8AA5A6"/>${bars}</svg>`;
 }
 function drawSim() {
   const x = curPV(), el = $("sim"); if (!el) return;
@@ -973,7 +973,7 @@ Object.assign(ACT, {
 });
 
 /* ============================================================ LA SETTIMANA */
-const CAT_COL = { "individuale": ["#FBEFEC", "#E7836F", "Individuale"], "corso fuori BookyWay": ["#EEF3F4", "#577881", "Corso fuori BookyWay"], "doposcuola": ["#F6F2E6", "#CEC29A", "Doposcuola"], "prova": ["#EEF3F4", "#577881", "Prove"], "gestione": ["#F2F1EE", "#93A6AA", "Gestione"], "formazione": ["#F2F1EE", "#93A6AA", "Formazione"], "evento": ["#F6F2E6", "#B7A599", "Evento"], "personale": ["#F7F7F7", "#CFCFCF", "Personale"] };
+const CAT_COL = { "individuale": ["#F4F1FD", "#A594E0", "Individuale"], "corso fuori BookyWay": ["#E7F3F2", "#0F7A70", "Corso fuori BookyWay"], "doposcuola": ["#EEE9FB", "#C9BDEB", "Doposcuola"], "prova": ["#E7F3F2", "#0F7A70", "Prove"], "gestione": ["#EEF6F5", "#8AA5A6", "Gestione"], "formazione": ["#EEF6F5", "#8AA5A6", "Formazione"], "evento": ["#EEE9FB", "#A594E0", "Evento"], "personale": ["#F7F7F7", "#CFCFCF", "Personale"] };
 function settimanaDi(off) { const d = new Date(TODAY); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) + off * 7); return [0, 1, 2, 3, 4, 5, 6].map(i => { const x = new Date(d); x.setDate(d.getDate() + i); return isoD(x); }); }
 function vSettimana() {
   const C = contiCorsi();
@@ -1065,7 +1065,7 @@ const MESI_SERIE = (() => { const out = []; const d = new Date(2024, 8, 1); whil
 function spark(p, n = 14) {
   const ms = MESI_SERIE.slice(-n), v = ms.map(m => (p.mesi || {})[m] || 0), mx = Math.max(4, ...v);
   const W = n * 7, H = 22;
-  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x, i) => `<rect x="${i * 7}" y="${H - Math.max(x ? 2 : 1, x / mx * H)}" width="5" height="${Math.max(x ? 2 : 1, x / mx * H)}" rx="1" fill="${x ? (i >= n - 2 ? "#E7836F" : "#577881") : "#E4DED2"}"/>`).join("")}</svg>`;
+  return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${v.map((x, i) => `<rect x="${i * 7}" y="${H - Math.max(x ? 2 : 1, x / mx * H)}" width="5" height="${Math.max(x ? 2 : 1, x / mx * H)}" rx="1" fill="${x ? (i >= n - 2 ? "#A594E0" : "#0F7A70") : "#D9E6E6"}"/>`).join("")}</svg>`;
 }
 /* collega un nome scritto (contatto o calendario) a una persona di BookyWay */
 const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
@@ -1114,10 +1114,10 @@ function graficoPersona(p) {
   const W = 320, H = 110, bw = W / ms.length;
   return `<svg viewBox="0 0 ${W} ${H + 18}" width="100%" role="img" aria-label="Lezioni al mese da settembre 2024">
     ${ms.map((m, i) => { const h = v[i] / mx * (H - 16); const sep = m.endsWith("-09");
-      return `${sep ? `<line x1="${i * bw}" x2="${i * bw}" y1="0" y2="${H}" stroke="#E4DED2"/><text x="${i * bw + 2}" y="9" font-size="8.5" fill="#8A989B">${m.slice(0, 4)}/${String(+m.slice(2, 4) + 1)}</text>` : ""}
-      <rect x="${i * bw + 1}" y="${H - h}" width="${bw - 2}" height="${Math.max(v[i] ? 2 : 0, h)}" rx="1.5" fill="${m >= SN.slice(0, 4) + "-09" ? "#E7836F" : "#577881"}"><title>${MESI_L[+m.slice(5) - 1]} ${m.slice(0, 4)}: ${v[i]} lezioni</title></rect>
-      ${acqM.has(m) ? `<circle cx="${i * bw + bw / 2}" cy="${H + 7}" r="3.2" fill="#2F6449"><title>acquisto</title></circle>` : ""}${indM.has(m) ? `<circle cx="${i * bw + bw / 2}" cy="${H + 15}" r="3" fill="#E7836F"><title>individuale</title></circle>` : ""}`; }).join("")}
-    <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#93A6AA"/></svg>`;
+      return `${sep ? `<line x1="${i * bw}" x2="${i * bw}" y1="0" y2="${H}" stroke="#D9E6E6"/><text x="${i * bw + 2}" y="9" font-size="8.5" fill="#6F8789">${m.slice(0, 4)}/${String(+m.slice(2, 4) + 1)}</text>` : ""}
+      <rect x="${i * bw + 1}" y="${H - h}" width="${bw - 2}" height="${Math.max(v[i] ? 2 : 0, h)}" rx="1.5" fill="${m >= SN.slice(0, 4) + "-09" ? "#A594E0" : "#0F7A70"}"><title>${MESI_L[+m.slice(5) - 1]} ${m.slice(0, 4)}: ${v[i]} lezioni</title></rect>
+      ${acqM.has(m) ? `<circle cx="${i * bw + bw / 2}" cy="${H + 7}" r="3.2" fill="#0F665C"><title>acquisto</title></circle>` : ""}${indM.has(m) ? `<circle cx="${i * bw + bw / 2}" cy="${H + 15}" r="3" fill="#A594E0"><title>individuale</title></circle>` : ""}`; }).join("")}
+    <line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#8AA5A6"/></svg>`;
 }
 function vPersone() {
   const u = UI.pers;
@@ -1154,7 +1154,7 @@ function schedaPersona(cur) {
     ${percorsoHTML(cur)}
     <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px">
       ${[["Da usare", cur.crediti], ["Quest'anno", cur.ora + `<small class="t-mut" style="font-size:12px;font-weight:500"> / ${cur.prima}</small>`], ["Al mese, ora", String(cur.media_recente).replace(".", ",")]].map(([l, v]) => `<div><div class="t-mut" style="font-size:12px">${l}</div><div class="num" style="font-size:22px;font-weight:700">${v}</div></div>`).join("")}</div>
-    <div style="margin-top:14px"><div class="t-mut" style="font-size:12px;margin-bottom:4px">Lezioni al mese · <span style="color:#2F6449">●</span> acquisto · <span style="color:#E7836F">●</span> individuale</div>${graficoPersona(cur)}</div>
+    <div style="margin-top:14px"><div class="t-mut" style="font-size:12px;margin-bottom:4px">Lezioni al mese · <span style="color:#0F665C">●</span> acquisto · <span style="color:#A594E0">●</span> individuale</div>${graficoPersona(cur)}</div>
     <p class="note n-sand" style="margin-top:12px;font-size:13.5px">${consiglio(cur)}</p>
     ${(() => { const tipo = cur.trend === "nuova" ? "nuova" : cur.trend === "in calo" || cur.trend === "si è fermata" ? "calo" : statoP(cur) === "attiva" ? "attiva" : "richiamo"; const x = { nome: cur.nome, tipo, p: cur }; const k = "pers|" + cur.id;
       return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn coral sm" type="button" data-a="schedaMsg">${UI.pers.msg ? "Nascondi il messaggio" : tipo === "attiva" ? "Chiedile una testimonianza" : "Scrivile"}</button>${fattoBtn(k, "scritto")}</div>
@@ -1197,7 +1197,7 @@ function flussoSVG(step) {
   const L = 214, R = 782, BW = R - L, RH = 60, PAD = 16, BH = 22;
   const mx = Math.max(1, ...spine.map(x => x[1]), ind[1]);
   const w = v => (v > 0 ? Math.max(3, v / mx * BW) : 0);
-  const COL = ["#CEC29A", "#577881", "#2F6449"], CI = "#E7836F";
+  const COL = ["#C9BDEB", "#0F7A70", "#0F665C"], CI = "#A594E0";
   const H = spine.length * RH + 62;
   let g = "";
   spine.forEach((sp, i) => {
@@ -1231,7 +1231,7 @@ function scadSVG() {
   const W = 820, PL = 34, PR = 34, BW = W - PL - PR, BASE = 132, H = 162;
   const mx = Math.max(1, ...L.map(x => x.crediti));
   const px = iso => PL + (t(iso) - t0) / span * BW;
-  const col = v => v <= 1.05 ? "#2F6449" : v <= 2.05 ? "#7D4F10" : "#A63F35";
+  const col = v => v <= 1.05 ? "#0F665C" : v <= 2.05 ? "#7A5200" : "#8A2F6B";
   const MS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
   let g = `<line class="ax" x1="${PL}" y1="${BASE}" x2="${W - PR}" y2="${BASE}" stroke-width="1"/>`;
   const d = new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 1, 12);
@@ -1448,7 +1448,7 @@ function vSoldi() {
   const CE = D.conto_economico, sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
   const cP = CE[PREV] || { entrate: {}, uscite: {} }, cN = CE[SN] || { entrate: {}, uscite: {} };
   const eP = sum(cP.entrate), uP = sum(cP.uscite), eN = sum(cN.entrate), uN = sum(cN.uscite);
-  const ser = [["2024/25", serie("2024/25"), "#B7A599", "foglio incassi"], [PREV, serie(PREV), "#577881", "Sibill"], [SN, serie(SN), "#E7836F", "Sibill"]];
+  const ser = [["2024/25", serie("2024/25"), "#CFC4F2", "foglio incassi"], [PREV, serie(PREV), "#8D78D6", "Sibill"], [SN, serie(SN), "#1E9E90", "Sibill"]];
   const ORD = [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7];
   const neg = new Set(D.mensili.filter(r => r.in - r.out < 0).map(r => +r.m.slice(5) - 1));
   const R = [regge(PREV), regge(SN)];
@@ -1464,7 +1464,7 @@ function vSoldi() {
       <div class="sec-h"><div><h2 id="h-mm" class="s">Ogni mese contro lo stesso mese degli anni prima</h2><p class="sub">Entrate di cassa. Tocca una stagione per accenderla o spegnerla.</p></div>
       <div class="segs" role="group" aria-label="Stagioni">${ser.map((s, i) => `<button type="button" class="seg" data-a="sOn" data-v="${i}" aria-pressed="${UI.soldi.on[i]}" style="${UI.soldi.on[i] ? "box-shadow:inset 0 -3px 0 " + s[2] : ""}">${s[0]}</button>`).join("")}</div></div>
       <div id="mm" style="overflow-x:auto"></div>
-      <div class="legend" style="margin-top:10px">${ser.map(s => `<span><span class="sw" style="background:${s[2]}"></span>${s[0]} · ${s[3]}</span>`).join("")}<span><span class="sw" style="background:#FBEFEC;border:1px solid #F6E0DC"></span>mese chiuso in perdita</span></div>
+      <div class="legend" style="margin-top:10px">${ser.map(s => `<span><span class="sw" style="background:${s[2]}"></span>${s[0]} · ${s[3]}</span>`).join("")}<span><span class="sw" style="background:#F4F1FD;border:1px solid #F9E6F2"></span>mese chiuso in perdita</span></div>
       <div class="tbox" style="margin-top:14px"><table><thead><tr><th>Mese</th>${ser.map(s => `<th class="r">${s[0]}</th>`).join("")}<th class="r">Ultima differenza</th></tr></thead><tbody>
         ${ORD.map(m => { const v = ser.map(s => s[1][m]); const last = v[2] !== undefined && v[1] !== undefined ? v[2] - v[1] : v[1] !== undefined && v[0] !== undefined ? v[1] - v[0] : null;
           return `<tr><td><strong>${MESI_L[m]}</strong>${neg.has(m) ? ' <span class="chip c-bad" style="margin-left:6px">in perdita</span>' : ""}</td>${v.map(x => `<td class="r">${x !== undefined ? eur(x) : "—"}</td>`).join("")}<td class="r ${last === null ? "t-mut" : last < 0 ? "t-bad" : "t-ok"}">${last === null ? "—" : seur(last)} ${last !== null && (v[2] !== undefined ? v[1] : v[0]) ? `<span class="t-mut">(${spct(last / (v[2] !== undefined ? v[1] : v[0]) * 100)})</span>` : ""}</td></tr>`; }).join("")}
@@ -1473,14 +1473,14 @@ function vSoldi() {
     </section>
     <section class="sec row">
       <div class="card pad"><div class="eyebrow">Previsione di cassa</div><h2 class="s" style="margin-top:6px">I prossimi tre mesi</h2>
-        <p class="sub">Partendo dal saldo di ${eur(S.par.saldo)} e ipotizzando che si ripeta l'anno scorso. Nella colonna «Se va peggio» le entrate sono più basse del 20%.</p>
+        <p class="sub">Partendo dal saldo di ${eur((nvLiq() || { tot: 0 }).tot)} e ipotizzando che si ripeta l'anno scorso. Nella colonna «Se va peggio» le entrate sono più basse del 20%.</p>
         <div class="tbox" style="margin-top:12px"><table><thead><tr><th>Fra</th><th>Mese</th><th class="r">Entra</th><th class="r">Esce</th><th class="r">Saldo atteso</th><th class="r">Se va peggio</th></tr></thead><tbody>
           ${fc.map(r => `<tr><td class="t-mut">${r.gg} giorni</td><td><strong>${MESI_L[r.m]}</strong></td><td class="r">${eur(r.in)}</td><td class="r">${eur(r.out)}</td><td class="r"><strong>${eur(r.saldo)}</strong></td><td class="r ${r.basso < r.soglia ? "t-bad" : ""}">${eur(r.basso)}</td></tr>`).join("")}
         </tbody></table></div>
         ${fc.some(r => r.out > r.in) ? `<p class="note n-warn" style="margin-top:12px">${fc.filter(r => r.out > r.in).map(r => MESI_L[r.m]).join(" e ")}: le uscite superano le entrate. ${fc.some(r => r.m === 11) ? "A dicembre si pagano gli eventi del solstizio prima di incassarli." : ""} Il saldo regge, ma conviene non anticipare altre spese in quel mese.</p>` : `<p class="note n-ok" style="margin-top:12px">Nessun mese con più uscite che entrate nei prossimi novanta giorni.</p>`}
       </div>
       <div class="card pad dark"><div class="eyebrow" style="color:var(--sand)">Dove si va in difficoltà</div><h2 class="s" style="margin-top:6px;color:#fff">I mesi in perdita</h2>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">${D.mensili.filter(r => r.in - r.out < 0).sort((a, b) => (a.in - a.out) - (b.in - b.out)).slice(0, 6).map(r => `<div style="display:flex;justify-content:space-between;gap:10px;color:var(--nav-ink);font-size:14px"><span>${MESI_L[+r.m.slice(5) - 1]} ${r.m.slice(0, 4)}</span><strong class="num" style="color:#F2A595">${seur(r.in - r.out)}</strong></div>`).join("")}</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">${D.mensili.filter(r => r.in - r.out < 0).sort((a, b) => (a.in - a.out) - (b.in - b.out)).slice(0, 6).map(r => `<div style="display:flex;justify-content:space-between;gap:10px;color:var(--nav-ink);font-size:14px"><span>${MESI_L[+r.m.slice(5) - 1]} ${r.m.slice(0, 4)}</span><strong class="num" style="color:#E3C8F0">${seur(r.in - r.out)}</strong></div>`).join("")}</div>
         <p style="margin-top:14px;font-size:13.5px;line-height:1.6">Dicembre paga gli eventi in anticipo. Da maggio ad agosto le lezioni si fermano ma affitti, programmi e sponsorizzate no. Serve una riserva accantonata in autunno.</p></div>
     </section>
     <section class="sec card pad" aria-labelledby="h-alto">
@@ -1511,7 +1511,7 @@ function vSoldi() {
 }
 after.soldi = () => {
   const el = $("mm"); if (!el) return;
-  const ser = [serie("2024/25"), serie(PREV), serie(SN)], col = ["#B7A599", "#577881", "#E7836F"];
+  const ser = [serie("2024/25"), serie(PREV), serie(SN)], col = ["#CFC4F2", "#8D78D6", "#1E9E90"];
   const ORD = [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7];
   const neg = new Set(D.mensili.filter(r => r.in - r.out < 0).map(r => +r.m.slice(5) - 1));
   const vals = ser.flatMap((s, i) => UI.soldi.on[i] ? Object.values(s) : []);
@@ -1519,14 +1519,14 @@ after.soldi = () => {
   const W = 820, H = 250, pl = 48, pr = 8, pt = 14, pb = 30, iw = W - pl - pr, ih = H - pt - pb, bw = iw / 12;
   const y = v => pt + ih - v / hi * ih;
   let g = "";
-  for (let v = 0; v <= hi; v += 2500) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#EFECE4"/><text x="${pl - 7}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#5E6E72">${v / 1000}k</text>`;
+  for (let v = 0; v <= hi; v += 2500) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E7F3F2"/><text x="${pl - 7}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#475F66">${v / 1000}k</text>`;
   const b = ORD.map((m, i) => {
     const x0 = pl + i * bw;
-    let s = neg.has(m) ? `<rect x="${x0 + 2}" y="${pt}" width="${bw - 4}" height="${ih}" fill="#FBEFEC" rx="4"/>` : "";
+    let s = neg.has(m) ? `<rect x="${x0 + 2}" y="${pt}" width="${bw - 4}" height="${ih}" fill="#F4F1FD" rx="4"/>` : "";
     ser.forEach((sr, j) => { const v = sr[m]; if (!UI.soldi.on[j] || !v) return; const w = (bw - 14) / 3; s += `<rect x="${x0 + 7 + j * w}" y="${y(v)}" width="${w - 2}" height="${Math.max(1, y(0) - y(v))}" rx="2" fill="${col[j]}"><title>${MESI_L[m]}: ${eur(v)}</title></rect>`; });
-    return s + `<text x="${x0 + bw / 2}" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${neg.has(m) ? "#A63F35" : "#5E6E72"}">${MESI[m]}</text>`;
+    return s + `<text x="${x0 + bw / 2}" y="${H - 9}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${neg.has(m) ? "#8A2F6B" : "#475F66"}">${MESI[m]}</text>`;
   }).join("");
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:620px" role="img" aria-label="Entrate mese per mese nelle tre stagioni">${g}<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#93A6AA"/>${b}</svg>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:620px" role="img" aria-label="Entrate mese per mese nelle tre stagioni">${g}<line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#8AA5A6"/>${b}</svg>`;
 };
 function forecast() {
   const fissiMese = costoFissiAnno() / 12;
@@ -1606,7 +1606,7 @@ function periodoHTML() {
     <div class="sec-h" style="margin-top:18px"><h3 class="s" style="font-size:18px">Per categoria</h3><div class="segs" role="group" aria-label="Lato"><button type="button" class="seg" data-a="perLato" data-v="entrate" aria-pressed="${lato === "entrate"}">Entrate</button><button type="button" class="seg" data-a="perLato" data-v="uscite" aria-pressed="${lato === "uscite"}">Uscite</button></div></div>
     <div class="tbox"><table><thead><tr><th>Categoria</th><th style="width:34%"></th><th class="r">${dIt(da)} – ${dIt(a)}</th><th class="r">Un anno prima</th><th class="r">Differenza</th></tr></thead><tbody>
       ${cats.map(k => { const v = cur.m.get(k) || 0, p = prev.m.get(k) || 0; return `<tr style="${u.cat === k ? "background:var(--petrol-soft)" : ""}"><td><button type="button" class="lnk" style="font-size:13.5px;font-weight:600;color:var(--ink);text-align:left" data-a="perCat" data-v="${esc(k)}">${esc(k)}</button></td>
-        <td><div class="bar"><i style="width:${v / mx * 100}%;background:${lato === "entrate" ? "var(--petrol)" : "var(--coral)"}"></i></div><div class="bar" style="margin-top:3px;height:4px"><i style="width:${p / mx * 100}%;background:#B7A599"></i></div></td>
+        <td><div class="bar"><i style="width:${v / mx * 100}%;background:${lato === "entrate" ? "var(--petrol)" : "var(--coral)"}"></i></div><div class="bar" style="margin-top:3px;height:4px"><i style="width:${p / mx * 100}%;background:#A594E0"></i></div></td>
         <td class="r">${eur(v)}</td><td class="r t-mut">${eur(p)}</td><td class="r ${(v - p) * (lato === "entrate" ? 1 : -1) >= 0 ? "t-ok" : "t-bad"}">${seur(v - p)}</td></tr>`; }).join("") || `<tr><td colspan="5" class="t-mut">Nessun movimento nel periodo.</td></tr>`}
     </tbody></table></div>
     ${det}
@@ -1701,7 +1701,7 @@ function vImpostazioni() {
       ["tariffa", "Compenso di chi non è in elenco", "€ a lezione", "Per un'insegnante non ancora inserita in Insegnanti."], ["individuale", "Prezzo di partenza di un'individuale", "€", "Se l'importo della singola individuale non è scritto. 0 = non contarla."],
       ["mesiAttivi", "Mesi di attività", "mesi", "Da settembre a maggio sono 9."], ["oreGestGiorno", "Ore di gestione di Francesca al giorno", "ore", "Tutto il lavoro fuori dalla sala: messaggi, iscrizioni, social, fatturazione, preparazione, riunioni, scuole. Si contano tutte le settimane tranne agosto."], ["giorniGest", "Giorni di gestione a settimana", "giorni", "Con 3 ore per 5 giorni sono 15 ore a settimana."],
       ["quotaDopo", "Quota doposcuola", "€ al mese", "Per bambino."], ["tessera", "Tessera annuale adulti", "€ all'anno", "Si rinnova a gennaio, in contanti o dal sito. Per i bambini del doposcuola è compresa nella prima quota."], ["objClassi", "Obiettivo: classi piene", "%", "Posti occupati in media, tutte le classi in sala."], ["objListaBase", "Lista email di partenza", "contatti", "Quanti erano a novembre 2026."], ["objLista", "Obiettivo: crescita della lista", "%", "In più rispetto alla partenza."], ["objFoll", "Obiettivo: follower Instagram", "follower", "Entro fine 2027."],
-      ["saldo", "Saldo di cassa di partenza", "€", "Somma dei conti oggi, da Sibill. Serve alla previsione."]];
+      ["cassaMin", "Scorta di sicurezza", "€", "Sotto questa cifra Pianifica dice «per ora no»."], ["paySoglia", "Persone comprese nel fisso di Francesca", "persone", "Da questa in poi scatta la parte variabile, classe per classe."]];
     body = `<div class="grid g3">${P.map(([k, l, u, h]) => `<label class="card pad fld" for="par-${k}"><span>${l}</span><div style="display:flex;align-items:center;gap:8px"><input id="par-${k}" type="number" min="0" step="1" value="${S.par[k]}" data-c="par" data-k="${k}" ${dis} style="flex:1"><span class="t-mut" style="font-size:12.5px;white-space:nowrap">${u}</span></div><span style="font-weight:400;letter-spacing:0">${h}</span></label>`).join("")}</div>
       <label class="card pad fld" for="par-pers" style="margin-top:14px"><span>Parole che indicano un impegno personale</span><input id="par-pers" type="text" value="${esc((S.personali || []).join(", "))}" data-c="personali" ${dis}><span style="font-weight:400;letter-spacing:0">Gli eventi dei calendari che contengono una di queste parole restano fuori da ore di lavoro e compensi. Separale con una virgola.</span></label>`;
   } else if (t === "listino") {
@@ -2090,7 +2090,7 @@ function vStrategia() {
 
 
 /* ============================================================ ANDAMENTO (settimana per settimana) */
-const AN_C1 = "#00749A", AN_C2 = "#DD6D57";            // questa stagione / stagione scorsa (palette validata)
+const AN_C1 = "#148D81", AN_C2 = "#C9BDEB";            // questa stagione / stagione scorsa (palette validata)
 const anD = s => new Date(s + "T12:00:00");
 const anLun = s => { const d = anD(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return isoD(d); };
 const anAdd = (s, n) => { const d = anD(s); d.setDate(d.getDate() + n); return isoD(d); };
@@ -2164,7 +2164,7 @@ function vAndamento() {
       ${pi.map(a => `<li><span class="dot" style="background:var(--petrol)"></span><strong>${esc(dIt(a.data))}</strong><div>${esc(a.att)} <span class="chip c-pet">bozza di piano</span>${a.stato ? ` <span class="chip c-mut">${esc(a.stato)}</span>` : ""}<div class="sub">${esc(a.chi)} · ${esc(a.area)}</div></div></li>`).join("")}
     </ul></div>` : `<div class="note n-sand">Nessuna azione registrata in questa settimana. Se è stato fatto qualcosa (un reel importante, una campagna, un evento), aggiungilo da Impostazioni → Azioni: così si vede sui grafici.</div>`}</div>`;
   const charts = `<div class="sec"><div class="sec-h"><div><h2 class="s">L'andamento della stagione</h2>
-      <p class="sub">Linea blu: questa stagione. Linea corallo: la stessa settimana della stagione scorsa, che mostra anche cosa succede di solito nelle settimane che arrivano. I triangoli in alto sono le azioni registrate: passa sopra un punto per i numeri e le azioni di quella settimana.</p></div>
+      <p class="sub">Linea turchese: questa stagione. Linea lilla: la stessa settimana della stagione scorsa, che mostra anche cosa succede di solito nelle settimane che arrivano. I triangoli in alto sono le azioni registrate: passa sopra un punto per i numeri e le azioni di quella settimana.</p></div>
       <div class="legend"><span><i class="sw" style="background:${AN_C1}"></i>Stagione ${esc(SN)}</span><span><i class="sw" style="background:${AN_C2}"></i>Stagione ${esc(PREV)}</span><span><i class="sw" style="background:var(--sand-ink);clip-path:polygon(50% 100%,0 0,100% 0)"></i>Azione</span></div></div>
     <div class="grid g2">${AN_MET.map(m => `<div class="card pad"><h3 style="font-size:14.5px;font-weight:600">${m.t}</h3><p class="sub" style="margin-top:2px">${m.d}</p><div class="an-ch" data-k="${m.k}" style="position:relative;margin-top:10px;height:190px"></div></div>`).join("")}</div>
     <details style="margin-top:14px"><summary class="btn sm" style="list-style:none;display:inline-flex">Vedi i numeri in tabella</summary>
@@ -2225,22 +2225,22 @@ function anChart(el, k) {
   const mth = w => anAdd(w, 3).slice(5, 7); const mesi = W.map((w, i) => [anAdd(w, 3), i]).filter(([w], i) => i === 0 || mth(W[i]) !== mth(W[i - 1]));
   const iu = W.indexOf(oggiW);
   let svg = `<svg width="${wid}" height="${hei}" role="img" aria-label="${esc(m.t)}: grafico settimanale" style="display:block;overflow:visible">`;
-  ticks.forEach(t => svg += `<line x1="${L}" x2="${wid - R}" y1="${yv(t)}" y2="${yv(t)}" stroke="#EFECE4" stroke-width="1"/><text x="${L - 6}" y="${yv(t) + 4}" text-anchor="end" font-size="11" fill="#5E6E72">${fv(t)}</text>`);
-  mesi.forEach(([w, i]) => svg += `<text x="${xi(i)}" y="${hei - 6}" font-size="11" fill="#5E6E72">${anD(w).toLocaleDateString("it-IT", { month: "short" })}</text>`);
+  ticks.forEach(t => svg += `<line x1="${L}" x2="${wid - R}" y1="${yv(t)}" y2="${yv(t)}" stroke="#E7F3F2" stroke-width="1"/><text x="${L - 6}" y="${yv(t) + 4}" text-anchor="end" font-size="11" fill="#475F66">${fv(t)}</text>`);
+  mesi.forEach(([w, i]) => svg += `<text x="${xi(i)}" y="${hei - 6}" font-size="11" fill="#475F66">${anD(w).toLocaleDateString("it-IT", { month: "short" })}</text>`);
   if (prev) svg += `<path d="${path(prev)}" fill="none" stroke="${AN_C2}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   svg += `<path d="${path(cur)}" fill="none" stroke="${AN_C1}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  if (iu >= 0 && cur[iu] !== null) svg += `<circle cx="${xi(iu)}" cy="${yv(cur[iu])}" r="4" fill="${AN_C1}" stroke="#fff" stroke-width="2"/><text x="${Math.min(xi(iu) + 8, wid - R - 30)}" y="${yv(cur[iu]) - 8}" font-size="11.5" font-weight="600" fill="#2C3C41">${fv(cur[iu])}</text>`;
-  [...new Set(az)].forEach(i => svg += `<path d="M${xi(i) - 5},${T - 12} L${xi(i) + 5},${T - 12} L${xi(i)},${T - 4} Z" fill="#6B5D2E"/>`);
-  svg += `<line class="an-x" x1="0" x2="0" y1="${T}" y2="${T + ph}" stroke="#2C3C41" stroke-width="1" opacity="0"/><rect x="${L}" y="0" width="${pw}" height="${hei}" fill="transparent" class="an-hit"/></svg>`;
+  if (iu >= 0 && cur[iu] !== null) svg += `<circle cx="${xi(iu)}" cy="${yv(cur[iu])}" r="4" fill="${AN_C1}" stroke="#fff" stroke-width="2"/><text x="${Math.min(xi(iu) + 8, wid - R - 30)}" y="${yv(cur[iu]) - 8}" font-size="11.5" font-weight="600" fill="#12363B">${fv(cur[iu])}</text>`;
+  [...new Set(az)].forEach(i => svg += `<path d="M${xi(i) - 5},${T - 12} L${xi(i) + 5},${T - 12} L${xi(i)},${T - 4} Z" fill="#4B3A86"/>`);
+  svg += `<line class="an-x" x1="0" x2="0" y1="${T}" y2="${T + ph}" stroke="#12363B" stroke-width="1" opacity="0"/><rect x="${L}" y="0" width="${pw}" height="${hei}" fill="transparent" class="an-hit"/></svg>`;
   el.innerHTML = svg + `<div class="an-tip" role="status" style="position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(44,60,65,.12);display:none;min-width:150px;z-index:5"></div>`;
   const hit = el.querySelector(".an-hit"), ln = el.querySelector(".an-x"), tip = el.querySelector(".an-tip");
   const show = ev => {
     const r = hit.getBoundingClientRect(); const px = ev.clientX - r.left; const i = Math.max(0, Math.min(W.length - 1, Math.round(px / pw * (W.length - 1))));
     ln.setAttribute("x1", xi(i)); ln.setAttribute("x2", xi(i)); ln.setAttribute("opacity", ".35");
     tip.textContent = ""; const h = document.createElement("div"); h.style.cssText = "font-weight:600;margin-bottom:4px"; h.textContent = "Settimana " + anSett(W[i]); tip.appendChild(h);
-    const row = (col, lab, v) => { const d = document.createElement("div"); d.style.cssText = "display:flex;align-items:center;gap:6px"; const s = document.createElement("i"); s.style.cssText = `display:inline-block;width:12px;height:2px;background:${col}`; const b = document.createElement("strong"); b.textContent = v === null ? "—" : m.f(v); const t = document.createElement("span"); t.style.color = "#5E6E72"; t.textContent = lab; d.append(s, b, t); tip.appendChild(d); };
+    const row = (col, lab, v) => { const d = document.createElement("div"); d.style.cssText = "display:flex;align-items:center;gap:6px"; const s = document.createElement("i"); s.style.cssText = `display:inline-block;width:12px;height:2px;background:${col}`; const b = document.createElement("strong"); b.textContent = v === null ? "—" : m.f(v); const t = document.createElement("span"); t.style.color = "#475F66"; t.textContent = lab; d.append(s, b, t); tip.appendChild(d); };
     row(AN_C1, SN, cur[i]); if (prev) row(AN_C2, PREV, prev[i]);
-    const { az: A } = anAzioni(W[i]); A.forEach(z => { const d = document.createElement("div"); d.style.cssText = "margin-top:4px;color:#6B5D2E"; d.textContent = "▼ " + z.nome; tip.appendChild(d); });
+    const { az: A } = anAzioni(W[i]); A.forEach(z => { const d = document.createElement("div"); d.style.cssText = "margin-top:4px;color:#4B3A86"; d.textContent = "▼ " + z.nome; tip.appendChild(d); });
     tip.style.display = "block"; const left = Math.min(xi(i) + 10, wid - tip.offsetWidth - 4); tip.style.left = Math.max(0, left) + "px"; tip.style.top = "0px";
   };
   hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
@@ -2483,7 +2483,7 @@ function vPagamenti() {
   const G = new Map(); F.forEach(r => { const k = gk(r); (G.get(k) || G.set(k, []).get(k)).push(r); });
   const keys = [...G.keys()].sort((a, b) => u.per === "mese" ? b.localeCompare(a) : u.per === "persona" ? a.localeCompare(b) : G.get(b).reduce((x, r) => x + r.imp, 0) - G.get(a).reduce((x, r) => x + r.imp, 0));
   const chip = r => r.stato === "pagato" ? `<span class="chip c-ok">Pagato</span>` : r.stato === "parziale" ? `<span class="chip c-warn">In parte</span>` : r.tipo === "abb" ? `<span class="chip c-bad">Pagamento non trovato</span>` : `<span class="chip c-bad">Da incassare</span>`;
-  const riga = r => `<tr${r.stato === "pagato" ? "" : ' style="background:#FDF8F6"'}><td>${r.pid ? `<button type="button" class="lnk" data-a="apriPersona" data-v="${r.pid}">${esc(r.nome)}</button>` : `<strong>${esc(r.nome)}</strong>`}</td><td><span class="chip ${r.tipo === "abb" ? "c-pet" : r.tipo === "dop" ? "c-sand" : "c-mut"}">${TIPI_PAG[r.tipo]}</span></td><td>${esc(r.det)}</td><td class="num">${r.quota ? meseLab(r.mese) : dIt(r.data)}</td><td>${esc(r.come)}</td><td>${chip(r)}</td><td class="r"><strong>${eur(r.imp)}</strong>${r.stato !== "pagato" ? `<div class="t-mut" style="font-size:11.5px">su ${eur(r.dovuto)}</div>` : ""}</td></tr>`;
+  const riga = r => `<tr${r.stato === "pagato" ? "" : ' style="background:#F9F7FE"'}><td>${r.pid ? `<button type="button" class="lnk" data-a="apriPersona" data-v="${r.pid}">${esc(r.nome)}</button>` : `<strong>${esc(r.nome)}</strong>`}</td><td><span class="chip ${r.tipo === "abb" ? "c-pet" : r.tipo === "dop" ? "c-sand" : "c-mut"}">${TIPI_PAG[r.tipo]}</span></td><td>${esc(r.det)}</td><td class="num">${r.quota ? meseLab(r.mese) : dIt(r.data)}</td><td>${esc(r.come)}</td><td>${chip(r)}</td><td class="r"><strong>${eur(r.imp)}</strong>${r.stato !== "pagato" ? `<div class="t-mut" style="font-size:11.5px">su ${eur(r.dovuto)}</div>` : ""}</td></tr>`;
   const aperti = new Set(u.aperti);
   const gruppi = keys.map(k => { const L = G.get(k).sort((a, b) => (a.stato === "pagato") - (b.stato === "pagato") || b.data.localeCompare(a.data));
     const tI = L.reduce((a, r) => a + r.imp, 0), tD = L.filter(r => r.stato !== "pagato").reduce((a, r) => a + r.dovuto - r.imp, 0), np = L.filter(r => r.stato === "pagato").length;
@@ -2498,15 +2498,15 @@ function vPagamenti() {
   const M = mesi.map(k => { const L = all.filter(r => r.mese === k && (!u.tipo || r.tipo === u.tipo)); return { k, p: L.reduce((a, r) => a + r.imp, 0), d: L.filter(r => r.stato !== "pagato").reduce((a, r) => a + r.dovuto - r.imp, 0) }; });
   const mx = Math.max(1, ...M.map(m => m.p + m.d)), bw = 64, H = 150, T0 = 20;
   const graf = `<svg viewBox="0 ${-T0} ${M.length * bw + 10} ${H + 34 + T0}" width="100%" style="max-width:${Math.max(260, M.length * bw + 10)}px" role="img" aria-label="Incassato e da incassare per mese">${M.map((m, i) => { const hp = m.p / mx * H, hd = m.d / mx * H, x = 10 + i * bw;
-    return `<g data-a="pagMese" data-v="${m.k}" style="cursor:pointer"><rect x="${x}" y="${H - hp}" width="${bw - 22}" height="${Math.max(hp, m.p ? 2 : 0)}" rx="3" fill="${u.mese === m.k ? "#2B5A42" : "#2F6449"}"><title>${meseLab(m.k)}: ${eur(m.p)} incassati</title></rect>${m.d ? `<rect x="${x}" y="${H - hp - hd - 2}" width="${bw - 22}" height="${hd}" rx="3" fill="#E7836F"><title>${meseLab(m.k)}: ${eur(m.d)} da incassare</title></rect>` : ""}
-      <text x="${x + (bw - 22) / 2}" y="${H - hp - hd - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="#2C3C41">${fmt(Math.round((m.p + m.d) / 100) / 10)}k</text>
-      <text x="${x + (bw - 22) / 2}" y="${H + 16}" text-anchor="middle" font-size="11.5" fill="${u.mese === m.k ? "#2C3C41" : "#5E6E72"}" font-weight="${u.mese === m.k ? 700 : 500}">${MESI_L[+m.k.slice(5) - 1].slice(0, 3)}</text></g>`; }).join("")}</svg>`;
+    return `<g data-a="pagMese" data-v="${m.k}" style="cursor:pointer"><rect x="${x}" y="${H - hp}" width="${bw - 22}" height="${Math.max(hp, m.p ? 2 : 0)}" rx="3" fill="${u.mese === m.k ? "#0F665C" : "#0F665C"}"><title>${meseLab(m.k)}: ${eur(m.p)} incassati</title></rect>${m.d ? `<rect x="${x}" y="${H - hp - hd - 2}" width="${bw - 22}" height="${hd}" rx="3" fill="#FFC94A"><title>${meseLab(m.k)}: ${eur(m.d)} da incassare</title></rect>` : ""}
+      <text x="${x + (bw - 22) / 2}" y="${H - hp - hd - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="#12363B">${fmt(Math.round((m.p + m.d) / 100) / 10)}k</text>
+      <text x="${x + (bw - 22) / 2}" y="${H + 16}" text-anchor="middle" font-size="11.5" fill="${u.mese === m.k ? "#12363B" : "#475F66"}" font-weight="${u.mese === m.k ? 700 : 500}">${MESI_L[+m.k.slice(5) - 1].slice(0, 3)}</text></g>`; }).join("")}</svg>`;
   return head("Ogni giorno", "Pagamenti",
       "Chi ha pagato, quanto e come, mese per mese: abbonamenti di BookyWay, quote del doposcuola e gli altri incassi del conto. Raggruppa, filtra e nascondi le card che non ti servono.")
     + `<div class="grid g4">${cards}</div>
     ${nasc.length ? `<p style="margin-top:8px"><button type="button" class="lnk" data-a="pagMostra" style="font-size:13px">Mostra le ${nasc.length} card nascoste</button></p>` : ""}
-    <section class="sec card pad"><div class="sec-h" style="margin-bottom:6px"><div><h2 class="s">Mese per mese</h2><p class="sub">Verde quello che è entrato, corallo quello che manca. Tocca un mese per filtrare l'elenco.</p></div>
-      <div class="legend"><span><span class="sw" style="background:#2F6449"></span>incassato</span><span><span class="sw" style="background:#E7836F"></span>da incassare</span></div></div>${graf}</section>
+    <section class="sec card pad"><div class="sec-h" style="margin-bottom:6px"><div><h2 class="s">Mese per mese</h2><p class="sub">Verde quello che è entrato, giallo quello che manca. Tocca un mese per filtrare l'elenco.</p></div>
+      <div class="legend"><span><span class="sw" style="background:#0F665C"></span>incassato</span><span><span class="sw" style="background:#FFC94A"></span>da incassare</span></div></div>${graf}</section>
     <section class="sec">
       <div class="card pad" style="margin-bottom:14px"><div class="ctl">
         <div class="fld"><span>Raggruppa per</span><div class="segs" role="group" aria-label="Raggruppa per">${[["mese", "Mese"], ["tipo", "Tipo"], ["persona", "Persona"], ["come", "Come"], ["stato", "Stato"]].map(([k, l]) => `<button type="button" class="seg" data-a="pagPer" data-v="${k}" aria-pressed="${u.per === k}">${l}</button>`).join("")}</div></div>
@@ -2574,17 +2574,17 @@ function corsoGrafico(c, K) {
   const mx = Math.max(c.cap || 0, ...S2.map(s => s.n), c.pareggio || 0, K.prevMedia || 0, 4) * 1.1;
   const y = v => pt + ih - v / mx * ih, bw = iw / S2.length;
   let g = "";
-  for (let v = 0; v <= mx; v += mx > 20 ? 5 : 2) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#EFECE4"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#5E6E72">${v}</text>`;
+  for (let v = 0; v <= mx; v += mx > 20 ? 5 : 2) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="#E7F3F2"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="#475F66">${v}</text>`;
   const bars = S2.map((s, i) => { const x0 = pl + i * bw + bw * .2, w = Math.max(4, bw * .6), sopra = c.pareggio && s.n >= c.pareggio;
-    return `<rect x="${x0}" y="${y(s.n)}" width="${w}" height="${Math.max(1, y(0) - y(s.n))}" rx="3" fill="${sopra ? "#2F6449" : "#577881"}"><title>${dIt(s.d)}: ${s.n} ${s.n === 1 ? "persona" : "persone"}${s.on ? " (" + s.on + " online)" : ""}</title></rect>
-      ${s.on ? `<rect x="${x0}" y="${y(s.n)}" width="${w}" height="${Math.max(1, y(0) - y(s.on))}" rx="3" fill="#CEC29A"><title>${s.on} online</title></rect>` : ""}
-      <text x="${x0 + w / 2}" y="${y(s.n) - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#2C3C41">${s.n}</text>
-      <text x="${x0 + w / 2}" y="${H - 16}" text-anchor="middle" font-size="10.5" fill="#5E6E72">${+s.d.slice(8)}/${+s.d.slice(5, 7)}</text>`; }).join("");
+    return `<rect x="${x0}" y="${y(s.n)}" width="${w}" height="${Math.max(1, y(0) - y(s.n))}" rx="3" fill="${sopra ? "#0F665C" : "#E0A21B"}"><title>${dIt(s.d)}: ${s.n} ${s.n === 1 ? "persona" : "persone"}${s.on ? " (" + s.on + " online)" : ""}</title></rect>
+      ${s.on ? `<rect x="${x0}" y="${y(s.n)}" width="${w}" height="${Math.max(1, y(0) - y(s.on))}" rx="3" fill="#C9BDEB"><title>${s.on} online</title></rect>` : ""}
+      <text x="${x0 + w / 2}" y="${y(s.n) - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="#12363B">${s.n}</text>
+      <text x="${x0 + w / 2}" y="${H - 16}" text-anchor="middle" font-size="10.5" fill="#475F66">${+s.d.slice(8)}/${+s.d.slice(5, 7)}</text>`; }).join("");
   const ref = (v, col, lab, dash) => v ? `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.6" ${dash ? 'stroke-dasharray="5 4"' : ""}/><text x="${W - pr}" y="${y(v) - 4}" text-anchor="end" font-size="10.5" font-weight="600" fill="${col}">${lab}</text>` : "";
   return `<div style="overflow-x:auto"><svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:${Math.min(620, 120 + S2.length * 34)}px" role="img" aria-label="Persone a ogni lezione della stagione ${SN}">${g}
-    <line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#93A6AA"/>${bars}
-    ${ref(c.cap, "#93A6AA", "capienza " + c.cap, true)}${ref(c.pareggio, "#9A4430", "pareggio " + c.pareggio, true)}${ref(K.prevMedia, "#8C7B6E", "media anno scorso " + fmt(Math.round(K.prevMedia * 10) / 10), false)}</svg></div>
-    <div class="legend" style="margin-top:6px"><span><span class="sw" style="background:#2F6449"></span>lezione in pari</span><span><span class="sw" style="background:#577881"></span>sotto il pareggio</span>${S2.some(s => s.on) ? `<span><span class="sw" style="background:#CEC29A"></span>di cui online</span>` : ""}</div>`;
+    <line x1="${pl}" x2="${W - pr}" y1="${y(0)}" y2="${y(0)}" stroke="#8AA5A6"/>${bars}
+    ${ref(c.cap, "#8AA5A6", "capienza " + c.cap, true)}${ref(c.pareggio, "#5B3FA6", "pareggio " + c.pareggio, true)}${ref(K.prevMedia, "#5B3FA6", "media anno scorso " + fmt(Math.round(K.prevMedia * 10) / 10), false)}</svg></div>
+    <div class="legend" style="margin-top:6px"><span><span class="sw" style="background:#0F665C"></span>lezione in pari</span><span><span class="sw" style="background:#E0A21B"></span>sotto il pareggio</span>${S2.some(s => s.on) ? `<span><span class="sw" style="background:#C9BDEB"></span>di cui online</span>` : ""}</div>`;
 }
 function corsoGiudizio(c, K) {
   const ok = [], ko = [], S2 = K.S, n = S2.length;
@@ -2995,7 +2995,7 @@ const IS_INFO = {
   "pag.abb": { t: "Abbonamenti", f: ["bk", "sib", "fatti"], c: "Incassato dagli abbonamenti e carnet di questa stagione, con la stessa regola di «Incassato». Sotto: quanti sono pagati sul totale degli acquisti." },
   "pag.dop": { t: "Doposcuola", f: ["dop", "fatti"], c: "Somma delle quote mensili pagate, fino al mese in corso. Sotto: quote pagate sul totale delle quote dovute." },
   "pag.eve": { t: "Eventi e altro", f: ["sib"], c: "Entrate in banca di questa stagione con un nome e fuori da abbonamenti, doposcuola, Stripe, gestione, finanziamenti dei soci e voci non categorizzate: eventi, lezioni conto terzi, erogazioni liberali." },
-  "pag.mesi": { t: "Mese per mese", f: ["bk", "sib", "dop"], c: "Per ogni mese, in verde quello che è entrato e in corallo quello che manca. Il mese è quello del pagamento; per il doposcuola è il mese della quota. Il numero sopra la colonna è il totale, in migliaia di euro." },
+  "pag.mesi": { t: "Mese per mese", f: ["bk", "sib", "dop"], c: "Per ogni mese, in verde quello che è entrato e in giallo quello che manca. Il mese è quello del pagamento; per il doposcuola è il mese della quota. Il numero sopra la colonna è il totale, in migliaia di euro." },
   "pag.gruppo": { t: "Gruppo di pagamenti", f: ["bk", "sib", "dop"], c: "Totale del gruppo (mese, tipo, persona, modo o stato, secondo «Raggruppa per»): in verde l'incassato, in arancio quello ancora da incassare." },
   "dop.bambini": { t: "Bambini iscritti", f: ["dop"], c: "Bambini diversi con un'iscrizione attiva nel mese scelto, cioè non ritirati. Chi fa due giorni conta una volta qui e due volte nelle iscrizioni." },
   "dop.quote": { t: "Quote del mese", f: ["dop", "fatti"], c: "Somma delle quote dovute nel mese da tutte le iscrizioni attive. Si conta chi è iscritto, non chi è presente: la quota è dovuta anche se il bambino salta una lezione. Incassate = quote verdi nel registro, trovate in banca (bonifico con nome del bambino) o segnate «Ha pagato»." },
@@ -3026,7 +3026,7 @@ const IS_INFO = {
   "soldi.entrateora": { t: "Entrate della stagione in corso", f: ["sib"], c: () => `Entrate di cassa dal 1 settembre a oggi della ${SN}. Sotto: le uscite dello stesso periodo.` },
   "soldi.fisse": { t: "Spese fisse all'anno", f: ["imp", "costi"], c: "Spese generali (importo mensile × mesi in cui si pagano) + affitti delle sale × 12 + compensi fissi (fisso mensile delle insegnanti × mesi, più il fisso di direzione × 12). Tutto da Impostazioni: ci sono anche a sala vuota." },
   "soldi.mesi": { t: "Ogni mese contro gli anni prima", f: ["inc24", "sib"], c: "Entrate di cassa mese per mese. La 2024/25 arriva dal foglio incassi, la 2025/26 e la 2026/27 da Sibill. Un mese è segnato in perdita quando in Sibill le uscite hanno superato le entrate. Il mese in corso è parziale." },
-  "soldi.previsione": { t: "Previsione di cassa", f: ["sib", "imp"], c: () => `Parte dal saldo scritto in Impostazioni › Parametri (${eur(S.par.saldo)}). Per ognuno dei prossimi tre mesi aggiunge le entrate e toglie le uscite dello stesso mese dell'anno scorso, da Sibill. Se quel mese manca, conta 0 di entrate e le spese fisse di un mese.<br>«Se va peggio» = stesse uscite con entrate più basse del 20%.` },
+  "soldi.previsione": { t: "Previsione di cassa", f: ["sib", "imp"], c: () => `Parte dal saldo di banca, PayPal e contanti contati (${eur((nvLiq() || { tot: 0 }).tot)}). Per ognuno dei prossimi tre mesi aggiunge le entrate e toglie le uscite dello stesso mese dell'anno scorso, da Sibill. Se quel mese manca, conta 0 di entrate e le spese fisse di un mese.<br>«Se va peggio» = stesse uscite con entrate più basse del 20%.` },
   "soldi.difficolta": { t: "I mesi in perdita", f: ["sib"], c: "Mesi in cui le uscite di cassa hanno superato le entrate, dal peggiore, fino a sei. Prende tutti i mesi presenti in Sibill, quindi anche quelli della stagione in corso." },
   "soldi.alto": { t: "Yoga Tribe si regge da sola?", f: ["sib", "bk", "cal", "imp"], c: "Per ogni stagione, da settembre ad agosto o fino a oggi.<br>Entrate di cassa senza i finanziamenti dei soci, meno le spese (i rimborsi APS sono tolti, perché li sostituiscono i compensi), meno i compensi di tutte le persone calcolati come in Compensi.<br>Quello che resta è il risultato vero se tutte fossero pagate ai valori impostati." },
   "soldi.periodo": { t: "Analizza un periodo", f: ["sib", "bk", "imp"], c: "Movimenti Sibill tra le due date, divisi per categoria, contro le stesse date di un anno prima.<br>Per ogni azione (da Impostazioni › Azioni): entrate e uscite della voce Sibill collegata, nuove persone = primi acquisti in BookyWay dall'inizio dell'azione a 30 giorni dopo la fine, confrontate con le stesse date di un anno prima." },
@@ -3232,10 +3232,10 @@ Object.assign(ACT, {
   const st = document.createElement("style");
   st.textContent = `.has-i{position:relative}.has-i>:first-child{padding-right:34px}.has-i:has(> .x-card)>:first-child{padding-right:68px}
   .isw{position:relative;display:flex;min-width:0}.isw>.card{flex:1;min-width:0;padding-right:44px}
-  .isb{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #D3DCDD;background:#fff;color:var(--petrol-dk);font:italic 700 14px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
+  .isb{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #C5D8D7;background:#fff;color:var(--petrol-dk);font:italic 700 14px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
   .isb::after{content:"";position:absolute;inset:-7px}
   .isb:hover{background:var(--petrol-soft);border-color:var(--petrol)}.isb:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-  .isb.isb-x{right:44px}.dark .isb{background:transparent;color:#fff;border-color:#5C7378}
+  .isb.isb-x{right:44px}.dark .isb{background:transparent;color:#fff;border-color:#475F66}
   .isn{margin-left:auto;background:var(--coral);color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;min-width:22px;padding:2px 7px;text-align:center}
   #is-dlg{border:0;border-radius:18px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(44,60,65,.3)}
   #is-dlg::backdrop{background:rgba(44,60,65,.45)}
@@ -3245,7 +3245,7 @@ Object.assign(ACT, {
   .is-s{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 0 6px}
   .is-p{font-size:14.5px;line-height:1.6}.is-f{margin:0;padding-left:18px;font-size:14px;line-height:1.55}.is-f li{margin-bottom:6px}
   .is-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .is-frm{display:flex;flex-direction:column;gap:12px;margin-top:6px}.is-frm textarea{border:1px solid #D3DCDD;border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;resize:vertical}
+  .is-frm{display:flex;flex-direction:column;gap:12px;margin-top:6px}.is-frm textarea{border:1px solid #C5D8D7;border-radius:10px;padding:10px 11px;font:inherit;font-size:14px;resize:vertical}
   .btn.is-pr{background:var(--petrol);border-color:var(--petrol);color:#fff}.btn.is-pr:hover{background:var(--petrol-dk);color:#fff}
   .is-frm .is-act{margin-top:2px}.is-err{color:var(--bad);font-size:13px;min-height:1em}`;
   document.head.appendChild(st);
@@ -3496,19 +3496,19 @@ const rvObs = new MutationObserver(() => { if (rvT) return; rvT = setTimeout(() 
   st.textContent = `.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .rv-bar{margin:-8px 0 22px;display:flex;flex-direction:column;gap:10px}
   .rv-box{position:relative;max-width:640px}
-  #rv-q{width:100%;min-height:46px;border:1px solid #D3DCDD;border-radius:12px;padding:10px 14px 10px 40px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235E6E72' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 13px center no-repeat}
+  #rv-q{width:100%;min-height:46px;border:1px solid #C5D8D7;border-radius:12px;padding:10px 14px 10px 40px;font:inherit;font-size:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%235E6E72' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 13px center no-repeat}
   .rv-res{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(44,60,65,.18);max-height:60vh;overflow:auto;z-index:20;padding:6px}
   .rv-it{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:10px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--ink)}
   .rv-it:hover,.rv-it:focus-visible{background:var(--petrol-soft)}.rv-it .chip{min-width:78px;justify-content:center}
-  .rv-tq{display:block;width:min(320px,100%);min-height:38px;border:1px solid #D3DCDD;border-radius:10px;padding:7px 11px;font:inherit;font-size:13.5px;margin:0 0 8px;background:#fff}
-  .rvx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #D3DCDD;background:#fff;color:var(--muted);font:600 17px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
+  .rv-tq{display:block;width:min(320px,100%);min-height:38px;border:1px solid #C5D8D7;border-radius:10px;padding:7px 11px;font:inherit;font-size:13.5px;margin:0 0 8px;background:#fff}
+  .rvx{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid #C5D8D7;background:#fff;color:var(--muted);font:600 17px/1 var(--f-ui);cursor:pointer;display:grid;place-items:center;z-index:2;padding:0}
   .rvx::after{content:"";position:absolute;inset:-7px}.rvx:hover{background:var(--bad-soft);color:var(--bad)}.rvx.rvx-i{right:46px}
   .has-x.has-i>:first-child,.has-x>:first-child{padding-right:70px}.isw.has-x>.card{padding-right:84px}
-  .dark .rvx{background:transparent;color:#fff;border-color:#5C7378}
+  .dark .rvx{background:transparent;color:#fff;border-color:#475F66}
   .rv-nasc{opacity:.45}.rv-nb{font-size:13px;color:var(--muted)}
-  .rv-db{background:#FFF7F4;border:1px solid #F3C9BE;border-radius:14px;padding:10px 12px}
+  .rv-db{background:#F9F7FE;border:1px solid #DCD3F7;border-radius:14px;padding:10px 12px}
   .rv-dh{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left;min-height:36px}.rv-dh .t-mut{margin-left:auto;font-size:12.5px}
-  .rv-dq{border-top:1px solid #F3C9BE;margin-top:10px;padding-top:10px}.rv-dq textarea,.rv-anag textarea,.rv-anag input{border:1px solid #D3DCDD;border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
+  .rv-dq{border-top:1px solid #DCD3F7;margin-top:10px;padding-top:10px}.rv-dq textarea,.rv-anag textarea,.rv-anag input{border:1px solid #C5D8D7;border-radius:10px;padding:9px 11px;font:inherit;font-size:14px;width:100%;box-sizing:border-box}
   .rv-anag{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
   .rv-k{background:var(--soft);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;font-size:12px;color:var(--muted)}.rv-k strong{font-size:17px;color:var(--ink)}
   #rv-dlg{border:0;border-radius:18px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:var(--ink);background:var(--surface);box-shadow:0 20px 60px rgba(44,60,65,.3)}
@@ -4496,10 +4496,10 @@ new MutationObserver(() => {
   .obi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:26px;overflow:hidden}
   .obi-c{display:flex;flex-direction:column;gap:7px;text-align:left;border:0;border-left:1px solid var(--line-2);background:none;font:inherit;color:inherit;padding:18px 20px;cursor:pointer;min-width:0}.obi-c:first-child{border-left:0}.obi-c:hover{background:var(--soft)}.obi-c:focus-visible{outline:2px solid var(--coral);outline-offset:-3px;border-radius:18px}
   .obi-t{font-size:13px;font-weight:600}.obi-v{font-size:27px;font-weight:700;letter-spacing:-.02em;line-height:1.1;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}.obi-v small{font-size:12.5px;font-weight:500;color:var(--muted);letter-spacing:0}
-  .obi-b{height:8px;border-radius:5px;background:var(--line-2);overflow:hidden}.obi-b i{display:block;height:100%;border-radius:5px}.b-ok{background:var(--ok)}.b-pet{background:var(--petrol)}.b-warn{background:#C9861F}.b-bad{background:var(--coral)}.obi-n{font-size:12.5px;line-height:1.4;color:var(--muted)}
+  .obi-b{height:8px;border-radius:5px;background:var(--line-2);overflow:hidden}.obi-b i{display:block;height:100%;border-radius:5px}.b-ok{background:var(--ok)}.b-pet{background:var(--petrol)}.b-warn{background:#E0A21B}.b-bad{background:var(--coral)}.obi-n{font-size:12.5px;line-height:1.4;color:var(--muted)}
   .fnt{background:none;padding:0;margin-bottom:18px}.fnt-i{color:var(--muted)}
   /* grafici */
-  .gra h2{font-size:17px;font-weight:600;line-height:1.3}.gra .sub{margin:3px 0 12px}.gra .legend{margin-top:6px}.lin{width:100%;height:auto;display:block}.lin text{font-size:11.5px;fill:var(--muted);font-variant-numeric:tabular-nums}.lin .gr{stroke:var(--line-2)}.lin .b0{stroke:#CFC9BC}.lin path{fill:none;stroke-linejoin:round;stroke-linecap:round}.lo{stroke:var(--petrol-dk);stroke-width:3}.lp{stroke:var(--taupe);stroke-width:2}.po{fill:var(--petrol-dk);stroke:#fff;stroke-width:2}
+  .gra h2{font-size:17px;font-weight:600;line-height:1.3}.gra .sub{margin:3px 0 12px}.gra .legend{margin-top:6px}.lin{width:100%;height:auto;display:block}.lin text{font-size:11.5px;fill:var(--muted);font-variant-numeric:tabular-nums}.lin .gr{stroke:var(--line-2)}.lin .b0{stroke:#BFD3D2}.lin path{fill:none;stroke-linejoin:round;stroke-linecap:round}.lo{stroke:var(--petrol-dk);stroke-width:3}.lp{stroke:var(--taupe);stroke-width:2}.po{fill:var(--petrol-dk);stroke:#fff;stroke-width:2}
   .agg-c{align-content:start}
   /* menu */
   #mb{display:none}#mb-dlg{border:0;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px));margin:auto 0 0;width:100%;max-width:none;max-height:86dvh;border-radius:22px 22px 0 0;color:var(--ink);background:#fff;overflow:auto}#mb-dlg::backdrop{background:rgba(28,42,46,.45)}.mb-t{display:flex;justify-content:space-between;align-items:center;font-size:17px}.mb-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}.mb-g h3{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 0 2px}.mb-g button{display:flex;align-items:center;gap:10px;min-height:48px;border:0;border-radius:12px;background:var(--soft);font:inherit;font-size:14px;font-weight:500;color:var(--ink);padding:8px 12px;text-align:left;cursor:pointer}.mb-g svg{flex:none;color:var(--petrol)}.mb-g [aria-current]{background:var(--petrol-soft);font-weight:600}
@@ -4516,6 +4516,291 @@ new MutationObserver(() => {
   @media (prefers-reduced-motion:reduce){.card-btn{transition:none}}`;
   document.body.appendChild(st);
   const f = document.querySelector(".side-foot .btn"); if (f) { f.hidden = true; f.style.display = "none"; const b = document.createElement("button"); b.type = "button"; b.className = "btn sm"; b.dataset.a = "xlTutto"; b.textContent = "Scarica tutto in Excel"; f.after(b); }
+})();
+
+
+/* ============================================================ NUOVO DISEGNO (dicembre 2026)
+   Tre colori con un solo significato: giallo = premi qui o posto da riempire, turchese = persone e cose che vanno bene, lilla = soldi.
+   Pagine: Oggi, Pianifica, Classi e compensi, Segna un movimento. Spese in piano e movimenti di banca scritti a mano sono schede a sé
+   (piano/…, mov/…): non si cancellano, si annullano. */
+const NV = { piano: [], mov: [], err: null, lav: false, alt: false };
+UI.pia = { nome: "Marketing", imp: 250, tipo: "m", da: null, posti: 0 };
+UI.ret = { fx: 2300, cp: 0, pt: 113, mn: 9, mx: 13, yq: 10 };
+UI.seg = { verso: "u", come: "contanti", imp: "", cosa: "", cat: "", data: null };
+UI.uno = 0;
+const nvE = (n, d = 0) => { const v = d ? n : Math.round(n); return (v < 0 ? "−" : "") + Math.abs(v).toLocaleString("it-IT", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always" }) + " €"; };
+const nvPari = m => { const f = Math.floor(m), r = m - f; return Math.abs(r - .5) < 1e-9 ? (f % 2 ? f + 1 : f) : Math.round(m); };
+const nvA = ym => (/^(aprile|agosto|ottobre)$/.test(nvMese(ym)) ? "ad " : "a ") + nvMese(ym);
+const nvFra = n => /francesca/i.test(n || ""), nvLez = k => k <= 4 || k >= 8, nvUlt = ym => new Date(+ym.slice(0, 4), +ym.slice(5), 0).getDate();
+const nvDopo = (ym, n) => { const t = +ym.slice(0, 4) * 12 + +ym.slice(5) - 1 + n; return Math.floor(t / 12) + "-" + String(t % 12 + 1).padStart(2, "0"); };
+const nvMese = ym => MESI_L[+ym.slice(5) - 1].toLowerCase(), nvMeseA = ym => nvMese(ym) + (ym.slice(0, 4) === D.generato.slice(0, 4) || ym < nvDopo(D.generato.slice(0, 7), 12) ? "" : " " + ym.slice(0, 4));
+/* ---------- classi e compenso */
+const nvVar = (m, cap) => Math.max(0, m - S.par.paySoglia) * (cap && m >= cap * S.par.objClassi / 100 - 1e-9 ? S.par.payPieno : S.par.payVar);
+const nvCorsi0 = contiCorsi;
+contiCorsi = function () {
+  const L = nvCorsi0(), fr = L.filter(c => nvFra(c.insegnante)), fisso = S.par.payFisso * 12 / Math.max(1, L.length * SETT * S.par.mesiAttivi);
+  L.forEach(c => { if (nvFra(c.insegnante)) c.docente = nvVar(c.media, c.cap); if (fr.length) c.over += fisso; c.costo = c.docente + c.affSess + c.over; c.margine = c.ricavo - c.costo; c.pareggio = Math.ceil(c.costo / S.par.credito); });
+  return L;
+};
+function nvClassi(posti = 0) {
+  const R = nvCorsi0().filter(c => c.cap && c.sala !== "Online").map(c => { const n = nvPari(c.media), ob = Math.ceil(c.cap * S.par.objClassi / 100 - 1e-9); return { c, n, manca: Math.max(0, ob - n), dist: Math.max(0, ob - c.media) }; }), tot = R.reduce((t, r) => t + r.dist, 0);
+  R.forEach(r => { r.m = r.c.media + (tot ? Math.min(1, posti / tot) * r.dist : 0); r.inc = r.m * S.par.credito; r.sala = r.c.affSess; r.vari = nvFra(r.c.insegnante) ? nvVar(r.m, r.c.cap) : costoLezione(insDi(r.c.insegnante), r.m, r.inc, r.c.durata); r.resta = r.inc - r.sala - r.vari; });
+  return R;
+}
+const nvSom = (R, k) => R.reduce((t, r) => t + r[k], 0);
+/* dal 2027 Francesca ha un fisso al mese più la parte variabile; prima resta il conto a ore */
+const nvMesiInt = (da, a) => { let t = 0; for (let y = da.slice(0, 7); y <= a.slice(0, 7); y = nvDopo(y, 1)) { const u = nvUlt(y); t += ((y === a.slice(0, 7) ? +a.slice(8) : u) - (y === da.slice(0, 7) ? +da.slice(8) : 1) + 1) / u; } return t; };
+const NV_REG = "2027-01-01", nvLez0 = lezioniTutte;
+lezioniTutte = function () {
+  const L = nvLez0(); L.forEach(l => { if (l.d < NV_REG || !nvFra(l.insN)) return; const g = (new Date(l.d + "T12:00:00").getDay() + 6) % 7, c = S.corsi.find(x => x.gg === g && x.ora === l.o); l.costo = l.tipo === "gruppo" ? nvVar(l.presenti, c ? (c.cap ?? (S.sale[c.sala] || {}).cap) : 0) : 0; l.margine = l.ricavo - l.costo - l.salaC; });
+  return L;
+};
+const nvComp0 = compensi;
+compensi = function (da, a) {
+  if (a < NV_REG) return nvComp0(da, a);
+  const dopo = nvComp0(da > NV_REG ? da : NV_REG, a); let f = dopo.find(r => nvFra(r.nome));
+  if (!f) { const i = S.insegnanti.find(x => nvFra(x.nome)); if (i) { f = { nome: i.nome, ins: i, lez: [], n: 0, ore: 0, oreG: 0, presenti: 0, ricavo: 0, lezC: 0 }; dopo.push(f); } }
+  if (f) { f.gestione = 0; f.mensile = S.par.payFisso * nvMesiInt(da > NV_REG ? da : NV_REG, a); f.tot = f.lezC + f.mensile; f.orario = f.ore + f.oreG ? f.tot / (f.ore + f.oreG) : null; }
+  if (da >= NV_REG) return dopo.sort((x, y) => y.tot - x.tot);
+  const by = new Map(nvComp0(da, "2026-12-31").map(r => [r.nome, r]));
+  dopo.forEach(r => { const p = by.get(r.nome); if (!p) { by.set(r.nome, r); return; } ["n", "ore", "oreG", "presenti", "ricavo", "lezC", "mensile", "gestione", "tot"].forEach(k => p[k] += r[k]); p.lez = p.lez.concat(r.lez); p.orario = p.ore + p.oreG ? p.tot / (p.ore + p.oreG) : null; });
+  return [...by.values()].sort((x, y) => y.tot - x.tot);
+};
+const nvVComp0 = vCompensi;
+vCompensi = function () { const h = nvVComp0(), i = h.indexOf('<div class="grid g4">'); return h.slice(0, i) + `<div class="note n-pet" style="margin-bottom:16px">Dal 1° gennaio 2027 per Francesca vale la regola nuova: ${nvE(S.par.payFisso)} al mese più la parte variabile per classe. Fino a dicembre 2026 il conto resta a ore. <button type="button" class="lnk" data-go="classi">Vedi classi e compensi</button></div>` + h.slice(i); };
+/* ---------- soldi: saldo vero e mesi che arrivano */
+const nvBanca = () => { const b = CS.base ? CS.base.movimenti : D.movimenti; return b.filter(m => !csSib(m) && !(m[5] === "CASSA" || m[5] === "LIBERO")); };
+/* un movimento di banca scritto a mano si unisce a quello vero quando arriva da Sibill: stesso verso, stessa cifra, entro sei giorni */
+const nvCh = m => m.slice(0, 5).join("|"), nvSimili = (verso, n, data) => nvBanca().filter(m => csR2(verso === "e" ? m[1] : m[2]) === n && Math.abs(agDiff(m[0], data)) <= 6);
+function nvAbbina() {
+  const usati = new Set(), B = nvBanca();
+  NV.mov.filter(r => !r.annullato).sort((a, b) => a.data < b.data ? -1 : 1).forEach(r => {
+    let mi = -1, md = 7; const gia = (r.gia || []).slice(); B.forEach((m, i) => { const z = gia.indexOf(nvCh(m)); if (z >= 0) { gia.splice(z, 1); return; } if (usati.has(i) || csR2(r.verso === "e" ? m[1] : m[2]) !== r.importo) return; const g = Math.abs(agDiff(m[0], r.data)); if (g < md) { md = g; mi = i; } });
+    r.trovato = mi >= 0 ? B[mi][0] : null; if (mi >= 0) usati.add(mi);
+  });
+}
+function nvLiq() {
+  if (!S.par.bancaAl) return null; const al = String(S.par.bancaAl).replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3"), B = nvBanca(), sd = CS.ok ? csSaldo() : null; nvAbbina();
+  const att = NV.mov.filter(r => !r.annullato && !r.trovato && r.data > al), banca = csR2(S.par.banca + B.reduce((t, m) => t + (m[0] > al ? m[1] - m[2] : 0), 0) + att.reduce((t, r) => t + (r.verso === "e" ? 1 : -1) * r.importo, 0));
+  return { banca, cont: sd ? sd.saldo : null, tot: csR2(banca + (sd ? sd.saldo : 0)), al: B.reduce((a, m) => m[0] > a ? m[0] : a, al) };
+}
+const nvPiano = () => NV.piano.filter(p => !p.annullato).sort((a, b) => a.da < b.da ? -1 : 1);
+function nvConto(piu = [], posti = 0) {
+  const gen = D.generato, ym0 = gen.slice(0, 7), B = nvBanca(), rif = {}, liq = nvLiq(), R0 = nvClassi(), RP = posti ? nvClassi(posti) : R0;
+  B.forEach(m => { const k = m[0].slice(0, 7), o = rif[k] = rif[k] || { i: 0, o: 0 }; if (!/finanziamento soci/i.test(m[3])) o.i += m[1]; if (m[2] && !/\bbuffa\b/i.test(m[4] || "") && !/finanziamento soci/i.test(m[3])) o.o += m[2]; });
+  const cerca = k => { for (let y = +gen.slice(0, 4); y > 2023; y--) { const q = y + "-" + String(k + 1).padStart(2, "0"); if (rif[q] && q + "-" + nvUlt(q) <= gen) return { q, ...rif[q] }; } return { q: "", i: 0, o: 0 }; };
+  const resto = (nvUlt(ym0) - +gen.slice(8)) / nvUlt(ym0), L = (resto > 0 ? [[ym0, resto]] : []).concat(Array.from({ length: 12 }, (_, i) => [nvDopo(ym0, i + 1), 1])), dInc = (nvSom(RP, "inc") - nvSom(R0, "inc")) * SETT, va = nvSom(RP.filter(r => nvFra(r.c.insegnante)), "vari") * SETT, P = nvPiano().concat(piu);
+  let c = liq ? liq.tot : 0, min = c, minM = null, ent = 0;
+  const mesi = L.map(([ym, q], ix) => {
+    const k = +ym.slice(5) - 1, r = cerca(k), lez = nvLez(k), i = (r.i + (lez ? dInc : 0)) * q, fr = (S.par.payFisso + (lez ? va : 0)) * q;
+    const pi = P.reduce((t, p) => t + ((p.tipo === "m" ? ym >= p.da : ym === p.da || (ix === 0 && p.da < ym && p.da >= ym0)) ? (p.verso === "e" ? 1 : -1) * p.importo : 0), 0), net = i - r.o * q - fr + pi;
+    c += net; ent += i; if (c < min) { min = c; minM = ym; } return { ym, q, i, o: r.o * q, fr, pi, net, c, rif: r.q };
+  });
+  return { mesi, min, minM, fine: c, anno: nvSom(mesi, "net"), ent, liq };
+}
+/* la previsione della pagina Soldi usa lo stesso conto */
+forecast = function () { const A = nvConto(), f = A.mesi.filter(m => m.q === 1).slice(0, 3); let b = A.liq ? A.liq.tot : 0; return f.map((m, i) => { b += m.i * .8 - (m.i - m.net); return { gg: (i + 1) * 30, m: +m.ym.slice(5) - 1, in: m.i, out: m.i - m.net, saldo: m.c, basso: b, soglia: S.par.cassaMin }; }); };
+function nvVerdetto(q, posti) {
+  const A = nvConto([q], posti), A0 = nvConto([], posti), n0 = nvConto([], 0), mx = Math.ceil(nvSom(nvClassi(), "dist")), v = A.min < S.par.cassaMin ? 0 : A.anno < 0 ? 1 : A.anno < A.ent * .05 ? 2 : 3, costo = q.tipo === "m" ? A.mesi.filter(m => m.q === 1 && m.ym >= q.da).length * q.importo : q.importo;
+  let rip = null, ok = null; for (let n = 1; n <= mx && rip === null; n++) if (nvConto([q], n).anno >= n0.anno) rip = n;
+  if (!v) for (let n = Math.max(1, posti); n <= mx && ok === null; n++) if (nvConto([q], n).min >= S.par.cassaMin) ok = n;
+  const T = [
+    ["Per ora no", A0.min < S.par.cassaMin ? `Già senza questa spesa, ${A0.minM ? nvA(A0.minM) : "oggi"} il conto ${A0.minM ? "scende" : "è"} a ${nvE(A0.min)}, sotto i ${nvE(S.par.cassaMin)} di sicurezza. Prima va coperto quel vuoto.` : `${maiusc(nvA(A.minM))} il conto scenderebbe sotto i ${nvE(S.par.cassaMin)} di sicurezza.`],
+    ["Sì, ma usi i risparmi", "I soldi ci sono, però in dodici mesi esce più di quanto entra."], ["Quasi", "Resta qualcosa, ma meno del 5% per Yoga Tribe."], ["Sì, ci sta", "Copri tutto e a Yoga Tribe resta almeno il 5%."]][v];
+  return { v, t: T[0], s: T[1], A, costo, rip, ok, mx };
+}
+/* ---------- lettura e scrittura */
+async function nvCarica() {
+  const SB = window.YTSB; if (!SB) { const p = window.YT_NV_PROVA; if (p) Object.assign(NV, p); return; }
+  try { const [a, b] = await Promise.all(["piano/%", "mov/%"].map(x => SB.from("documenti").select("path,data").like("path", x).order("path").limit(1000))); if (a.error || b.error) throw a.error || b.error; const f = r => r.data.map(x => ({ ...x.data, id: x.path })); NV.piano = f(a); NV.mov = f(b); NV.err = null; } catch (e) { NV.err = e.message || "errore"; }
+}
+const nvCs0 = csCarica; csCarica = async function () { await nvCs0(); await nvCarica(); };
+async function nvSalva(dove, r) {
+  if (window.YT_ANTEPRIMA) throw agErr("Questa è l'anteprima: qui non si salva niente.");
+  const riga = { ...r, chi: (window.YT_ME || {}).nome || "", quando: new Date().toISOString() }, id = dove + "/" + riga.quando.replace(/\D/g, "") + "-" + Math.random().toString(36).slice(2, 7);
+  if (window.YTSB) { const x = await window.YTSB.from("documenti").insert({ path: id, data: riga }); if (x.error) throw new Error(x.error.message); }
+  NV[dove].push({ ...riga, id });
+}
+async function nvAnnulla(id) {
+  const dove = id.split("/")[0], r = NV[dove].find(x => x.id === id); if (!r) return; const { id: _, trovato: __, ...d } = r, n = { ...d, annullato: true, annullato_da: (window.YT_ME || {}).nome || "", annullato_il: new Date().toISOString() };
+  if (window.YTSB) { const x = await window.YTSB.from("documenti").update({ data: n }).eq("path", id).select("path"); if (x.error) throw new Error(x.error.message); if (!x.data.length) throw new Error("non autorizzato"); }
+  Object.assign(r, n);
+}
+/* ============================================================ OGGI */
+const nvTit = (t, s, d = "") => `<header class="nv-h"><div><h1>${t}</h1>${s ? `<p>${s}</p>` : ""}</div><div class="nv-pi nv-hb">${d}<button type="button" class="btn nv-xl" data-a="xlVista" aria-label="Scarica questa pagina in Excel">Excel</button></div></header>`;
+const nvBtn = x => x.b[0][0] === "#" ? `data-a="todoVai" data-v="${x.b[0].slice(1)}"` : `data-go="${x.b[0]}"`;
+const nvSoldi = x => ["inc", "come", "conta", "dop"].includes(x.k);
+function nvSala() {
+  const R = nvClassi(), pi = nvSom(R, "n"), ca = R.reduce((t, r) => t + r.c.cap, 0), ma = nvSom(R, "manca");
+  return `<section class="nv-c" aria-labelledby="nv-sala"><div class="nv-r"><h2 id="nv-sala">La sala, in media</h2><p>${pi} tappetini occupati su ${ca}. ${ma ? `Per avere ogni classe al ${S.par.objClassi}% ne ${ma === 1 ? "manca" : "mancano"} <b class="nv-g">${ma}</b>` : "Tutte le classi sono al traguardo."}</p></div>
+    <div class="nv-sala">${R.map(r => { const ob = r.n + r.manca; return `<button type="button" class="nv-cl" data-go="classi" aria-label="${GG[r.c.gg]} ${r.c.ora}, ${r.n} persone su ${r.c.cap}"><span class="nv-mat" aria-hidden="true">${Array.from({ length: r.c.cap }, (_, i) => `<i class="${i < r.n ? "p" : i < ob ? "l" : "v"}"></i>`).join("")}</span><strong>${GG[r.c.gg].slice(0, 3)} ${r.c.ora}</strong><small>${r.n} su ${r.c.cap}</small></button>`; }).join("")}</div></section>`;
+}
+const nvOggi0 = vOggi;
+vOggi = function () {
+  const vecchia = nvOggi0(), T = daFare(), i = T.length ? Math.min(UI.uno, T.length - 1) : 0, x = T[i], A = nvConto(), L = A.liq, m0 = A.mesi.find(m => m.q === 1), nome = (window.YT_ME && window.YT_ME.nome) || "Francesca", O = obiettivi(), nl = O.find(o => o.k === "lista");
+  const eroe = x ? `<section class="nv-e${nvSoldi(x) ? " s" : ""}" aria-label="La prima cosa da fare"><div class="nv-n num">${fmt(x.n)}</div><div class="nv-et"><h2>${x.t}</h2><p>${x.p}</p></div><div class="nv-eb"><button type="button" class="btn main nv-big" ${nvBtn(x)}>${x.b[1]}</button>${T.length > 1 ? `<button type="button" class="btn nv-poi" data-a="nvPoi">Più tardi</button>` : ""}</div></section>` : `<section class="nv-e"><div class="nv-et"><h2>Tutto fatto</h2><p>Oggi non c'è niente in sospeso.</p></div></section>`;
+  const soldi = `<section class="nv-s" aria-label="I soldi">${L ? `<div><p>Sul conto adesso</p><strong class="num">${nvE(L.banca)}</strong><small>Banca e PayPal, al ${dIt(L.al)}. Contanti: ${L.cont === null ? `<button type="button" class="lnk" data-go="cassa">da contare</button>` : nvE(L.cont)}</small></div>
+    ${m0.net >= 0 ? `<div><p>Da mettere da parte ${nvA(m0.ym)}</p><strong class="num">${nvE(m0.net)}</strong><small>Circa ${nvE(m0.net / nvUlt(m0.ym) * 7)} a settimana, per i mesi vuoti</small></div>` : `<div><p>${maiusc(nvA(m0.ym))} esce più di quanto entra</p><strong class="num">${nvE(-m0.net)}</strong><small>Da prendere da quello messo da parte</small></div>`}
+    <div><p>${A.minM ? `Il punto più basso: ${nvMese(A.minM)}` : "Il conto non scende"}</p><strong class="num">${nvE(A.min)}</strong><small>${A.min < 0 ? "Se l'anno va come quello passato, il conto finisce sotto zero" : A.min < S.par.cassaMin ? `Sotto i ${nvE(S.par.cassaMin)} di sicurezza` : "Sopra la scorta di sicurezza"}</small></div>` : `<div><p>Sul conto adesso</p><strong>Da scrivere</strong><small>Serve il saldo di banca e PayPal</small></div>`}
+    <div><p>Una spesa in mente?</p><button type="button" class="btn nv-w" data-go="pianifica">Guarda se ci sta</button></div></section>`;
+  const poi = T.filter((_, k) => k !== i).map(t => `<li class="todo u${t.u}"><details ${UI.todo === t.k ? "open" : ""}><summary data-todo="${t.k}"><span class="todo-n num">${fmt(t.n)}</span><span class="todo-t"><strong>${t.t}</strong><span>${t.p}</span></span></summary><div class="todo-c">${t.k === "ctrl" ? `<ul>${t.nomi.map(n => `<li>${esc(n.n)}</li>`).join("")}</ul>` : t.nomi.map(n => n.id ? `<button type="button" class="chip c-sand todo-p" data-a="apriPersona" data-v="${n.id}">${esc(n.n)}</button>` : `<span class="chip c-sand">${esc(n.n)}</span>`).join(" ")}</div></details><button class="btn sm" type="button" ${nvBtn(t)}>${t.b[1]}</button></li>`).join("");
+  const mete = `<section class="nv-c nv-me" aria-labelledby="nv-mete"><h2 id="nv-mete">I quattro traguardi</h2>${O.map(o => `<button type="button" class="nv-m" data-go="${o.go}"><span><strong>${o.t}</strong><span class="num">${o.v} ${o.ob ? "contro " + o.obj + " un anno fa" : "su " + o.obj}</span></span><span class="nv-b" aria-hidden="true"><i style="width:${Math.max(1.5, Math.min(100, o.q * 100))}%"></i></span><small>${o.n}</small></button>`).join("")}</section>`;
+  const coda = vecchia.slice(vecchia.indexOf('<section class="sec" aria-labelledby="h-num"'));
+  return nvTit(`Buongiorno, ${esc(nome)}`, `<span class="nv-pc">${maiusc(new Date().toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" }))}, settimana ${Math.floor(OFFSET_DAYS / 7) + 1} della stagione</span>${x ? `<span class="nv-mo">Una cosa alla volta: ${i + 1} di ${T.length}</span>` : ""}`, `<button type="button" class="btn nv-o nv-pc" data-go="segna">Segna un movimento</button>`) +
+    (x ? `<div class="nv-pas nv-mo" aria-hidden="true">${T.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>` : "") + eroe + soldi + nvSala() +
+    `<div class="nv-2"><section class="nv-c nv-poiv" aria-labelledby="nv-poi"><h2 id="nv-poi">Poi, quando hai un momento</h2>${poi ? `<ul class="todo-l">${poi}</ul>` : "<p>Niente altro in sospeso.</p>"}</section>${mete}</div>` + strisciaFonti() + coda;
+};
+const maiusc = s => s[0].toUpperCase() + s.slice(1);
+/* ============================================================ PIANIFICA */
+const nvMesiF = () => nvConto().mesi.map(m => m.ym);
+const nvQ = () => { const u = UI.pia, M = nvMesiF(); if (!u.da || !M.includes(u.da)) u.da = M[0]; return { nome: u.nome, importo: +u.imp || 0, tipo: u.tipo, da: u.da, verso: "u" }; };
+function nvEsito() {
+  const u = UI.pia, q = nvQ(), V = nvVerdetto(q, u.posti), A = V.A, mx = Math.max(1, ...A.mesi.map(m => Math.abs(m.net)));
+  return { a: `<div class="nv-vt">${V.t}</div><p>${V.s}</p><dl><div><dt>Costa in dodici mesi</dt><dd>${nvE(V.costo)}</dd></div><div><dt>Si ripaga con</dt><dd>${V.rip === null ? "più posti di quelli liberi" : V.rip + (V.rip === 1 ? " posto in più a settimana" : " posti in più a settimana")}</dd></div><div><dt>Dopo dodici mesi</dt><dd>${A.anno < 0 ? "mancano " + nvE(-A.anno) : "restano " + nvE(A.anno)}</dd></div><div><dt>Punto più basso del conto</dt><dd>${nvE(A.min)}${A.minM ? ", " + nvMese(A.minM) : ""}</dd></div>${V.v ? "" : `<div><dt>Diventa un sì con</dt><dd>${V.ok === null ? "altre entrate: i posti da soli non bastano" : V.ok + " posti in più a settimana"}</dd></div>`}</dl><button type="button" class="btn ${V.v ? "main" : "nv-w"} nv-big" data-a="nvMetti">Mettila in piano</button>`, v: V.v,
+    b: A.mesi.map(m => { const s = m.net >= 0; return `<div class="nv-ms ${s ? "si" : "no"}"><strong>${nvMese(m.ym).slice(0, 3)}${m.q < 1 ? "*" : ""}</strong><span class="nv-col" aria-hidden="true"><i style="height:${Math.max(4, Math.round(Math.abs(m.net) / mx * 96))}px"></i></span><small>${s ? "metti" : "prendi"}</small><b class="num">${nvE(Math.abs(m.net))}</b><small>${s ? nvE(m.net / (nvUlt(m.ym) * m.q) * 7) + " a sett." : ""}</small><small class="nv-sc${m.c < 0 ? " neg" : ""}">conto <span>${nvE(m.c)}</span></small></div>`; }).join("") };
+}
+function nvAggiorna() {
+  const e = nvEsito(), a = $("nv-esito"), b = $("nv-mesi"), u = UI.pia; if (!a) return; a.className = "nv-v v" + e.v; a.innerHTML = e.a; b.innerHTML = e.b;
+  $("nv-qt").textContent = nvE(+u.imp || 0) + (u.tipo === "m" ? " al mese" : ""); $("nv-pt").textContent = u.posti ? u.posti + " a settimana" : "come oggi";
+}
+const NV_ES = [["Marketing", 250, "m"], ["Più ads", 100, "m"], ["Corso o attrezzatura", 1200, "u"]];
+function nvRetreat() {
+  const s = UI.ret, mn = Math.max(1, Math.min(s.mn, s.mx)), P = Math.ceil(((s.fx + s.cp) / mn + s.pt) / (1 - s.yq / 100)), re = P * s.mx * (1 - s.yq / 100) - s.fx - s.cp - s.pt * s.mx;
+  return `<p>Prezzo minimo a persona</p><strong class="nv-pz num">${nvE(P)}</strong><p>Paga tutto e lascia il ${s.yq}% a Yoga Tribe già con ${mn} iscritte.</p><dl><div><dt>Costi da pagare comunque</dt><dd>${nvE(s.fx + s.cp)}</dd></div><div><dt>A Yoga Tribe se è pieno</dt><dd>${nvE(P * s.mx * s.yq / 100)}</dd></div><div><dt>Resta da dividere se è pieno</dt><dd>${nvE(re)}</dd></div></dl><p class="nv-av">Sotto le ${mn} iscritte si annulla prima di pagare il saldo della struttura.</p>`;
+}
+function vPianifica() {
+  const L = nvLiq(), u = UI.pia; if (!L) return nvTit("Me lo posso permettere?", "") + `<section class="nv-c"><h2>Prima serve il saldo</h2><p style="margin:6px 0 16px">Scrivi quanto c'è su banca e PayPal: da lì il cruscotto tiene il conto da solo.</p><button type="button" class="btn main" data-a="nvSaldo">Scrivi il saldo</button></section>`;
+  const q = nvQ(), e = nvEsito(), P = nvPiano(), A = nvConto(), F = [["fx", "Struttura, pubblicità e fotografa", 0, 8000, 50, 1], ["cp", "Compensi di chi conduce", 0, 5000, 50, 1], ["pt", "Pasti e materiali a persona", 0, 500, 1, 1], ["mn", "Iscritte minime per confermare", 1, 30, 1, 0], ["mx", "Posti disponibili", 1, 40, 1, 0], ["yq", "Quota di Yoga Tribe, in %", 5, 10, 1, 0]], mx = Math.ceil(nvSom(nvClassi(), "dist"));
+  return nvTit("Me lo posso permettere?", "Scrivi una spesa che hai in mente. Prima guardi se ci sta, poi la metti in piano.") +
+    `<div class="nv-2"><section class="nv-c"><div class="nv-pi" role="group" aria-label="Esempi">${NV_ES.map((x, i) => `<button type="button" class="nv-p" aria-pressed="${u.nome === x[0]}" data-a="nvEs" data-v="${i}">${x[0]}</button>`).join("")}</div>
+      <label class="nv-l"><span>Che cos'è</span><input type="text" maxlength="60" value="${esc(u.nome)}" data-i="nvPia" data-k="nome"></label>
+      <div class="nv-l"><span>Quanto</span><strong id="nv-qt" class="nv-q num">${nvE(+u.imp || 0)}${u.tipo === "m" ? " al mese" : ""}</strong><input type="range" aria-label="Quanto, con il cursore" min="10" max="3000" step="10" value="${u.imp}" data-i="nvPia" data-k="imp"><input type="number" aria-label="Quanto, scritto" min="0" step="1" value="${u.imp}" data-i="nvPia" data-k="imp"></div>
+      <div class="segs nv-sg" role="group" aria-label="Quando si paga"><button type="button" class="seg" aria-pressed="${u.tipo === "m"}" data-a="nvTipo" data-v="m">Ogni mese</button><button type="button" class="seg" aria-pressed="${u.tipo === "u"}" data-a="nvTipo" data-v="u">Una volta sola</button></div>
+      <label class="nv-l"><span>${u.tipo === "m" ? "A partire da" : "Quando si paga"}</span><select data-c="nvDa">${A.mesi.map(m => `<option value="${m.ym}" ${m.ym === q.da ? "selected" : ""}>${nvMese(m.ym)} ${m.ym.slice(0, 4)}</option>`).join("")}</select></label>
+      <label class="nv-l"><span>E se riempissi più posti?</span><strong id="nv-pt">${u.posti ? u.posti + " a settimana" : "come oggi"}</strong><input type="range" min="0" max="${mx}" step="1" value="${u.posti}" data-i="nvPia" data-k="posti"></label></section>
+    <section id="nv-esito" class="nv-v v${e.v}" aria-live="polite">${e.a}</section></div>
+    <section class="nv-c"><div class="nv-r"><h2>Quanto mettere da parte, mese per mese</h2><p>Con la spesa che stai provando già dentro. Entrate e uscite come negli stessi mesi dell'ultimo anno</p></div><div class="nv-sx" tabindex="0" role="region" aria-label="Mesi, si scorre"><div id="nv-mesi" class="nv-mesi" style="--n:${A.mesi.length}">${e.b}</div></div>
+      <p>Turchese: quello che metti da parte. Lilla: quello che riprendi. In fondo a ogni mese, quanto resta sul conto${A.mesi[0].q < 1 ? ". * Solo i giorni che mancano" : ""}.</p>
+      <details class="nv-d"><summary>Da dove vengono questi numeri</summary><p>Si parte da ${nvE(L.banca)} su banca e PayPal${L.cont === null ? " (i contanti non sono contati: la cassa va contata una volta)" : ` e ${nvE(L.cont)} in contanti`}. Le entrate e le uscite di ogni mese sono quelle vere di Sibill dell'ultima volta che c'è stato quel mese, senza i prestiti dei soci. I pagamenti a Francesca dell'anno passato sono tolti e al loro posto ci sono ${nvE(S.par.payFisso)} al mese più la parte variabile. Se un mese è stato fuori dal normale, lo è anche la previsione.</p><button type="button" class="btn sm" data-a="nvSaldo">Il saldo non è giusto?</button></details></section>
+    <section class="nv-c"><h2>In piano</h2><p>Quello che metti qui entra già nei mesi qui sopra.</p>${P.length ? `<ul class="inc-l nv-pl">${P.map(p => `<li class="inc"><div class="inc-c"><strong class="inc-n">${esc(p.nome)}</strong><p>${p.tipo === "m" ? "ogni mese da " + nvMese(p.da) : nvA(p.da)} ${p.da.slice(0, 4)}${p.chi ? " · " + esc(p.chi) : ""}</p></div><div class="inc-i num ${p.verso === "e" ? "t-ok" : ""}">${p.verso === "e" ? "+" : "−"}${nvE(p.importo)}</div><div class="inc-b"><button type="button" class="btn sm" data-a="nvTogli" data-v="${p.id}">Togli</button></div></li>`).join("")}</ul>` : `<p style="margin-top:10px;font-weight:600">Ancora niente. Premi «Mettila in piano» per aggiungere la spesa.</p>`}</section>
+    <section class="nv-c nv-2 nv-rt"><div><h2>Il prezzo di un retreat</h2><p>Si parte dai costi del Solstizio 2026, dal foglio di Francesca. I compensi lì non c'erano: aggiungili.</p>${F.map(([k, t, a, b, p, eu]) => `<label class="nv-l"><span>${t}</span><strong id="nv-r-${k}">${eu ? nvE(UI.ret[k]) : UI.ret[k]}</strong><input type="range" min="${a}" max="${b}" step="${p}" value="${UI.ret[k]}" data-i="nvRet" data-k="${k}" data-eu="${eu}"></label>`).join("")}</div><div id="nv-ret" class="nv-s2">${nvRetreat()}</div></section>`;
+}
+function nvDialogoSaldo() {
+  const d = csDlg(), L = nvLiq();
+  d.innerHTML = `<form method="dialog" id="nv-f"><h2 id="cs-h" class="s">Saldo di banca e PayPal</h2><p class="sub">Su Sibill, in Conti, somma solo BPER e PayPal. «Stripe» e «Cassa Contanti» sono elenchi scritti a mano: quei soldi sono già arrivati in banca o sono contanti.</p><div class="cs-2"><label>Quanto c'è<input name="imp" inputmode="decimal" autocomplete="off" required value="${L ? String(L.banca).replace(".", ",") : ""}"></label><label>Fino al giorno<input name="al" type="date" required value="${L ? L.al : D.generato}" max="${agOggi()}"></label></div><p class="sub">Il giorno è quello dell'ultimo movimento già compreso.</p><p id="cs-e" class="cs-e" role="alert"></p><div class="cs-b"><button type="button" class="btn" data-x>Annulla</button><button type="submit" class="btn main">Salva</button></div></form>`;
+  d.querySelector("[data-x]").onclick = () => d.close();
+  $("nv-f").onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), n = csNum(f.get("imp")), al = f.get("al"); if (!(n >= 0) || !al) return csErr("Scrivi la cifra, per esempio 5.678,34."); const p = [S.par.banca, S.par.bancaAl]; S.par.banca = n; S.par.bancaAl = +al.replace(/-/g, ""); if (await salva("Saldo salvato")) { d.close(); render(); } else { [S.par.banca, S.par.bancaAl] = p; csErr("Non salvato: riprova."); } };
+  if (!d.open) d.showModal();
+}
+/* ============================================================ CLASSI E COMPENSI */
+function nvTabella() {
+  const R = nvClassi(), fr = nvSom(R.filter(r => nvFra(r.c.insegnante)), "vari") * SETT, S_ = k => nvSom(R, k) * SETT, n1 = x => x.toLocaleString("it-IT", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  return { fr, h: `<table class="nv-t"><thead><tr><th>Classe</th><th>Posti</th><th class="r">Persone in media</th><th class="r">Incasso</th><th class="r">Sala</th><th class="r">Variabile</th><th class="r">Resta a lezione</th><th class="r">Resta al mese</th></tr></thead><tbody>${R.map(r => { const c = r.resta >= 30 ? "t-ok" : "t-warn", nm = `${GG[r.c.gg]} ${r.c.ora}`; return `<tr><th scope="row">${nm}<small>${esc(corsoNome(r.c))}, ${esc(r.c.sala)}</small></th><td data-l="Posti"><span class="nv-st"><button type="button" aria-label="Un posto in meno, ${nm}" data-a="nvPosti" data-v="${r.c.id}|-1">−</button><b class="num">${r.c.cap}</b><button type="button" aria-label="Un posto in più, ${nm}" data-a="nvPosti" data-v="${r.c.id}|1">+</button></span></td><td class="r" data-l="Persone in media">${n1(r.c.media)}<small class="${r.manca ? "t-warn" : "t-ok"}">${r.manca ? (r.manca === 1 ? "ne manca 1" : "ne mancano " + r.manca) : "al traguardo"}</small></td><td class="r" data-l="Incasso">${nvE(r.inc)}</td><td class="r" data-l="Sala">${nvE(r.sala)}</td><td class="r" data-l="Variabile">${nvE(r.vari, 2)}</td><td class="r ${c}" data-l="Resta a lezione"><b>${nvE(r.resta)}</b></td><td class="r ${c}" data-l="Resta al mese"><b>${nvE(r.resta * SETT)}</b></td></tr>`; }).join("")}</tbody><tfoot><tr><th scope="row">Tutte le classi, al mese</th><td data-l="Posti">${R.reduce((t, r) => t + r.c.cap, 0)} a settimana</td><td class="r" data-l="Persone in media">${n1(R.reduce((t, r) => t + r.c.media, 0))} a settimana</td><td class="r" data-l="Incasso">${nvE(S_("inc"))}</td><td class="r" data-l="Sala">${nvE(S_("sala"))}</td><td class="r" data-l="Variabile">${nvE(S_("vari"))}</td><td></td><td class="r" data-l="Resta al mese"><b>${nvE(S_("resta"))}</b></td></tr></tfoot></table>` };
+}
+const nvTeste = fr => `<div><p>Francesca, in un mese di lezioni</p><strong class="num">${nvE(S.par.payFisso + fr)}</strong><small>${nvE(S.par.payFisso)} fissi e ${nvE(fr)} variabili, con le presenze di oggi</small></div><div><p>In un anno</p><strong class="num">${nvE(S.par.payFisso * 12 + fr * S.par.mesiAttivi)}</strong><small>Fisso per 12 mesi, variabile per ${S.par.mesiAttivi}</small></div>`;
+function vClassi() {
+  const t = nvTabella(), I = [["payFisso", "Fisso al mese", 0, 3000, 50, 0], ["payVar", `Per ogni persona oltre la ${["", "prima", "seconda", "terza", "quarta", "quinta", "sesta", "settima", "ottava"][S.par.paySoglia] || S.par.paySoglia + "ª"}`, 0, 10, .5, 2], ["payPieno", `Se la classe è piena al ${S.par.objClassi}%`, 0, 10, .5, 2]];
+  return nvTit("Classi e compensi", "I posti arrivano dalla sala scelta per la classe. Se una classe ne ha di più o di meno, li correggi qui.") +
+    `<section class="nv-s nv-s3"><div id="nv-tes" class="nv-tes">${nvTeste(t.fr)}</div><div>${I.map(([k, l, a, b, p, d]) => `<label class="nv-l"><span>${l}</span><strong id="nv-p-${k}">${nvE(S.par[k], d)}</strong><input type="range" min="${a}" max="${b}" step="${p}" value="${S.par[k]}" data-i="nvPar" data-k="${k}" data-d="${d}" ${CAN_EDIT ? "" : "disabled"}></label>`).join("")}</div></section>
+    <section class="nv-c"><div class="nv-sx" id="nv-tab">${t.h}</div><p>«Resta» è quello che la classe lascia per il fisso di Francesca, le spese generali e la quota di Yoga Tribe (dal 5 al 10%). Incasso calcolato a ${nvE(S.par.credito)} a presenza. Le lezioni individuali per ora sono comprese nel fisso.</p><div class="nv-pi"><button type="button" class="btn sm" data-go="attivita">Aggiungi o cambia una classe</button><button type="button" class="btn sm" data-go="compensi">Compensi di tutte le insegnanti</button></div></section>`;
+}
+let nvT = null; const nvDopoSalva = m => { clearTimeout(nvT); nvT = setTimeout(() => salva(m), 900); };
+/* ============================================================ SEGNA UN MOVIMENTO */
+const NV_NOTA = { contanti: "Aggiorna subito la cassa contanti.", banca: "Quando arriva il movimento da Sibill, il cruscotto li unisce: non si conta due volte.", previsto: "Non è ancora successo: entra nel piano dei prossimi mesi." };
+function vSegna() {
+  const u = UI.seg, us = u.verso === "u", oggi = agOggi(), cat = us ? CS_CAT_OUT : csCatIn(), pv_ = u.come === "previsto"; nvAbbina(); if (!u.data) u.data = oggi;
+  const L = csVive().filter(r => csSegno(r) && !csFiglia(r)).map(r => ({ id: r.id, d: r.data, q: r.quando, t: r.chi || r.nota || r.causale || CS_TIPI[r.tipo][0], s: "Contanti", v: csSegno(r) * r.importo })).concat(NV.mov.filter(r => !r.annullato).map(r => ({ id: r.id, d: r.data, q: r.quando, t: r.cosa, s: r.trovato ? "Banca, trovato il " + dIt(r.trovato) : agDiff(D.generato, r.data) > 6 ? "Banca, su Sibill non c'è: controlla" : "Banca, in attesa di Sibill", v: (r.verso === "e" ? 1 : -1) * r.importo })), nvPiano().map(p => ({ id: p.id, d: p.quando.slice(0, 10), q: p.quando, t: p.nome, s: "Previsto, " + (p.tipo === "m" ? "ogni mese da " : "") + nvMese(p.da), v: (p.verso === "e" ? 1 : -1) * p.importo }))).sort((a, b) => a.q < b.q ? 1 : -1).slice(0, 8);
+  return nvTit("Segna un movimento", "Tutto quello che entra o esce, anche se deve ancora succedere.") + `<div class="nv-2"><form class="nv-c nv-fm" id="nv-seg" novalidate>
+      <div class="segs nv-sg" role="group" aria-label="Verso"><button type="button" class="seg" aria-pressed="${us}" data-a="nvVerso" data-v="u">È uscito</button><button type="button" class="seg" aria-pressed="${!us}" data-a="nvVerso" data-v="e">È entrato</button></div>
+      <label class="nv-l"><span>Quanto</span><input class="nv-qi num" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(u.imp)}" data-i="nvSeg" data-k="imp" id="nv-s-imp"></label>
+      <label class="nv-l"><span>Per che cosa</span><select data-i="nvSeg" data-k="cat" id="nv-s-cat"><option value="">Scegli…</option>${cat.map(([v, l]) => `<option value="${esc(v)}" ${v === u.cat ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
+      <label class="nv-l"><span>${us ? "Che cosa hai pagato" : "Da chi"}, se vuoi scriverlo</span><input type="text" maxlength="60" autocomplete="off" value="${esc(u.cosa)}" data-i="nvSeg" data-k="cosa"></label>
+      <div class="nv-l"><span>Come</span><div class="nv-pi nv-3" role="group" aria-label="Come">${[["contanti", "Contanti"], ["banca", "Banca"], ["previsto", "Previsto"]].map(([k, l]) => `<button type="button" class="nv-p" aria-pressed="${u.come === k}" data-a="nvCome" data-v="${k}">${l}</button>`).join("")}</div></div>
+      <label class="nv-l"><span>${pv_ ? "Quando succederà" : "Quando"}</span><input type="date" value="${pv_ && u.data < oggi ? oggi : u.data}" ${pv_ ? `min="${oggi}"` : `min="${CASSA_DAL}" max="${oggi}"`} data-i="nvSeg" data-k="data" id="nv-s-data"></label>
+      <p>${NV_NOTA[u.come]}</p><p id="nv-s-e" class="cs-e" role="alert"></p><button type="submit" class="btn main nv-big">Salva</button>
+      <p class="nv-pic">Abbonamenti, quote e tessere: premi «Ha pagato» in <button type="button" class="lnk" data-go="incassi">Incassi</button>, così la persona risulta saldata. Compensi alle insegnanti e versamenti in banca: <button type="button" class="lnk" data-go="cassa">Cassa contanti</button>.</p></form>
+    <section class="nv-c"><h2>Ultimi segnati</h2>${L.length ? `<ul class="inc-l nv-pl">${L.map(r => `<li class="inc"><div class="inc-c"><strong class="inc-n">${esc(r.t)}</strong><p>${dIt(r.d)} · ${esc(r.s)}</p></div><div class="inc-i num ${r.v > 0 ? "t-ok" : ""}">${r.v > 0 ? "+" : "−"}${eurC(Math.abs(r.v))}</div><div class="inc-b">${NV.conf === r.id ? `<button type="button" class="btn sm" data-a="nvVia" data-v="${esc(r.id)}">Conferma annullo</button>` : `<button type="button" class="btn sm" data-a="nvVia" data-v="${esc(r.id)}">Annulla</button>`}</div></li>`).join("")}</ul>` : `<p style="margin-top:8px">Ancora niente: il primo che salvi compare qui.</p>`}</section></div>`;
+}
+after.segna = () => { const f = $("nv-seg"); f.onsubmit = async e => {
+  e.preventDefault(); if (NV.lav) return; const u = UI.seg, er = t => { $("nv-s-e").textContent = t; }, n = csNum(u.imp), oggi = agOggi(), us = u.verso === "u", data = $("nv-s-data").value;
+  if (!(n > 0)) return er("Scrivi l'importo, per esempio 40 oppure 12,50."); if (n > 20000) return er("L'importo sembra troppo alto. Controllalo."); if (!u.cat) return er("Scegli per che cosa.");
+  if (!data || (u.come === "previsto" ? data < oggi : data < CASSA_DAL || data > oggi)) return er(u.come === "previsto" ? "La data deve essere da oggi in avanti." : `La data va dal ${dIt(CASSA_DAL)} a oggi.`);
+  if (u.come === "contanti" && !CS.ok) return er("La cassa non è disponibile adesso. Ricarica la pagina.");
+  const sim = u.come === "banca" ? nvSimili(u.verso, n, data) : []; if (sim.length && NV.gia !== n + data) { NV.gia = n + data; return er(`In banca c'è già ${us ? "un'uscita" : "un'entrata"} di ${eurC(n)} del ${dIt(sim[0][0])}${sim[0][4] ? ", " + sim[0][4] : ""}. Se è questa non serve segnarla. Se è un'altra premi ancora Salva.`); }
+  const et = ((us ? CS_CAT_OUT : csCatIn()).find(c => c[0] === u.cat) || [])[1] || "", cosa = u.cosa.trim(), b = f.querySelector("[type=submit]"); NV.lav = true; b.disabled = true; b.textContent = "Salvo…";
+  try {
+    if (u.come === "contanti") await csSalva({ tipo: us ? "spesa" : "incasso", come: "contanti", chi: us ? "" : cosa, cat: u.cat, causale: et, importo: n, data, ...(us && cosa ? { nota: cosa } : {}) });
+    else if (u.come === "banca") await nvSalva("mov", { verso: u.verso, importo: n, data, cosa: cosa || et, cat: u.cat, ...(sim.length ? { gia: sim.map(nvCh) } : {}) });
+    else await nvSalva("piano", { nome: cosa || et, importo: n, tipo: "u", da: data.slice(0, 7), giorno: data, verso: u.verso });
+    UI.seg = { verso: u.verso, come: u.come, imp: "", cosa: "", cat: "", data: null }; NV.lav = false; render(); toast("Segnato");
+  } catch (x) { NV.lav = false; b.disabled = false; b.textContent = "Riprova"; er(x.ag ? x.message : "Non sono riuscito a salvare: " + x.message); }
+}; };
+Object.assign(ACT, {
+  nvPoi: () => { UI.uno = (UI.uno + 1) % Math.max(1, daFare().length); render(); },
+  nvEs: v => { const x = NV_ES[+v]; Object.assign(UI.pia, { nome: x[0], imp: x[1], tipo: x[2] }); render(); }, nvTipo: v => { UI.pia.tipo = v; render(); }, nvSaldo: nvDialogoSaldo,
+  nvMetti: async () => { const q = nvQ(); if (!(q.importo > 0)) return toast("Scrivi quanto costa"); if (NV.lav) return; NV.lav = true; try { await nvSalva("piano", { ...q, nome: q.nome.trim() || "Spesa" }); UI.pia.imp = 0; UI.pia.nome = ""; render(); toast("Messa in piano"); } catch (e) { toast(e.ag ? e.message : "Non salvata: " + e.message); } NV.lav = false; },
+  nvTogli: async v => { try { await nvAnnulla(v); render(); toast("Tolta dal piano"); } catch (e) { toast("Non sono riuscito a toglierla: " + e.message); } },
+  nvPosti: v => { if (!CAN_EDIT) return; const [id, d] = v.split("|"), c = S.corsi.find(x => String(x.id) === id); if (!c) return; c.cap = Math.max(1, (c.cap ?? (S.sale[c.sala] || {}).cap ?? 0) + +d); const t = nvTabella(); $("nv-tab").innerHTML = t.h; $("nv-tes").innerHTML = nvTeste(t.fr); const b = $("nv-tab").querySelector(`[data-v="${v}"]`); if (b) b.focus(); nvDopoSalva("Posti salvati"); },
+  nvVerso: v => { UI.seg.verso = v; UI.seg.cat = ""; render(); }, nvCome: v => { UI.seg.come = v; UI.seg.data = null; render(); },
+  nvVia: async v => { if (NV.conf !== v) { NV.conf = v; render(); return; } NV.conf = null; try { if (v.startsWith("cassa/")) await csAnnulla(v); else await nvAnnulla(v); render(); toast("Annullato"); } catch (e) { render(); toast("Non sono riuscito ad annullare: " + e.message); } }
+});
+Object.assign(CHG, { nvDa: v => { UI.pia.da = v; nvAggiorna(); } });
+Object.assign(INP, {
+  nvPia: (v, el) => { const k = el.dataset.k; UI.pia[k] = k === "nome" ? v : Math.max(0, +v || 0); if (k === "nome") return; if (k === "imp") document.querySelectorAll('[data-i=nvPia][data-k=imp]').forEach(x => { if (x !== el) x.value = v; }); nvAggiorna(); },
+  nvRet: (v, el) => { UI.ret[el.dataset.k] = +v; $("nv-r-" + el.dataset.k).textContent = +el.dataset.eu ? nvE(+v) : v; $("nv-ret").innerHTML = nvRetreat(); },
+  nvPar: (v, el) => { const k = el.dataset.k; S.par[k] = +v; $("nv-p-" + k).textContent = nvE(+v, +el.dataset.d); const t = nvTabella(); $("nv-tab").innerHTML = t.h; $("nv-tes").innerHTML = nvTeste(t.fr); nvDopoSalva("Regola salvata"); },
+  nvSeg: (v, el) => { UI.seg[el.dataset.k] = v; const e = $("nv-s-e"); if (e) e.textContent = ""; }
+});
+XL.piano = () => ({ n: "In piano", h: ["Nome", "Verso", "Importo", "Quando", "Dal mese", "Scritto da"], r: nvPiano().map(p => [p.nome, p.verso === "e" ? "Entrata" : "Uscita", XE(p.importo), p.tipo === "m" ? "Ogni mese" : "Una volta", p.da, p.chi || ""]) });
+XL.previsione = () => ({ n: "Previsione", h: ["Mese", "Entrate", "Uscite", "Francesca", "In piano", "Differenza", "Resta sul conto", "Mese di riferimento"], r: nvConto().mesi.map(m => [m.ym, XE(m.i), XE(m.o), XE(m.fr), XE(m.pi), XE(m.net), XE(m.c), m.rif]) });
+XL.segnati = () => ({ n: "Segnati in banca", h: ["Data", "Che cosa", "Verso", "Importo", "Trovato in Sibill", "Scritto da"], r: (nvAbbina(), NV.mov.filter(r => !r.annullato).map(r => [XD(r.data), r.cosa, r.verso === "e" ? "Entrata" : "Uscita", XE(r.importo), r.trovato ? XD(r.trovato) : "", r.chi || ""])) });
+Object.assign(XL_VISTE, { pianifica: () => [XL.previsione(), XL.piano()], classi: () => [XL.corsi(), ...xlPagina($("main"))], segna: () => [XL.segnati(), XL.piano(), XL.cassa()] });
+/* ============================================================ MENU */
+VIEWS.push(["pianifica", "Pianifica", '<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/><path d="M4 21h16"/>'], ["classi", "Classi e compensi", '<rect x="4" y="4" width="6" height="9" rx="1.5"/><rect x="14" y="4" width="6" height="9" rx="1.5"/><path d="M4 18h16"/>'], ["segna", "Segna un movimento", '<path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="9"/>']);
+const NV_ORD = ["oggi", "pianifica", "classi", "segna", "incassi", "doposcuola", "persone", "social", "aggiorna", "cassa", "pagamenti", "settimana", "attivita", "percorsi", "soldi", "andamento", "prezzi", "compensi", "strategia", "impostazioni", "segnalazioni"];
+VIEWS.sort((a, b) => NV_ORD.indexOf(a[0]) - NV_ORD.indexOf(b[0])); VIEWS.find(v => v[0] === "incassi")[1] = "Incassi";
+Object.keys(GRUPPI).forEach(k => delete GRUPPI[k]); GRUPPI.cassa = "Altre pagine";
+MB.splice(0, MB.length, ["oggi", "Oggi"], ["incassi", "Incassi"], ["segna", "Segna"], ["pianifica", "Pianifica"]);
+{ const h = (location.hash || "").slice(1); if (["pianifica", "classi", "segna"].includes(h)) VIEW = h; }
+const nvRen0 = render;
+render = function () {
+  nvRen0(); const m = $("menu"), g = m.querySelector(".grp"); if (!g) return; const d = document.createElement("details"), s = document.createElement("summary"); d.className = "nv-alt"; s.textContent = "Altre pagine"; d.append(s); let x = g.nextSibling; while (x) { const n = x.nextSibling; d.append(x); x = n; } g.replaceWith(d); d.open = NV.alt || !!d.querySelector("[aria-current]"); s.onclick = () => { NV.alt = !d.open; };
+};
+(function () {
+  const st = document.createElement("style"); st.textContent = `
+  :root{--ground:#F5F9F9;--soft:#F5F9F9;--line:#D9E6E6;--line-2:#E7F3F2;--ink:#12363B;--muted:#475F66;--nav:#12363B;--nav-ink:#D3E3E4;--nav-dim:#A9C2C4;--nav-hi:#1E4A50;--petrol:#0F7A70;--petrol-dk:#0F665C;--petrol-soft:#DDF5F1;--coral:#6A4FC0;--coral-dk:#C9BDEB;--coral-ink:#5B3FA6;--sand:#C9BDEB;--sand-soft:#EEE9FB;--sand-ink:#4B3A86;--taupe:#A594E0;--ok:#0F665C;--ok-soft:#DDF5F1;--warn:#7A5200;--warn-soft:#FFF3D1;--bad:#8A2F6B;--bad-soft:#F9E6F2}
+  .n-ok{color:#0F665C}.n-bad{color:#742659}.n-warn{color:#6B4800}.d-warn,.b-warn{background:#E0A21B}.d-bad{background:var(--bad)}.b-bad{background:#A594E0}.b-pet,.b-ok{background:#1E9E90}
+  body{font-size:15px}.eyebrow.c{color:var(--muted)}
+  .side{background:#fff;border-right:0}.nav{color:#44576B;font-weight:700;border-radius:14px}.nav:hover{background:#F0F8F7;color:var(--ink)}.nav[aria-current=page]{background:#C9F1EB;color:var(--ink)}.side-foot{border-color:var(--line)}.side-foot .k,.side-foot p{color:var(--muted)}.side-foot .v{color:var(--ink)}.side-foot .btn,.side-foot .btn:hover{background:#E7F3F2;border-color:#E7F3F2;color:var(--ink)}.menu{scrollbar-color:#BFD3D2 transparent!important}
+  .nv-alt>summary{list-style:none;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--muted);padding:12px;min-height:44px;display:flex;align-items:center;justify-content:space-between}.nv-alt>summary::-webkit-details-marker{display:none}.nv-alt>summary::after{content:"";width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:4px}.nv-alt[open]>summary::after{transform:rotate(225deg)}.nv-alt .nav{font-weight:600}
+  .btn{border-radius:999px;border-color:#E7F3F2;background:#E7F3F2;color:var(--ink);font-weight:700;padding-inline:18px}.btn:hover{background:#D3EBE8;border-color:#D3EBE8}.btn.main,.btn.main:hover{background:#FFC94A;border-color:#FFC94A;color:#12363B}.btn.main:hover{background:#F7BB2C;border-color:#F7BB2C}.btn.coral{background:#DCD3F7;border-color:#DCD3F7}.btn.coral:hover{background:#C9BDEB}
+  .card,.todo-l,.inc-l,.obi,.agg-c,.tbox{border-color:transparent;border-radius:24px}.dark.card{border-color:var(--nav)}select,input[type=text],input[type=search],input[type=number],input[type=time],input[type=date]{border:1.5px solid #8FAEAD;border-radius:14px}.cs-dlg{border-radius:28px}.cs-sc input:checked+span{background:var(--ink);border-color:var(--ink)}.segs{border-radius:999px;padding:5px}.seg{border-radius:999px;min-height:44px;font-weight:700;color:var(--ink)}.seg[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+  h2.s,h1.t{font-weight:700}.fnt{background:#fff;padding:16px 22px;border-radius:24px;margin:22px 0}
+  /* pagine nuove */
+  .nv-h{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:22px}.nv-h h1{font-family:var(--f-disp);font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.1}.nv-h p{margin-top:6px;color:var(--muted)}.nv-o{background:#fff!important;border:2px solid var(--ink)!important;min-height:48px;padding-inline:24px}
+  .nv-c{background:#fff;border-radius:28px;padding:28px 32px;margin-bottom:22px;min-width:0}.nv-c h2,.nv-e h2{font-family:var(--f-disp);font-weight:700;font-size:28px;line-height:1.15}.nv-c>p,.nv-r p{color:var(--muted)}.nv-r{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;margin-bottom:20px}.nv-g{background:#FFC94A;color:#12363B;border-radius:8px;padding:2px 8px}
+  .nv-e{background:#5CD6C7;border-radius:32px;padding:34px 40px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center}.nv-e.s{background:#DCD3F7}.nv-n{font-family:var(--f-disp);font-weight:700;font-size:clamp(110px,14vw,180px);line-height:.82}.nv-et{flex:1 1 320px}.nv-e h2{font-size:clamp(27px,3.4vw,42px);line-height:1.1}.nv-et p{font-size:17px;margin-top:8px;max-width:48ch}.nv-big{min-height:56px;font-size:17px;padding-inline:32px}.nv-eb{display:flex;gap:10px}.nv-poi{background:transparent!important;border:2px solid var(--ink)!important;min-height:56px}
+  .nv-s{background:#E6E1F7;border-radius:32px;padding:26px 36px;margin-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 32px}.nv-s p,.nv-s small{color:#44576B;display:block}.nv-s small{font-size:14px;line-height:1.4}.nv-s div>strong{display:block;font-family:var(--f-disp);font-size:clamp(30px,3vw,40px);line-height:1.2;white-space:nowrap}.nv-w,.nv-w:hover{background:#fff;border-color:#fff;min-height:48px;margin-top:10px}.nv-s .lnk{color:inherit}
+  .nv-sala{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:24px 10px;align-items:end}.nv-cl{border:0;background:none;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:14px}.nv-cl:hover{background:#F5F9F9}.nv-mat{display:grid;grid-template-columns:repeat(4,20px);gap:6px;align-content:end}.nv-mat i{height:36px;border-radius:6px;box-sizing:border-box}.nv-mat .p{background:#1E9E90}.nv-mat .l{background:#FFF3D1;border:1.5px solid #B98300}.nv-mat .v{border:1.5px dashed #9FB0B2}.nv-cl strong{margin-top:12px}.nv-cl small{font-size:14px;color:var(--muted)}
+  .nv-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 22px;align-items:stretch}.nv-c .todo-l{border-radius:0;margin-top:8px}.nv-c .todo{padding:0}.nv-c .todo summary{grid-template-columns:50px minmax(0,1fr);padding-left:0}.nv-c .todo-n{font-family:var(--f-disp);font-size:30px;text-align:left;color:var(--ink)!important}.nv-c .todo>.btn{min-width:0}.nv-c .todo-c{padding-left:62px}.nv-c .todo-t strong{font-weight:700}
+  .nv-m{display:block;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:9px 0}.nv-m>span:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.nv-m small{font-size:13px;color:var(--muted)}.nv-b{display:block;height:10px;border-radius:9px;background:#E7F3F2;margin:7px 0 4px;overflow:hidden}.nv-b i{display:block;height:100%;border-radius:9px;background:#1E9E90}.nv-me h2{margin-bottom:6px}
+  .nv-pi{display:flex;flex-wrap:wrap;gap:8px}.nv-p{border:0;border-radius:999px;min-height:46px;padding:0 18px;background:#E7F3F2;color:var(--ink);font:700 15px var(--f-ui);cursor:pointer}.nv-p[aria-pressed=true]{background:var(--ink);color:#fff}.nv-3{display:grid;grid-template-columns:repeat(3,1fr)}.nv-3 .nv-p{padding:0 6px}
+  .nv-l{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:end;padding:9px 0}.nv-l>span{font-weight:700}.nv-l>input,.nv-l>select,.nv-l>div{grid-column:1/-1;width:100%;font-size:16px}.nv-l>input[type=range]{height:32px;margin:0;accent-color:#148D81}.nv-q{font-family:var(--f-disp);font-size:28px;line-height:1}.nv-sg{display:grid;grid-template-columns:1fr 1fr;margin:8px 0}.nv-qi{font-family:var(--f-disp)!important;font-weight:700;font-size:34px!important;border:1.5px solid #8FAEAD;border-radius:14px;padding:8px 16px;background:#fff}.nv-fm>p{color:var(--muted);margin:6px 0}.nv-fm .nv-big{width:100%}.nv-pic{font-size:14px}.nv-fm .cs-e{color:var(--bad)}
+  .nv-v{border-radius:28px;padding:30px 34px;margin-bottom:22px;display:flex;flex-direction:column;min-width:0}.nv-vt{font-family:var(--f-disp);font-weight:700;font-size:clamp(34px,4.4vw,52px);line-height:1.05}.nv-v>p{margin:10px 0 14px;font-size:17px}.nv-v dl,.nv-s2 dl{margin:0 0 18px}.nv-v dl div,.nv-s2 dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0}.nv-v dd,.nv-s2 dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}.nv-v .nv-big{margin-top:auto}.v0{background:#12363B;color:#fff}.v1{background:#DCD3F7}.v2{background:#C9F1EB}.v3{background:#5CD6C7}
+  .nv-sx{overflow-x:auto}.nv-mesi{display:grid;grid-template-columns:repeat(var(--n),minmax(66px,1fr));gap:8px;margin-bottom:14px}.nv-ms{border-radius:18px;padding:14px 4px;text-align:center;background:#F4F1FD}.nv-ms.si{background:#E6F7F4}.nv-ms small{display:block;font-size:12.5px;color:var(--muted);min-height:18px}.nv-ms b{color:#5B3FA6;white-space:nowrap}.nv-ms.si b{color:#0F665C}.nv-col{height:96px;display:flex;align-items:flex-end;justify-content:center;margin:8px 0}.nv-col i{width:30px;border-radius:6px 6px 0 0;background:#A594E0}.si .nv-col i{background:#1E9E90}.nv-ms .nv-sc{border-top:1px solid rgba(18,54,59,.14);margin-top:6px;padding-top:6px;color:var(--ink)}.nv-sc span{display:block;white-space:nowrap}.nv-ms small{padding-inline:2px}.nv-ms .neg{font-weight:700;color:var(--bad)}
+  .nv-d{margin-top:10px}.nv-d summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.nv-d p{color:var(--muted);max-width:75ch;margin-bottom:12px}.nv-pl{border-radius:0;margin-top:10px}.nv-pl .inc{padding-inline:0}
+  .nv-rt{column-gap:44px}.nv-rt>div:first-child>p{color:var(--muted);margin:6px 0 10px}.nv-s2{background:#E6E1F7;border-radius:24px;padding:28px 30px}.nv-s2>p,.nv-s2 dt{color:#44576B}.nv-pz{display:block;font-family:var(--f-disp);font-size:62px;line-height:1.15}.nv-s2 dl{margin-top:12px}.nv-av{background:#C9F1EB;color:var(--ink)!important;border-radius:16px;padding:12px 16px;font-weight:600}
+  .nv-s3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center}.nv-tes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 28px}.nv-s3 .nv-l{padding:4px 0}.nv-s3 .nv-l strong{font-family:inherit;font-size:15px;line-height:1.4}
+  .nv-t{min-width:880px;font-variant-numeric:tabular-nums;font-size:15px}.nv-t th,.nv-t td{background:none;border-bottom:1px solid #E7F3F2;padding:9px 8px;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);white-space:normal}.nv-t thead th{font-size:13px;color:var(--muted)}.nv-t small{display:block;font-size:13px;font-weight:500;color:var(--muted)}.nv-t small.t-warn{color:var(--warn);font-weight:700}.nv-t .t-ok{color:var(--ok)}.nv-t .t-warn{color:var(--warn)}.nv-t tfoot th,.nv-t tfoot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;padding-block:14px}.nv-t tr:hover{background:none}.nv-st{display:inline-flex;align-items:center;gap:8px}.nv-st b{width:26px;text-align:center;font-size:18px}.nv-st button{width:44px;height:44px;border:0;border-radius:50%;background:#E7F3F2;color:var(--ink);font:700 20px var(--f-ui);cursor:pointer}.nv-st button:hover{background:#D3EBE8}
+  .nv-c :focus-visible,.nv-e :focus-visible,.nv-s :focus-visible,.nv-v :focus-visible,.nv-h :focus-visible,.nv-alt summary:focus-visible{outline:3px solid #6A4FC0;outline-offset:2px}.v0 :focus-visible{outline-color:#FFC94A}
+  .main:focus{outline:none}#esci,.side-foot .btn,.side button:not(.nav){color:var(--ink)!important}input[type=date].nv-x,.nv-l>input[type=date]{min-height:46px;padding:9px 12px;background:#fff;font-family:inherit;color:inherit}.nv-xl{min-height:48px}.fnt:not(:has(.d-warn,.d-bad)) .btn.main{background:#E7F3F2;border-color:#E7F3F2}
+  .nv-pas{display:flex;gap:6px;margin:-8px 0 14px}.nv-pas i{flex:1;height:8px;border-radius:8px;background:#D9E6E6}.nv-pas .on{background:#1E9E90}
+  @media (min-width:761px){.nv-mo,.nv-poi{display:none!important}.side{padding-top:24px!important}.nav{min-height:42px!important;font-size:14.5px!important}.nv-alt .nav{min-height:36px!important;font-size:13.5px!important}.brand-logo svg{width:132px!important}}
+  @media (max-width:760px){.nv-pc{display:none!important}.nv-h{margin-bottom:14px}.nv-e{padding:24px;border-radius:30px;flex-direction:column;align-items:stretch;gap:12px;min-height:330px}.nv-n{font-size:104px;line-height:.95}.nv-et{flex:0 0 auto}.nv-et p{font-size:15.5px}.nv-eb{margin-top:auto}.nv-eb .main{flex:1;padding-inline:14px}.nv-eb .btn{font-size:15.5px}.nv-s{padding:22px 24px;grid-template-columns:1fr;gap:16px;border-radius:28px}.nv-c{padding:20px;border-radius:26px;margin-bottom:14px}.nv-e,.nv-s,.nv-v{margin-bottom:14px}.nv-c h2{font-size:24px}.nv-r{margin-bottom:14px}.nv-sala{grid-template-columns:repeat(4,1fr);gap:18px 4px}.nv-ms{padding-inline:2px}.nv-mesi{grid-template-columns:repeat(var(--n),84px)}.nv-hb .nv-xl{min-height:40px}.nv-mat{grid-template-columns:repeat(4,13px);gap:4px}.nv-mat i{height:22px;border-radius:4px}.nv-cl{padding:2px 0}.nv-cl strong{font-size:12.5px;margin-top:8px}.nv-cl small{font-size:12.5px}.nv-c .todo{grid-template-columns:1fr}.nv-c .todo>.btn{margin:0 0 12px 62px}.nv-v{padding:24px}.nv-v dd{max-width:55%}
+    .nv-t,.nv-t tbody,.nv-t tfoot,.nv-t tr,.nv-t td,.nv-t th{display:block;min-width:0;width:100%}.nv-t thead{display:none}.nv-t tr{padding:14px 0;border-bottom:1px solid #D9E6E6}.nv-t th,.nv-t td{border:0!important;padding:4px 0!important}.nv-t th[scope]{font-size:17px}.nv-t td{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}.nv-t td::before{content:attr(data-l);font-weight:500;color:var(--muted);text-align:left}.nv-t td:empty{display:none}.nv-t td small{margin-left:8px;display:inline}.nv-t tfoot tr{border-top:2px solid var(--ink)}
+    #mb [aria-current]{background:#C9F1EB!important;color:var(--ink)!important}.fnt{margin:14px 0;padding:16px 20px}}
+  @media (prefers-reduced-motion:no-preference){.nv-b i,.nv-col i{transition:width .5s,height .25s}}`;
+  document.body.appendChild(st);
 })();
 
 
@@ -4594,26 +4879,26 @@ function anima() {
 window.go = go;
 </script>
 <style>
-#gate{position:fixed;inset:0;z-index:100;background:var(--ground,#F4F2ED);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+#gate{position:fixed;inset:0;z-index:100;background:var(--ground,#F5F9F9);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 #gate[hidden]{display:none}
-#gate .gbox{width:min(400px,100%);background:#fff;border:1px solid var(--line,#E4E0D6);border-radius:18px;padding:30px 26px;box-shadow:0 10px 30px rgba(44,60,65,.08)}
+#gate .gbox{width:min(400px,100%);background:#fff;border:1px solid var(--line,#D9E6E6);border-radius:18px;padding:30px 26px;box-shadow:0 10px 30px rgba(44,60,65,.08)}
 #gate .glogo svg{width:150px;height:auto;display:block;margin:0 auto 6px}
-#gate h1{font-size:20px;text-align:center;margin:10px 0 4px;color:var(--ink,#2C3C41)}
-#gate p.gsub{text-align:center;color:var(--muted,#5E6E72);font-size:14px;margin:0 0 20px}
-#gate label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink,#2C3C41);margin-bottom:12px}
-#gate input{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line,#E4E0D6);border-radius:10px;font-weight:400}
-#gate button.gok{width:100%;min-height:46px;border:0;border-radius:11px;background:var(--ink,#2C3C41);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:6px}
-#gate button.glink{background:none;border:0;color:var(--muted,#5E6E72);text-decoration:underline;font:inherit;font-size:13.5px;cursor:pointer;margin-top:14px;display:block;margin-left:auto;margin-right:auto}
+#gate h1{font-size:20px;text-align:center;margin:10px 0 4px;color:var(--ink,#12363B)}
+#gate p.gsub{text-align:center;color:var(--muted,#475F66);font-size:14px;margin:0 0 20px}
+#gate label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink,#12363B);margin-bottom:12px}
+#gate input{font:inherit;font-size:16px;padding:12px;border:1px solid var(--line,#D9E6E6);border-radius:10px;font-weight:400}
+#gate button.gok{width:100%;min-height:46px;border:0;border-radius:11px;background:var(--ink,#12363B);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;margin-top:6px}
+#gate button.glink{background:none;border:0;color:var(--muted,#475F66);text-decoration:underline;font:inherit;font-size:13.5px;cursor:pointer;margin-top:14px;display:block;margin-left:auto;margin-right:auto}
 #gate .gmsg{min-height:20px;font-size:13.5px;margin-top:12px;text-align:center}
-#gate .gmsg.err{color:#9A4430}#gate .gmsg.ok{color:#2F6449}
-#gate .gload{text-align:center;color:var(--muted,#5E6E72);font-size:14px}
-#drw-att input:not([type=checkbox]),#drw-att select{font:inherit;font-size:15px;min-height:44px;padding:9px 12px;border:1px solid var(--line,#E4E0D6);border-radius:10px;background:#fff;color:var(--ink,#2C3C41);width:100%;box-sizing:border-box}
+#gate .gmsg.err{color:#5B3FA6}#gate .gmsg.ok{color:#0F665C}
+#gate .gload{text-align:center;color:var(--muted,#475F66);font-size:14px}
+#drw-att input:not([type=checkbox]),#drw-att select{font:inherit;font-size:15px;min-height:44px;padding:9px 12px;border:1px solid var(--line,#D9E6E6);border-radius:10px;background:#fff;color:var(--ink,#12363B);width:100%;box-sizing:border-box}
 #drw-att input[type=checkbox]{width:20px;height:20px}
 .yt-esci{margin-top:12px;background:none;border:1px solid rgba(255,255,255,.25);color:#C9D4D6;border-radius:9px;padding:7px 12px;font:inherit;font-size:12.5px;cursor:pointer}
 </style>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="g-tit">
   <div class="gbox">
-    <div class="glogo"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yoga Tribe" width="150" height="85" viewBox="0 0 198.212 112.941"><g transform="translate(12.441 0.162)"><path d="M82.879,86.612l-.348-7.31L70,66.771,95.41,25.7l26.106,40.376L98.544,88V44.668l-5.4,2.087V69.382l-9.745-8.7L80.27,66.248,92.453,78.083v35.506l6.265-6.265v-10.1l30.805-30.805L97.674,15.778,107.593.81h-7.136L95.41,7.946,90.886.81H83.75l9.571,15.142L62.17,67.641Z" transform="translate(-62.17 -0.81)" fill="#2C3C41"/><path d="M256.11,270.945V279.3l8.355-8.353-3.134-4.875Z" transform="translate(-217.3 -212.989)" fill="#2C3C41"/></g><g transform="translate(82.584 28.62)"><g><path d="M434.514,150.14l-8.389,14.272v10.094h-5.047v-10.06L412.69,150.14h5.673l5.221,9.815,5.255-9.815h5.673Z" transform="translate(-412.69 -148.715)" fill="#2C3C41"/><path d="M546.563,155.28a12.052,12.052,0,0,1,6.806-6.648,14.6,14.6,0,0,1,10.216,0,12.315,12.315,0,0,1,4.09,2.627,11.832,11.832,0,0,1,2.716,4.02,14.069,14.069,0,0,1,0,10.2,12.394,12.394,0,0,1-2.679,4.09,12.06,12.06,0,0,1-4.072,2.7,14.444,14.444,0,0,1-10.338,0,12.255,12.255,0,0,1-4.09-2.7,12.03,12.03,0,0,1-2.679-4.09,13.609,13.609,0,0,1-.941-5.1,13.08,13.08,0,0,1,.975-5.1Zm5.255,9.241a7.755,7.755,0,0,0,10.616,2.854,7.262,7.262,0,0,0,2.664-2.854,8.724,8.724,0,0,0,.956-4.142,8.862,8.862,0,0,0-.94-4.142,7.134,7.134,0,0,0-2.645-2.854,7.51,7.51,0,0,0-4-1.045,7.26,7.26,0,0,0-6.648,3.9,9.29,9.29,0,0,0,0,8.285Z" transform="translate(-518.995 -146.771)" fill="#2C3C41"/><path d="M725.965,159.535h12.009a15.965,15.965,0,0,1-.644,5.257A12.324,12.324,0,0,1,735,169.16a11.087,11.087,0,0,1-3.916,2.976,12.56,12.56,0,0,1-5.325,1.079,14.067,14.067,0,0,1-5.2-.941,12.432,12.432,0,0,1-4.142-2.645,11.7,11.7,0,0,1-2.716-4.072,13.7,13.7,0,0,1-.956-5.187,13.133,13.133,0,0,1,.993-5.169,11.644,11.644,0,0,1,2.768-4.02,12.424,12.424,0,0,1,4.176-2.575,14.667,14.667,0,0,1,5.221-.9,13.649,13.649,0,0,1,4.506.7,11.9,11.9,0,0,1,3.55,1.933,12.484,12.484,0,0,1,2.663,2.942l-4.246,2.471a7.136,7.136,0,0,0-2.523-2.593,7.416,7.416,0,0,0-3.95-.993,8.169,8.169,0,0,0-4,.993,7.328,7.328,0,0,0-2.872,2.838,8.642,8.642,0,0,0-1.063,4.386,8.908,8.908,0,0,0,1.045,4.4,7.519,7.519,0,0,0,2.838,2.942,7.9,7.9,0,0,0,4.056,1.045,8.359,8.359,0,0,0,2.68-.4,6.118,6.118,0,0,0,2.037-1.131,7.369,7.369,0,0,0,1.445-1.671,7.769,7.769,0,0,0,.9-2.053h-7v-3.968Z" transform="translate(-652.697 -146.763)" fill="#2C3C41"/><path d="M875.713,160.736l.1,1.115-3.2,6.962H867.01l12.357-25.792,12.357,25.792h-5.639l-3.132-6.754.07-1.253-3.654-8.459-3.654,8.389Z" transform="translate(-776.096 -143.02)" fill="#2C3C41"/></g><g transform="translate(13.355 36.372)"><rect width="12.229" height="3.12" transform="translate(74.986 0)" fill="#2C3C41"/><g><path d="M479.43,324.78h14.034v3.314h-5.207v16.179h-3.648V328.094H479.43Z" transform="translate(-479.43 -324.78)" fill="#2C3C41"/><path d="M585.74,324.78v19.493h-3.62V324.78Zm-1.421,0h4.066a8.8,8.8,0,0,1,3.828.766,5.791,5.791,0,0,1,2.465,2.131,6.479,6.479,0,0,1,0,6.46,5.641,5.641,0,0,1-2.465,2.145,8.929,8.929,0,0,1-3.828.752h-4.066v-2.924h3.87a4.556,4.556,0,0,0,1.907-.362,2.908,2.908,0,0,0,1.253-1.059,3.289,3.289,0,0,0,0-3.356,3.051,3.051,0,0,0-1.253-1.059,4.428,4.428,0,0,0-1.907-.376h-3.87Zm5.9,10.3,6.488,9.189h-4.344l-6.015-9.189h3.87Z" transform="translate(-561.571 -324.78)" fill="#2C3C41"/><path d="M691.136,324.78v19.493H687.46V324.78Z" transform="translate(-645.831 -324.78)" fill="#2C3C41"/><path d="M750.879,332.584h3.146a3.941,3.941,0,0,0,1.531-.278,2.222,2.222,0,0,0,1.421-2.143,2.139,2.139,0,0,0-.807-1.811,3.46,3.46,0,0,0-2.145-.612h-2.283v13.59h2.645a5.245,5.245,0,0,0,1.893-.32,2.818,2.818,0,0,0,1.323-1,3.3,3.3,0,0,0,.208-3.05,2.5,2.5,0,0,0-.78-.918,3.59,3.59,0,0,0-1.169-.542,5.676,5.676,0,0,0-1.477-.18h-3.508v-1.977h3.786a11.594,11.594,0,0,1,2.7.306,7.2,7.2,0,0,1,2.283.961,4.873,4.873,0,0,1,1.587,1.671,4.748,4.748,0,0,1,.584,2.409,5.214,5.214,0,0,1-.9,3.174,5.371,5.371,0,0,1-2.505,1.825,10.654,10.654,0,0,1-3.746.6H748.12V324.79H754.3a9.366,9.366,0,0,1,3.328.542,4.938,4.938,0,0,1,2.255,1.629,4.452,4.452,0,0,1,.822,2.758,3.847,3.847,0,0,1-.822,2.477,5.132,5.132,0,0,1-2.255,1.573,9.366,9.366,0,0,1-3.328.542h-3.426v-1.727Z" transform="translate(-694.352 -324.788)" fill="#2C3C41"/><rect width="11.534" height="3.064" transform="translate(74.986 7.574)" fill="#2C3C41"/><rect width="12.229" height="3.12" transform="translate(74.986 16.373)" fill="#2C3C41"/></g></g></g><path d="M29.546,14.772A14.773,14.773,0,1,1,14.772,0,14.772,14.772,0,0,1,29.546,14.772ZM14.772,5.6a9.175,9.175,0,1,0,9.175,9.175A9.176,9.176,0,0,0,14.772,5.6Z" fill="#2C3C41"/></svg></div>
+    <div class="glogo"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yoga Tribe" width="150" height="85" viewBox="0 0 198.212 112.941"><g transform="translate(12.441 0.162)"><path d="M82.879,86.612l-.348-7.31L70,66.771,95.41,25.7l26.106,40.376L98.544,88V44.668l-5.4,2.087V69.382l-9.745-8.7L80.27,66.248,92.453,78.083v35.506l6.265-6.265v-10.1l30.805-30.805L97.674,15.778,107.593.81h-7.136L95.41,7.946,90.886.81H83.75l9.571,15.142L62.17,67.641Z" transform="translate(-62.17 -0.81)" fill="#12363B"/><path d="M256.11,270.945V279.3l8.355-8.353-3.134-4.875Z" transform="translate(-217.3 -212.989)" fill="#12363B"/></g><g transform="translate(82.584 28.62)"><g><path d="M434.514,150.14l-8.389,14.272v10.094h-5.047v-10.06L412.69,150.14h5.673l5.221,9.815,5.255-9.815h5.673Z" transform="translate(-412.69 -148.715)" fill="#12363B"/><path d="M546.563,155.28a12.052,12.052,0,0,1,6.806-6.648,14.6,14.6,0,0,1,10.216,0,12.315,12.315,0,0,1,4.09,2.627,11.832,11.832,0,0,1,2.716,4.02,14.069,14.069,0,0,1,0,10.2,12.394,12.394,0,0,1-2.679,4.09,12.06,12.06,0,0,1-4.072,2.7,14.444,14.444,0,0,1-10.338,0,12.255,12.255,0,0,1-4.09-2.7,12.03,12.03,0,0,1-2.679-4.09,13.609,13.609,0,0,1-.941-5.1,13.08,13.08,0,0,1,.975-5.1Zm5.255,9.241a7.755,7.755,0,0,0,10.616,2.854,7.262,7.262,0,0,0,2.664-2.854,8.724,8.724,0,0,0,.956-4.142,8.862,8.862,0,0,0-.94-4.142,7.134,7.134,0,0,0-2.645-2.854,7.51,7.51,0,0,0-4-1.045,7.26,7.26,0,0,0-6.648,3.9,9.29,9.29,0,0,0,0,8.285Z" transform="translate(-518.995 -146.771)" fill="#12363B"/><path d="M725.965,159.535h12.009a15.965,15.965,0,0,1-.644,5.257A12.324,12.324,0,0,1,735,169.16a11.087,11.087,0,0,1-3.916,2.976,12.56,12.56,0,0,1-5.325,1.079,14.067,14.067,0,0,1-5.2-.941,12.432,12.432,0,0,1-4.142-2.645,11.7,11.7,0,0,1-2.716-4.072,13.7,13.7,0,0,1-.956-5.187,13.133,13.133,0,0,1,.993-5.169,11.644,11.644,0,0,1,2.768-4.02,12.424,12.424,0,0,1,4.176-2.575,14.667,14.667,0,0,1,5.221-.9,13.649,13.649,0,0,1,4.506.7,11.9,11.9,0,0,1,3.55,1.933,12.484,12.484,0,0,1,2.663,2.942l-4.246,2.471a7.136,7.136,0,0,0-2.523-2.593,7.416,7.416,0,0,0-3.95-.993,8.169,8.169,0,0,0-4,.993,7.328,7.328,0,0,0-2.872,2.838,8.642,8.642,0,0,0-1.063,4.386,8.908,8.908,0,0,0,1.045,4.4,7.519,7.519,0,0,0,2.838,2.942,7.9,7.9,0,0,0,4.056,1.045,8.359,8.359,0,0,0,2.68-.4,6.118,6.118,0,0,0,2.037-1.131,7.369,7.369,0,0,0,1.445-1.671,7.769,7.769,0,0,0,.9-2.053h-7v-3.968Z" transform="translate(-652.697 -146.763)" fill="#12363B"/><path d="M875.713,160.736l.1,1.115-3.2,6.962H867.01l12.357-25.792,12.357,25.792h-5.639l-3.132-6.754.07-1.253-3.654-8.459-3.654,8.389Z" transform="translate(-776.096 -143.02)" fill="#12363B"/></g><g transform="translate(13.355 36.372)"><rect width="12.229" height="3.12" transform="translate(74.986 0)" fill="#12363B"/><g><path d="M479.43,324.78h14.034v3.314h-5.207v16.179h-3.648V328.094H479.43Z" transform="translate(-479.43 -324.78)" fill="#12363B"/><path d="M585.74,324.78v19.493h-3.62V324.78Zm-1.421,0h4.066a8.8,8.8,0,0,1,3.828.766,5.791,5.791,0,0,1,2.465,2.131,6.479,6.479,0,0,1,0,6.46,5.641,5.641,0,0,1-2.465,2.145,8.929,8.929,0,0,1-3.828.752h-4.066v-2.924h3.87a4.556,4.556,0,0,0,1.907-.362,2.908,2.908,0,0,0,1.253-1.059,3.289,3.289,0,0,0,0-3.356,3.051,3.051,0,0,0-1.253-1.059,4.428,4.428,0,0,0-1.907-.376h-3.87Zm5.9,10.3,6.488,9.189h-4.344l-6.015-9.189h3.87Z" transform="translate(-561.571 -324.78)" fill="#12363B"/><path d="M691.136,324.78v19.493H687.46V324.78Z" transform="translate(-645.831 -324.78)" fill="#12363B"/><path d="M750.879,332.584h3.146a3.941,3.941,0,0,0,1.531-.278,2.222,2.222,0,0,0,1.421-2.143,2.139,2.139,0,0,0-.807-1.811,3.46,3.46,0,0,0-2.145-.612h-2.283v13.59h2.645a5.245,5.245,0,0,0,1.893-.32,2.818,2.818,0,0,0,1.323-1,3.3,3.3,0,0,0,.208-3.05,2.5,2.5,0,0,0-.78-.918,3.59,3.59,0,0,0-1.169-.542,5.676,5.676,0,0,0-1.477-.18h-3.508v-1.977h3.786a11.594,11.594,0,0,1,2.7.306,7.2,7.2,0,0,1,2.283.961,4.873,4.873,0,0,1,1.587,1.671,4.748,4.748,0,0,1,.584,2.409,5.214,5.214,0,0,1-.9,3.174,5.371,5.371,0,0,1-2.505,1.825,10.654,10.654,0,0,1-3.746.6H748.12V324.79H754.3a9.366,9.366,0,0,1,3.328.542,4.938,4.938,0,0,1,2.255,1.629,4.452,4.452,0,0,1,.822,2.758,3.847,3.847,0,0,1-.822,2.477,5.132,5.132,0,0,1-2.255,1.573,9.366,9.366,0,0,1-3.328.542h-3.426v-1.727Z" transform="translate(-694.352 -324.788)" fill="#12363B"/><rect width="11.534" height="3.064" transform="translate(74.986 7.574)" fill="#12363B"/><rect width="12.229" height="3.12" transform="translate(74.986 16.373)" fill="#12363B"/></g></g></g><path d="M29.546,14.772A14.773,14.773,0,1,1,14.772,0,14.772,14.772,0,0,1,29.546,14.772ZM14.772,5.6a9.175,9.175,0,1,0,9.175,9.175A9.176,9.176,0,0,0,14.772,5.6Z" fill="#12363B"/></svg></div>
     <h1 id="g-tit">Controllo di gestione</h1>
     <p class="gsub" id="g-sub">Apri il cruscotto dal tuo link privato.</p>
     <div id="g-body"><div class="gload">Un attimo…</div></div>
@@ -4628,7 +4913,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T10:14:28";
+  window.YT_BUILD = "2026-12-31T10:31:01";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
