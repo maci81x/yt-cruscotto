@@ -4444,20 +4444,22 @@ function obiettiviHTML() {
     return `<button type="button" class="obi-c" data-go="${o.go}"><span class="obi-t">${o.t}</span><span class="obi-v num">${o.v}<small>${o.ob ? o.ob + " " : "su "}${o.obj}</small></span><span class="obi-b" aria-hidden="true"><i class="b-${c}" style="width:${w}%"></i></span><span class="obi-n">${o.n}</span></button>`; }).join("")}</section>`;
 }
 /* due stagioni a confronto, settimana per settimana: linea piena questa, linea chiara l'anno scorso */
-function linee(ora, prima, f, et) {
-  const n = Math.max(ora.length, prima.length), W = 560, H = 190, l = 46, r = 14, t = 12, b = 24, mx0 = Math.max(1, ...ora, ...prima), p = Math.pow(10, Math.floor(Math.log10(mx0))), pas = [.1, .2, .5, 1, 2, 5, 10].map(k => k * p).find(k => mx0 / k <= 5.2) || p, mx = Math.ceil(mx0 / pas) * pas;
+function linee(ora, prima, f, et, W = 560, H = 190) {
+  const n = Math.max(ora.length, prima.length), l = 46, r = 14, t = 12, b = 24, mx0 = Math.max(1, ...ora, ...prima), p = Math.pow(10, Math.floor(Math.log10(mx0))), pas = [.1, .2, .5, 1, 2, 5, 10].map(k => k * p).find(k => mx0 / k <= 5.2) || p, mx = Math.ceil(mx0 / pas) * pas;
   const x = i => l + (W - l - r) * i / Math.max(1, n - 1), y = v => t + (H - t - b) * (1 - v / mx), pt = a => a.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(""), tk = []; for (let v = 0; v <= mx + .01; v += pas) tk.push(v);
   const mesi = et.map((e, i) => [e, i]).filter(([e, i]) => i === 0 || e.m !== et[i - 1].m), k = ora.length - 1;
   return `<svg viewBox="0 0 ${W} ${H}" class="lin" role="img" aria-label="Ultimo valore ${f(ora[k])}, un anno prima ${prima[k] === undefined ? "non disponibile" : f(prima[k])}">${tk.map(v => `<line x1="${l}" x2="${W - r}" y1="${y(v)}" y2="${y(v)}" class="gr${v ? "" : " b0"}"/><text x="${l - 8}" y="${y(v) + 4}" text-anchor="end">${v >= 1000 ? (v / 1000).toLocaleString("it-IT") + "k" : fmt(v)}</text>`).join("")}${mesi.filter(([, i]) => i < n - 1).map(([e, i]) => `<text x="${x(i)}" y="${H - 6}">${MESI_L[e.m].slice(0, 3)}</text>`).join("")}<path d="${pt(prima)}" class="lp"/><path d="${pt(ora)}" class="lo"/><circle cx="${x(k)}" cy="${y(ora[k])}" r="4.5" class="po"/>${et.map((e, i) => `<rect x="${x(i) - (W - l - r) / n / 2}" y="0" width="${(W - l - r) / n}" height="${H}" fill="transparent"><title>Settimana del ${dIt(e.d)}: ${ora[i] === undefined ? "non ancora arrivata" : f(ora[i])}. Un anno prima: ${prima[i] === undefined ? "nessun dato" : f(prima[i])}</title></rect>`).join("")}</svg>`;
 }
+/* il grafico si ridisegna sulla larghezza vera: le scritte restano sempre della stessa misura */
+const LIN = [], lineeBox = (...a) => { LIN.push(a); return `<div class="lin-w" data-lin="${LIN.length - 1}">${linee(...a)}</div>`; };
 function graficiOggi() {
   const l0 = anLun(SN.slice(0, 4) + "-09-01"), lp = anAdd(l0, -364), fine = anLun(D.generato), N = Math.min(44, Math.round(agDiff(fine, l0) / 7)), et = Array.from({ length: 40 }, (_, i) => { const d = anAdd(l0, 7 * i); return { d, m: +anAdd(d, 3).slice(5, 7) - 1 }; });
   if (N < 2) return ""; const ps = D.andamento.persone_sett || {}, sala = i => ps[anAdd(l0, 7 * i)] || 0, salaP = i => ps[anAdd(lp, 7 * i)] || 0, um = D.movimenti.reduce((a, m) => !m[5] && m[0] > a ? m[0] : a, "");
   const cum = (da, sin, k) => { const o = Array(k).fill(0); D.movimenti.forEach(m => { if (m[0] < da || m[0] > sin || /finanziamento soci/i.test(m[3])) return; const i = Math.floor(agDiff(m[0], anLun(da)) / 7); if (i >= 0 && i < k) o[i] += m[1]; }); let t = 0; return o.map(v => t += v); };
   const NE = Math.min(40, Math.floor(agDiff(um, l0) / 7) + 1), eO = cum(SN.slice(0, 4) + "-09-01", um, NE), eP = cum(PREV.slice(0, 4) + "-09-01", anAdd(lp, 7 * 40 - 1), 40);
   const sO = Array.from({ length: N }, (_, i) => sala(i)), sP = Array.from({ length: 40 }, (_, i) => salaP(i)), med = a => a.reduce((t, v) => t + v, 0) / Math.max(1, a.length), mO = med(sO), mP = med(sP.slice(0, N)), dE = eO[NE - 1] - (eP[NE - 1] || 0), leg = `<div class="legend"><span><i class="sw" style="background:var(--petrol-dk)"></i>${SN}</span><span><i class="sw" style="background:var(--taupe)"></i>${PREV}</span></div>`;
-  return `<section class="sec row" aria-label="Le due stagioni a confronto"><div class="card pad gra"><h2>${dE >= 0 ? "Le entrate sono avanti" : "Le entrate sono indietro"} di ${eur(Math.abs(dE))}</h2><p class="sub">Somma dall'inizio di settembre, contro la stessa settimana dell'anno scorso.</p>${linee(eO, eP, eur, et)}${leg}</div>
-    <div class="card pad gra"><h2>In sala ${Math.abs(mO - mP) < .5 ? "come" : mO > mP ? "più persone del" : "meno persone del"}l'anno scorso</h2><p class="sub">Persone diverse ogni settimana: in media ${fmt(mO)}, erano ${fmt(mP)}.</p>${linee(sO, sP, v => fmt(v) + " persone", et)}${leg}</div></section>`;
+  return `<section class="sec row" aria-label="Le due stagioni a confronto"><div class="card pad gra"><h2>${dE >= 0 ? "Le entrate sono avanti" : "Le entrate sono indietro"} di ${eur(Math.abs(dE))}</h2><p class="sub">Somma dall'inizio di settembre, contro la stessa settimana dell'anno scorso.</p>${lineeBox(eO, eP, eur, et)}${leg}</div>
+    <div class="card pad gra"><h2>In sala ${Math.abs(mO - mP) < .5 ? "come" : mO > mP ? "più persone del" : "meno persone del"}l'anno scorso</h2><p class="sub">Persone diverse ogni settimana: in media ${fmt(mO)}, erano ${fmt(mP)}.</p>${lineeBox(sO, sP, v => fmt(v) + " persone", et)}${leg}</div></section>`;
 }
 /* ============================================================ MENU: gruppi chiari sul computer, barra in basso sul telefono */
 const MENU_ORD = ["oggi", "incassi", "cassa", "pagamenti", "doposcuola", "settimana", "persone", "percorsi", "attivita", "andamento", "soldi", "prezzi", "compensi", "social", "strategia", "aggiorna", "impostazioni", "segnalazioni"];
@@ -5241,6 +5243,62 @@ if ((location.hash || "").slice(1) === "guida") VIEW = "guida";
   .gu-b{min-height:44px;background:#fff!important;border:1.5px solid #8FAEAD!important}@media (max-width:760px){.gu-g{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.gu-g .nv-p{flex:none}}`; document.body.appendChild(st); })();
 
 
+/* ============================================================ MISURE: una scala sola per telefono, tablet, portatile e schermo grande
+   Sta per ultimo: qui si decidono grandezza delle scritte, spazi e larghezza della pagina */
+function msGrafici() {
+  document.querySelectorAll("#main .lin-w").forEach(b => { const w = Math.round(b.clientWidth), a = LIN[+b.dataset.lin]; if (!a || w < 120 || +b.dataset.w === w) return; b.dataset.w = w; b.innerHTML = linee(...a, w, w < 420 ? 170 : 200); });
+  /* gli altri grafici: scritte mai sotto 11 px (se serve si scorre di lato) e mai ingigantite */
+  document.querySelectorAll("#main svg[viewBox]:not(.lin)").forEach(s => {
+    if (s.dataset.ms || s.closest("button,summary,.nav") || !s.querySelector("text")) return; const W = s.viewBox.baseVal.width; if (W < 150) return;
+    const f = Math.min(...[...s.querySelectorAll("text")].map(t => parseFloat(getComputedStyle(t).fontSize)).filter(Boolean)), k = Math.max(1, 11 / f);
+    s.dataset.ms = 1; s.style.minWidth = Math.round(W * k) + "px"; s.style.maxWidth = Math.round(W * Math.max(k, 1.12)) + "px"; const p = s.parentElement; if (!/auto|scroll/.test(getComputedStyle(p).overflowX)) p.style.overflowX = "auto"; const pp = s.closest("[style*=overflow-x]") || p; if (pp.scrollWidth > pp.clientWidth + 1) pp.tabIndex = 0;
+  });
+}
+let msT = 0; const msDopo = () => { if (!msT) msT = setTimeout(() => { msT = 0; msGrafici(); }, 30); };
+new MutationObserver(msDopo).observe($("main"), { childList: true, subtree: true }); addEventListener("resize", msDopo); msDopo();
+(function () { const st = document.createElement("style"); st.textContent = `
+  :root{--pag:1280px;--lat:226px}
+  body{font-size:14px}.main:not(.btn){padding-block:20px 48px}
+  .tbox th{font-size:12px}
+  h1.t,.nv-h h1{font-size:26px;line-height:1.2;margin-top:0}h2.s,.nv-c h2{font-size:19px;line-height:1.25}.lead,.nv-h p{font-size:14px;margin-top:3px}
+  .rv-bar{margin:0 0 18px;gap:8px}#rv-q{min-height:40px;font-size:14px;padding-block:7px}.gu-b,.nv-o,.nv-xl,.nv-w,.nv-w:hover{min-height:40px;font-size:13.5px;padding-inline:16px}.rv-dh{font-size:13px;min-height:32px}.rv-db:has(.rv-dh[aria-expanded=false]){padding:3px 12px}
+  .nv-h,.page-head{margin-bottom:16px;gap:12px}
+  .btn{font-size:13.5px}.nv-big,.nv-poi{min-height:44px;font-size:15px;padding-inline:24px}
+  .nv-c{border-radius:20px;padding:18px 22px;margin-bottom:14px}.nv-r{margin-bottom:12px}.nv-2{column-gap:14px}
+  .nv-e{border-radius:22px;padding:16px 24px;margin-bottom:14px;gap:10px 22px}.nv-n{font-size:68px;line-height:1}.nv-e h2{font-size:23px}.nv-et p{font-size:14px;margin-top:3px}
+  .nv-s{border-radius:22px;padding:16px 24px;margin-bottom:14px;gap:14px 24px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.nv-s div>strong{font-size:24px}.nv-s small{font-size:12.5px}.nv-w{margin-top:6px}
+  .nv-sala{gap:14px 8px;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}.nv-mat{grid-template-columns:repeat(4,14px);gap:4px}.nv-mat i{height:22px;border-radius:4px}.nv-cl strong{margin-top:8px;font-size:13px}.nv-cl small{font-size:12.5px}
+  .nv-c .todo summary{grid-template-columns:38px minmax(0,1fr);padding-block:9px}.nv-c .todo-n{font-size:21px}.nv-c .todo-c{padding-left:50px}.nv-m{padding:7px 0}.nv-b{height:7px;margin:5px 0 3px}.nv-m small{font-size:12.5px}
+  .nv-v{border-radius:20px;padding:20px 24px;margin-bottom:14px}.nv-vt{font-size:31px}.nv-v>p{font-size:14.5px;margin:6px 0 10px}.nv-v dl div,.nv-s2 dl div{padding:5px 0}.nv-s2{border-radius:18px;padding:18px 22px}.nv-pz{font-size:40px}.nv-qi{font-size:24px!important;padding-block:6px}.nv-q{font-size:20px}.nv-l{padding:6px 0}
+  .nv-p{min-height:40px;font-size:13.5px;padding-inline:15px}.seg{min-height:38px;font-size:13.5px}.nv-t,.nv-t th,.nv-t td{font-size:13.5px}.nv-t th,.nv-t td{padding:6px 8px}.nv-t small,.nv-t thead th{font-size:12px}.nv-st button{width:34px;height:34px;font-size:17px}.nv-ms{padding:10px 4px;border-radius:14px}
+  .kpi .v{font-size:23px;margin-top:4px}.kpi .l{font-size:12.5px}.card,.todo-l,.inc-l,.obi,.agg-c,.tbox{border-radius:18px}.gra h2{font-size:15.5px}.obi-v{font-size:21px}.cs-v{font-size:30px}
+  .fnt{padding:11px 18px;margin:14px 0;border-radius:18px}.sec{margin-top:20px}
+  .gr-t{font-size:16px}.ct-c{padding:14px 18px}.ct-c strong{font-size:20px}
+  .gu-c input{min-height:46px;font-size:15px;padding-inline:18px}.gu-g{margin:12px 0 16px}.gu-v summary{font-size:14.5px;min-height:44px;padding:5px 0}.gu-v li{padding-left:34px;min-height:24px}.gu-v li::before{width:24px;height:24px;font-size:12.5px;top:-1px}.gu-v>div{padding-bottom:16px}.gu-v p{border-radius:12px;padding:9px 14px}
+  .lin text{font-size:11.5px}.lo{stroke-width:2.5}.lin-w{min-width:0}
+  @media (min-width:761px){
+    .side{flex:0 0 var(--lat);min-width:0;max-width:none;padding:18px 10px 14px!important}.main:not(.btn){flex:1 1 0;padding-inline:max(24px,calc((100vw - var(--lat) - var(--pag))/2))}
+    .nav{min-height:34px!important;font-size:13.5px!important;padding:5px 11px;gap:9px}.nv-alt .nav{min-height:32px!important;font-size:13px!important}.nv-alt>summary{min-height:36px;padding:8px 12px;font-size:13px}.brand-logo svg{width:104px!important}
+  }
+  @media (min-width:761px) and (max-width:1000px){.nv-et{flex:1 1 200px}.nv-sala{grid-template-columns:repeat(4,1fr)}.funnel{grid-template-columns:1fr 1fr}:root{--lat:186px}.main:not(.btn){padding-inline:18px}.nav{font-size:13px!important}}
+  @media (min-width:1800px){:root{--pag:1440px;--lat:232px}body{font-size:14.5px}}
+  .tbox td.num{white-space:nowrap}#main .grid>*{min-width:0}.nv-s3{align-items:start}
+  @media (min-width:1001px){.nv-h{flex-wrap:nowrap}.nv-h>:first-child{min-width:0}.nv-hb{flex:none}}
+  @media (pointer:coarse){.nav{min-height:44px!important}.nv-alt .nav{min-height:44px!important}#rv-q,.gu-b,.nv-o,.nv-xl,.nv-w,.nv-p,.seg,.btn,.nv-st button{min-height:44px}.nv-st button{width:44px}input,select,textarea,#rv-q,.gu-c input{font-size:16px!important}.nv-qi{font-size:24px!important}}
+  @media (max-width:760px){
+    .side{padding:10px 14px}.brand-logo svg{width:78px}.main:not(.btn){padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px))}
+    h1.t,.nv-h h1{font-size:22px}h2.s,.nv-c h2{font-size:18px}
+    .rv-bar{margin-bottom:14px}.rv-box{flex:1 1 0;min-width:0}.gu-b{flex:none;padding-inline:14px}#rv-dom:not(:empty){flex:1 1 100%;min-width:0}.rv-db{max-width:100%;box-sizing:border-box}.rv-dh{max-width:100%}
+    .nv-h{flex-wrap:nowrap;align-items:flex-start;margin-bottom:12px}.nv-h>:first-child{min-width:0;flex:1}.nv-hb{flex:none}
+    .nv-e{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;padding:16px 18px;min-height:0;border-radius:20px;align-items:center}.nv-n{font-size:52px}.nv-e h2{font-size:19px}.nv-et p{font-size:13.5px}.nv-eb{grid-column:1/-1;margin:2px 0 0}.nv-eb .btn{font-size:14.5px}
+    .nv-s{grid-template-columns:1fr 1fr;padding:14px 18px;gap:14px 16px;border-radius:20px;margin-bottom:12px}.nv-s div>strong{font-size:21px}.nv-s3{grid-template-columns:1fr}
+    .nv-c{padding:15px 16px;border-radius:18px;margin-bottom:12px}.nv-v{padding:18px;margin-bottom:12px}.nv-e{margin-bottom:12px}.nv-vt{font-size:26px}.nv-pz{font-size:34px}.nv-sala{grid-template-columns:repeat(4,1fr);gap:14px 4px}.nv-mat{grid-template-columns:repeat(4,13px)}
+    .nv-c .todo>.btn{margin:0 0 10px 50px}.kpi .v{font-size:20px}.nv-t th[scope]{font-size:15px}
+  }
+  @media (max-width:380px){#main .card .grid,#main .grid[style*=minmax],#main .g3{grid-template-columns:1fr!important}.nv-s{padding-inline:14px}.nv-s div>strong{font-size:19px}.rv-dh .t-mut{display:none}}
+  @media print{.side,#mb,.rv-bar{display:none!important}}`; document.body.appendChild(st); })();
+
+
 /* ============================================================ avvio */
 render();
 boot();
@@ -5350,7 +5408,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T12:21:34";
+  window.YT_BUILD = "2026-12-31T14:45:58";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
