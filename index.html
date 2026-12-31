@@ -260,6 +260,8 @@ tr.urg td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 const D = window.__YT__;
 /* riga «Corso Yoga» del registro letta per errore come un bambino il 31/12/2026: via anche dai dati già salvati */
 if (D.dop && D.dop.iscrizioni) D.dop.iscrizioni = D.dop.iscrizioni.filter(i => i.nome !== "Corso Y.");
+/* sblocchi di somme su PayPal letti come entrate: via anche dai dati già salvati */
+if (D.movimenti) D.movimenti = D.movimenti.filter(m => m[4] !== "Reversal");
 const SN = D.stagione_corrente;
 const TODAY = new Date(D.generato + "T12:00:00");
 const GG = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato", "Domenica"];
@@ -3744,6 +3746,8 @@ function agSibIncl(x) {
   if (x.Nascosta === "YES" || agSibCassa(x)) return false;
   const cp = String(x.Controparte || "").toUpperCase(), ds = String(x.Descrizione || "").trim(), conto = x["Nome conto"] || x.Istituto || "";
   if (x.Istituto === "BPER" && cp.includes("PAYPAL") && (+x.Addebiti || ds === "Transfer")) return false;
+  /* righe tecniche di PayPal: lo sblocco di una somma bloccata non è denaro che entra */
+  if (conto.startsWith("Paypal") && !x.Controparte && ds === "Reversal") return false;
   if (conto.startsWith("Paypal") && !x.Controparte && (x.Descrizione === "Deposit" || x.Descrizione === "Withdrawal")) return false;
   return true;
 }
@@ -3756,6 +3760,8 @@ function agSibill(N, P0, R, oggi) {
   if (M.length < prec.length * .97) throw agErr(`Il file di Sibill ha solo ${fmt(M.length)} movimenti, nel cruscotto sono ${fmt(prec.length)}. In Sibill togli tutti i filtri e riscaricalo.`);
   N.movimenti = M;
   N.cassa_sibill = R.filter(x => agSibCassa(x) && x.Nascosta !== "YES" && +x.Accrediti > 0).map(x => { const m = agMov(x); return { d: m[0], importo: m[1], nome: m[4], totale: !N.persone.some(p => agNorm(p.nome) === agNorm(m[4])) }; });
+  const mano = x => /^(cassa|stripe)/i.test(String(x["Nome conto"] || ""));
+  N.banca_corr = { via: R.filter(x => agSibIncl(x) && mano(x) && +x.Accrediti > 0).map(x => { const m = agMov(x); return [m[0], m[1], m[4]]; }), piu: R.filter(x => x.Nascosta === "YES" && String(x.Categoria || "").trim() === "Stripe" && +x.Accrediti > 0 && !mano(x)).map(x => { const m = agMov(x); return [m[0], m[1]]; }) };
   const me = {}, ce = {};
   M.forEach(m => {
     const k = m[0].slice(0, 7), o = me[k] = me[k] || { in: 0, out: 0, cat: {} }, c = agTop(m[3]), r = ce[agStag(m[0])] = ce[agStag(m[0])] || { entrate: {}, uscite: {} };
@@ -4523,7 +4529,7 @@ new MutationObserver(() => {
    Tre colori con un solo significato: giallo = premi qui o posto da riempire, turchese = persone e cose che vanno bene, lilla = soldi.
    Pagine: Oggi, Pianifica, Classi e compensi, Segna un movimento. Spese in piano e movimenti di banca scritti a mano sono schede a sé
    (piano/…, mov/…): non si cancellano, si annullano. */
-const NV = { piano: [], mov: [], err: null, lav: false, alt: false };
+const NV = { piano: [], mov: [], non: {}, corr: null, err: null, lav: false, alt: false };
 UI.pia = { nome: "Marketing", imp: 250, tipo: "m", da: null, posti: 0 };
 UI.ret = { fx: 2300, cp: 0, pt: 113, mn: 9, mx: 13, yq: 10 };
 UI.seg = { verso: "u", come: "contanti", imp: "", cosa: "", cat: "", data: null };
@@ -4569,7 +4575,18 @@ compensi = function (da, a) {
 const nvVComp0 = vCompensi;
 vCompensi = function () { const h = nvVComp0(), i = h.indexOf('<div class="grid g4">'); return h.slice(0, i) + `<div class="note n-pet" style="margin-bottom:16px">Dal 1° gennaio 2027 per Francesca vale la regola nuova: ${nvE(S.par.payFisso)} al mese più la parte variabile per classe. Fino a dicembre 2026 il conto resta a ore. <button type="button" class="lnk" data-go="classi">Vedi classi e compensi</button></div>` + h.slice(i); };
 /* ---------- soldi: saldo vero e mesi che arrivano */
-const nvBanca = () => { const b = CS.base ? CS.base.movimenti : D.movimenti; return b.filter(m => !csSib(m) && !(m[5] === "CASSA" || m[5] === "LIBERO")); };
+/* solo denaro passato davvero da banca e PayPal: via gli elenchi scritti a mano in Sibill (Stripe, cassa), dentro i bonifici Stripe arrivati in banca */
+const nvBanca = () => {
+  const b = CS.base ? CS.base.movimenti : D.movimenti, C = D.banca_corr || NV.corr || { via: [], piu: [] }, via = {}; C.via.forEach(x => { const k = x.join("|"); via[k] = (via[k] || 0) + 1; });
+  return b.filter(m => { if (csSib(m) || m[5] === "CASSA" || m[5] === "LIBERO") return false; const k = [m[0], m[1], m[4]].join("|"); if (via[k]) { via[k]--; return false; } return true; }).concat(C.piu.map(x => [x[0], x[1], 0, "Abbonamento + Tesseramento", "Bonifico Stripe"]));
+};
+const nvK = m => [m[0], m[1], m[2], m[4]].join("|");
+/* movimenti grossi su cui si regge la previsione e che non tornano tutti i mesi: si può dire che non si ripetono */
+function nvGrossi() {
+  const gen = D.generato, da = nvDopo(gen.slice(0, 7), -12), B = nvBanca().filter(m => m[0].slice(0, 7) > da && !/finanziamento soci/i.test(m[3]) && !(m[2] && /\bbuffa\b/i.test(m[4] || ""))), mesi = {};
+  B.forEach(m => { const k = (m[4] || "").toUpperCase(); (mesi[k] = mesi[k] || new Set()).add(m[0].slice(0, 7)); });
+  return B.filter(m => m[1] + m[2] >= 400 && !/stripe|^pdv /i.test(m[4]) && !/abbonamento/i.test(m[3]) && mesi[(m[4] || "").toUpperCase()].size < 5).sort((a, b) => a[0] < b[0] ? -1 : 1);
+}
 /* un movimento di banca scritto a mano si unisce a quello vero quando arriva da Sibill: stesso verso, stessa cifra, entro sei giorni */
 const nvCh = m => m.slice(0, 5).join("|"), nvSimili = (verso, n, data) => nvBanca().filter(m => csR2(verso === "e" ? m[1] : m[2]) === n && Math.abs(agDiff(m[0], data)) <= 6);
 function nvAbbina() {
@@ -4587,7 +4604,7 @@ function nvLiq() {
 const nvPiano = () => NV.piano.filter(p => !p.annullato).sort((a, b) => a.da < b.da ? -1 : 1);
 function nvConto(piu = [], posti = 0) {
   const gen = D.generato, ym0 = gen.slice(0, 7), B = nvBanca(), rif = {}, liq = nvLiq(), R0 = nvClassi(), RP = posti ? nvClassi(posti) : R0;
-  B.forEach(m => { const k = m[0].slice(0, 7), o = rif[k] = rif[k] || { i: 0, o: 0 }; if (!/finanziamento soci/i.test(m[3])) o.i += m[1]; if (m[2] && !/\bbuffa\b/i.test(m[4] || "") && !/finanziamento soci/i.test(m[3])) o.o += m[2]; });
+  B.forEach(m => { if (NV.non[nvK(m)]) return; const k = m[0].slice(0, 7), o = rif[k] = rif[k] || { i: 0, o: 0 }; if (!/finanziamento soci/i.test(m[3])) o.i += m[1]; if (m[2] && !/\bbuffa\b/i.test(m[4] || "") && !/finanziamento soci/i.test(m[3])) o.o += m[2]; });
   const cerca = k => { for (let y = +gen.slice(0, 4); y > 2023; y--) { const q = y + "-" + String(k + 1).padStart(2, "0"); if (rif[q] && q + "-" + nvUlt(q) <= gen) return { q, ...rif[q] }; } return { q: "", i: 0, o: 0 }; };
   const resto = (nvUlt(ym0) - +gen.slice(8)) / nvUlt(ym0), L = (resto > 0 ? [[ym0, resto]] : []).concat(Array.from({ length: 12 }, (_, i) => [nvDopo(ym0, i + 1), 1])), dInc = (nvSom(RP, "inc") - nvSom(R0, "inc")) * SETT, va = nvSom(RP.filter(r => nvFra(r.c.insegnante)), "vari") * SETT, P = nvPiano().concat(piu);
   let c = liq ? liq.tot : 0, min = c, minM = null, ent = 0;
@@ -4612,7 +4629,7 @@ function nvVerdetto(q, posti) {
 /* ---------- lettura e scrittura */
 async function nvCarica() {
   const SB = window.YTSB; if (!SB) { const p = window.YT_NV_PROVA; if (p) Object.assign(NV, p); return; }
-  try { const [a, b] = await Promise.all(["piano/%", "mov/%"].map(x => SB.from("documenti").select("path,data").like("path", x).order("path").limit(1000))); if (a.error || b.error) throw a.error || b.error; const f = r => r.data.map(x => ({ ...x.data, id: x.path })); NV.piano = f(a); NV.mov = f(b); NV.err = null; } catch (e) { NV.err = e.message || "errore"; }
+  try { const [a, b] = await Promise.all(["piano/%", "mov/%"].map(x => SB.from("documenti").select("path,data").like("path", x).order("path").limit(1000))); if (a.error || b.error) throw a.error || b.error; const f = r => r.data.map(x => ({ ...x.data, id: x.path })); NV.piano = f(a); NV.mov = f(b); NV.err = null; const c = await SB.from("documenti").select("path,data").in("path", ["impostazioni/banca_corr", "impostazioni/non_ripete"]); if (c.error) throw c.error; c.data.forEach(x => { if (/corr$/.test(x.path)) NV.corr = x.data; else NV.non = x.data.lista || {}; }); } catch (e) { NV.err = e.message || "errore"; }
 }
 const nvCs0 = csCarica; csCarica = async function () { await nvCs0(); await nvCarica(); };
 async function nvSalva(dove, r) {
@@ -4681,14 +4698,16 @@ function vPianifica() {
     <section id="nv-esito" class="nv-v v${e.v}" aria-live="polite">${e.a}</section></div>
     <section class="nv-c"><div class="nv-r"><h2>Quanto mettere da parte, mese per mese</h2><p>Con la spesa che stai provando già dentro. Entrate e uscite come negli stessi mesi dell'ultimo anno</p></div><div class="nv-sx" tabindex="0" role="region" aria-label="Mesi, si scorre"><div id="nv-mesi" class="nv-mesi" style="--n:${A.mesi.length}">${e.b}</div></div>
       <p>Turchese: quello che metti da parte. Lilla: quello che riprendi. In fondo a ogni mese, quanto resta sul conto${A.mesi[0].q < 1 ? ". * Solo i giorni che mancano" : ""}.</p>
-      <details class="nv-d"><summary>Da dove vengono questi numeri</summary><p>Si parte da ${nvE(L.banca)} su banca e PayPal${L.cont === null ? " (i contanti non sono contati: la cassa va contata una volta)" : ` e ${nvE(L.cont)} in contanti`}. Le entrate e le uscite di ogni mese sono quelle vere di Sibill dell'ultima volta che c'è stato quel mese, senza i prestiti dei soci. I pagamenti a Francesca dell'anno passato sono tolti e al loro posto ci sono ${nvE(S.par.payFisso)} al mese più la parte variabile. Se un mese è stato fuori dal normale, lo è anche la previsione.</p><button type="button" class="btn sm" data-a="nvSaldo">Il saldo non è giusto?</button></details></section>
+      <details class="nv-d"><summary>Da dove vengono questi numeri</summary><p>Si parte da ${nvE(L.banca)} su banca e PayPal${L.cont === null ? " (i contanti non sono contati: la cassa va contata una volta)" : ` e ${nvE(L.cont)} in contanti`}. Le entrate e le uscite di ogni mese sono quelle passate davvero da banca e PayPal l'ultima volta che c'è stato quel mese, senza i prestiti dei soci e senza gli elenchi scritti a mano in Sibill. I pagamenti a Francesca dell'anno passato sono tolti e al loro posto ci sono ${nvE(S.par.payFisso)} al mese più la parte variabile. Se un mese è stato fuori dal normale, lo è anche la previsione.</p><button type="button" class="btn sm" data-a="nvSaldo">Il saldo non è giusto?</button></details></section>
+    ${(G => G.length ? `<section class="nv-c"><h2>Si ripete anche quest'anno?</h2><p>Sono le cifre grosse dell'ultimo anno. Togli quelle che non torneranno: la previsione cambia subito.</p><ul class="inc-l nv-pl">${G.map(m => { const k = nvK(m), no = NV.non[k]; return `<li class="inc${no ? " cs-ann" : ""}"><div class="inc-c"><strong class="inc-n">${esc(m[4])}</strong><p>${dIt(m[0])} · ${esc(m[3])}</p></div><div class="inc-i num ${m[1] ? "t-ok" : ""}">${m[1] ? "+" : "−"}${nvE(m[1] || m[2])}</div><div class="inc-b"><button type="button" class="btn sm" aria-pressed="${!!no}" data-a="nvNon" data-v="${esc(k)}">${no ? "Rimettila" : "Non si ripete"}</button></div></li>`; }).join("")}</ul></section>` : "")(nvGrossi())}
     <section class="nv-c"><h2>In piano</h2><p>Quello che metti qui entra già nei mesi qui sopra.</p>${P.length ? `<ul class="inc-l nv-pl">${P.map(p => `<li class="inc"><div class="inc-c"><strong class="inc-n">${esc(p.nome)}</strong><p>${p.tipo === "m" ? "ogni mese da " + nvMese(p.da) : nvA(p.da)} ${p.da.slice(0, 4)}${p.chi ? " · " + esc(p.chi) : ""}</p></div><div class="inc-i num ${p.verso === "e" ? "t-ok" : ""}">${p.verso === "e" ? "+" : "−"}${nvE(p.importo)}</div><div class="inc-b"><button type="button" class="btn sm" data-a="nvTogli" data-v="${p.id}">Togli</button></div></li>`).join("")}</ul>` : `<p style="margin-top:10px;font-weight:600">Ancora niente. Premi «Mettila in piano» per aggiungere la spesa.</p>`}</section>
     <section class="nv-c nv-2 nv-rt"><div><h2>Il prezzo di un retreat</h2><p>Si parte dai costi del Solstizio 2026, dal foglio di Francesca. I compensi lì non c'erano: aggiungili.</p>${F.map(([k, t, a, b, p, eu]) => `<label class="nv-l"><span>${t}</span><strong id="nv-r-${k}">${eu ? nvE(UI.ret[k]) : UI.ret[k]}</strong><input type="range" min="${a}" max="${b}" step="${p}" value="${UI.ret[k]}" data-i="nvRet" data-k="${k}" data-eu="${eu}"></label>`).join("")}</div><div id="nv-ret" class="nv-s2">${nvRetreat()}</div></section>`;
 }
 function nvDialogoSaldo() {
   const d = csDlg(), L = nvLiq();
-  d.innerHTML = `<form method="dialog" id="nv-f"><h2 id="cs-h" class="s">Saldo di banca e PayPal</h2><p class="sub">Su Sibill, in Conti, somma solo BPER e PayPal. «Stripe» e «Cassa Contanti» sono elenchi scritti a mano: quei soldi sono già arrivati in banca o sono contanti.</p><div class="cs-2"><label>Quanto c'è<input name="imp" inputmode="decimal" autocomplete="off" required value="${L ? String(L.banca).replace(".", ",") : ""}"></label><label>Fino al giorno<input name="al" type="date" required value="${L ? L.al : D.generato}" max="${agOggi()}"></label></div><p class="sub">Il giorno è quello dell'ultimo movimento già compreso.</p><p id="cs-e" class="cs-e" role="alert"></p><div class="cs-b"><button type="button" class="btn" data-x>Annulla</button><button type="submit" class="btn main">Salva</button></div></form>`;
+  d.innerHTML = `<form method="dialog" id="nv-f"><h2 id="cs-h" class="s">Saldo di banca e PayPal</h2><p class="sub">Su Sibill, in Conti, somma solo BPER e PayPal. «Stripe» e «Cassa Contanti» sono elenchi scritti a mano: quei soldi sono già arrivati in banca o sono contanti.</p><div class="cs-2"><label>Quanto c'è<input name="imp" inputmode="decimal" autocomplete="off" required value="${L ? String(L.banca).replace(".", ",") : ""}"></label><label>Fino al giorno<input name="al" type="date" required value="${L ? L.al : D.generato}" max="${agOggi()}"></label></div><p class="sub">Il giorno è quello dell'ultimo movimento già compreso.</p><p id="nv-dif" class="nv-av" hidden></p><p id="cs-e" class="cs-e" role="alert"></p><div class="cs-b"><button type="button" class="btn" data-x>Annulla</button><button type="submit" class="btn main">Salva</button></div></form>`;
   d.querySelector("[data-x]").onclick = () => d.close();
+  const f0 = $("nv-f"), dif = () => { const x = $("nv-dif"), n = csNum(f0.imp.value), al = f0.al.value; if (!L || !S.par.bancaAl || !(n >= 0) || !al) { x.hidden = true; return; } const da = String(S.par.bancaAl).replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3"), lo = al < da ? al : da, hi = al < da ? da : al, s = csR2(S.par.banca + (al < da ? -1 : 1) * nvBanca().reduce((t, m) => t + (m[0] > lo && m[0] <= hi ? m[1] - m[2] : 0), 0)), d_ = csR2(n - s); x.hidden = false; x.textContent = Math.abs(d_) < .01 ? "I flussi tornano: è la stessa cifra che risulta dai movimenti." : `Dai movimenti risultano ${eurC(s)}: ${d_ > 0 ? "ne trovi in più" : "ne mancano"} ${eurC(Math.abs(d_))}. Prima di salvare controlla se manca un movimento.`; }; f0.oninput = dif; dif();
   $("nv-f").onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), n = csNum(f.get("imp")), al = f.get("al"); if (!(n >= 0) || !al) return csErr("Scrivi la cifra, per esempio 5.678,34."); const p = [S.par.banca, S.par.bancaAl]; S.par.banca = n; S.par.bancaAl = +al.replace(/-/g, ""); if (await salva("Saldo salvato")) { d.close(); render(); } else { [S.par.banca, S.par.bancaAl] = p; csErr("Non salvato: riprova."); } };
   if (!d.open) d.showModal();
 }
@@ -4740,6 +4759,7 @@ Object.assign(ACT, {
   nvEs: v => { const x = NV_ES[+v]; Object.assign(UI.pia, { nome: x[0], imp: x[1], tipo: x[2] }); render(); }, nvTipo: v => { UI.pia.tipo = v; render(); }, nvSaldo: nvDialogoSaldo,
   nvMetti: async () => { const q = nvQ(); if (!(q.importo > 0)) return toast("Scrivi quanto costa"); if (NV.lav) return; NV.lav = true; try { await nvSalva("piano", { ...q, nome: q.nome.trim() || "Spesa" }); UI.pia.imp = 0; UI.pia.nome = ""; render(); toast("Messa in piano"); } catch (e) { toast(e.ag ? e.message : "Non salvata: " + e.message); } NV.lav = false; },
   nvTogli: async v => { try { await nvAnnulla(v); render(); toast("Tolta dal piano"); } catch (e) { toast("Non sono riuscito a toglierla: " + e.message); } },
+  nvNon: async v => { if (NV.lav || !CAN_EDIT) return; NV.lav = true; const p = { ...NV.non }, n = { ...p }; if (n[v]) delete n[v]; else n[v] = agOggi(); NV.non = n; render(); try { if (window.YT_ANTEPRIMA) throw new Error("anteprima"); await DB.doc("impostazioni/non_ripete").set({ lista: n, aggiornato: new Date().toISOString() }); } catch (e) { NV.non = p; render(); toast("Non sono riuscito a salvare. Riprova."); } NV.lav = false; },
   nvPosti: v => { if (!CAN_EDIT) return; const [id, d] = v.split("|"), c = S.corsi.find(x => String(x.id) === id); if (!c) return; c.cap = Math.max(1, (c.cap ?? (S.sale[c.sala] || {}).cap ?? 0) + +d); const t = nvTabella(); $("nv-tab").innerHTML = t.h; $("nv-tes").innerHTML = nvTeste(t.fr); const b = $("nv-tab").querySelector(`[data-v="${v}"]`); if (b) b.focus(); nvDopoSalva("Posti salvati"); },
   nvVerso: v => { UI.seg.verso = v; UI.seg.cat = ""; render(); }, nvCome: v => { UI.seg.come = v; UI.seg.data = null; render(); },
   nvVia: async v => { if (NV.conf !== v) { NV.conf = v; render(); return; } NV.conf = null; try { if (v.startsWith("cassa/")) await csAnnulla(v); else await nvAnnulla(v); render(); toast("Annullato"); } catch (e) { render(); toast("Non sono riuscito ad annullare: " + e.message); } }
@@ -4913,7 +4933,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T10:31:01";
+  window.YT_BUILD = "2026-12-31T10:48:11";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
