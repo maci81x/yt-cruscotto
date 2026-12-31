@@ -3803,7 +3803,8 @@ function agRegFoglio(f) {
   const o = { bimbi: [], sett: {}, comp: {}, compp: {}, subs: [], tot: {}, mesi: agMESI.filter(m => m in mc) }, E = Object.entries(mc);
   for (let r = h + 1; r < R.length; r++) {
     const lab = S0(c(r, nc).v), somma = E.some(([, k]) => S0(c(r, k).f).toUpperCase().startsWith("=SUM"));
-    if (r === h + 1 && !lab) { E.forEach(([m, k]) => { const v = nm(c(r, k).v); if (v !== null) o.sett[m] = Math.trunc(v); }); continue; }
+    if (r === h + 1 && (!lab || (/^(corso|lezion|incontr|numero|n[°.])/i.test(lab) && E.every(([, k]) => (nm(c(r, k).v) || 0) < 10)))) { // riga con le lezioni del mese, anche se ha un nome
+      E.forEach(([m, k]) => { const v = nm(c(r, k).v); if (v !== null) o.sett[m] = Math.trunc(v); }); continue; }
     if (!lab || /^[\d.,\s]+$/.test(lab)) { if (somma) E.forEach(([m, k]) => o.tot[m] = nm(c(r, k).v) || 0); continue; }
     const low = lab.toLowerCase();
     if (low.startsWith("quota per yt")) continue;
@@ -4625,7 +4626,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T09:31:44";
+  window.YT_BUILD = "2026-12-31T09:50:46";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
