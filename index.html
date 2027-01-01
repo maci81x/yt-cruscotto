@@ -602,10 +602,10 @@ const VIEWS = [
   ["attivita", "Attività e insegnanti", '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="19" cy="18" r="2"/>'],
   ["persone", "Persone", '<circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M16.5 5.2a3.4 3.4 0 0 1 0 6.4M17 14.9c2.4.5 4 2.4 4 5.1"/>'],
   ["percorsi", "Percorsi", '<path d="M4 6h10M4 12h7M4 18h4"/><path d="M17 8l3 4-3 4"/>'],
-  ["strategia", "Strategia da definire", '<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8.5"/>'],
+  ["strategia", "Strategia e priorità", '<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8.5"/>'],
   ["prezzi", "Corsi e prezzi", '<path d="M3 12h4l3-8 4 16 3-8h4"/>'],
   ["compensi", "Compensi", '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
-  ["soldi", "Soldi", '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>'],
+  ["soldi", "Conti dell'anno", '<path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/>'],
   ["social", "Social e crescita", '<path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/>'],
   ["aggiorna", "Aggiorna i dati", '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>'],
   ["impostazioni", "Impostazioni", '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'],
@@ -639,7 +639,7 @@ function render() {
   $("agg").textContent = TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
   $("menu").innerHTML = VIEWS.map(([k, l, ic]) =>
     (GRUPPI[k] !== undefined ? `<div class="grp">${GRUPPI[k]}</div>` : "") + `<button class="nav" type="button" data-go="${k}" ${VIEW === k ? 'aria-current="page"' : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</button>`).join("");
-  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: vStrategia, prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, aggiorna: vAggiorna, cassa: vCassa, pianifica: () => vPianifica(), classi: () => vClassi(), segna: () => vSegna(), lunedi: () => vLunedi(), chiusura: () => vChiusura(), conti: () => vConti(), guida: () => vGuida(), persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
+  const fn = { oggi: vOggi, andamento: vAndamento, incassi: () => vIncassi() + tessereHTML(), pagamenti: vPagamenti, doposcuola: vDoposcuola, piano: vPiano, strategia: () => vStrategia(), prezzi: vPrezzi, settimana: vSettimana, attivita: vAttivita, segnalazioni: vSegnalazioni, aggiorna: vAggiorna, cassa: vCassa, pianifica: () => vPianifica(), classi: () => vClassi(), segna: () => vSegna(), lunedi: () => vLunedi(), chiusura: () => vChiusura(), conti: () => vConti(), guida: () => vGuida(), persone: vPersone, percorsi: vPercorsi, compensi: vCompensi, soldi: vSoldi, social: vSocial, impostazioni: vImpostazioni }[VIEW];
   $("main").innerHTML = (PROVA ? `<div class="note n-warn" style="margin-bottom:16px"><strong>Versione di prova.</strong> Puoi cambiare impostazioni, importi e contatti per provare: restano solo su questo dispositivo. La versione condivisa è quella con il tuo accesso.</div>` : "") + fn();
   after[VIEW] && after[VIEW]();
   // su telefono la voce aperta resta visibile nella barra del menu
@@ -1964,133 +1964,6 @@ Object.assign(ACT, { piStag: v => { UI.piano.stag = v; UI.piano.area = ""; UI.pi
 Object.assign(CHG, { piArea: v => { UI.piano.area = v; render(); }, piChi: v => { UI.piano.chi = v; render(); } });
 
 
-/* ============================================================ STRATEGIA DA DEFINIRE (proposta delle Chiare) */
-const ST_CH = {
-  fonte: "Yoga_Tribe__Strategia.docx (Comunicazione & Marketing), condiviso su Drive da Chiara Tolu il 6 ottobre 2026",
-  posizionamento: [
-    "Yoga Tribe deve diventare un brand autonomo, ma nel breve-medio periodo resta centrata su Francesca: comunicazione 70% persona, 30% insegnante.",
-    "Linee guida di brand confermate: tono autentico e non giudicante; parole chiave presenza, ascolto, connessione, comunità, trasformazione.",
-    "Le parole spontanee dei clienti nei feedback («tribù», «accolto/a e sostenuto/a») coincidono con quelle del brand: è una conferma indipendente."
-  ],
-  dati: [
-    ["25 feedback", "16 «Eccellente», 9 «Molto positiva», nessuno negativo"],
-    ["Corso più seguito", "Kundalini – Misericordia, Castellina Scalo"],
-    ["117 domande di socio", "60 adulti e 57 minori: il doposcuola pesa quasi quanto gli adulti"],
-    ["53 soci su 117 in provincia di Siena", "soprattutto Monteriggioni, Siena, Castelnuovo Berardenga, Poggibonsi"],
-    ["Età media 44 anni", "coerente con il target 30-55"],
-    ["Picchi di iscrizione", "gennaio e aprile-maggio"],
-    ["Domanda latente", "corsi la sera dopo le 18; nuove sedi a Siena e Castellina Scalo, quasi a pari merito"],
-    ["Collaborazioni", "Vivi Fortezza, Guild Living e simili generano quasi sempre contatti tracciabili"]
-  ],
-  verticali: [
-    ["1", "Hub fisici", "Testimonianze reali (il materiale c'è già nei feedback), focus Siena e Castellina Scalo."],
-    ["2", "Retreats ed esperienze premium", "Racconto dell'esperienza. Mai usare la parola «luxury»."],
-    ["3", "Yuppi Yoga", "Comunicazione separata, rivolta ai genitori."],
-    ["4", "Academy online", "Da lanciare per singolo prodotto, non come piattaforma: si parte da «A Corpo Libero»."]
-  ],
-  canali: [
-    ["Instagram", "Canale primario, con il mix 70/30 Francesca persona/insegnante. Obiettivo +20% follower da gennaio ad aprile, guardando salvataggi e risposte alle storie più che il numero."],
-    ["Passaparola", "Il pubblico è già caldo ma oggi non c'è un meccanismo misurabile: va costruito."],
-    ["Newsletter (Mailchimp)", "Da riattivare appena confermato l'accesso. Ricostruire la lista attiva; il numero di iscritti da raggiungere ad aprile è ancora da fissare."],
-    ["Meta Ads", "Pubblico stretto sui comuni dove ci sono già i soci (Monteriggioni, Siena, Castelnuovo Berardenga, Poggibonsi), non campagne di notorietà larghe."],
-    ["Google Ads", "In test insieme a Meta, con budget separati per confrontare il costo per contatto."]
-  ],
-  referral: "«Porta un'amica»: chi è già iscritto riceve una lezione omaggio o uno sconto sul rinnovo per ogni amica che si abbona almeno un mese; l'amica ha la prima lezione gratis. Si traccia con un codice personale o un modulo, ed è legato all'apertura dei nuovi orari serali che i clienti chiedono. Obiettivo: almeno il 25% delle nuove iscrizioni da passaparola, cioè 4-5 al mese.",
-  numeri: [
-    ["Contatti", "15-20 al mese da novembre 2026 ad aprile 2027"],
-    ["Abbonati", "+10 netti, da 55 a 65, entro aprile 2027"],
-    ["Conversione", "12-18% da contatto ad abbonato (media di settore, non dato di Yoga Tribe): servono 60-80 contatti nel periodo"],
-    ["Budget sponsorizzate in test", "Meta 5-10 € al giorno + Google 10-12,5 € al giorno (in media 7,5 + 11,25 €)"],
-    ["Academy (OKR2)", "30 iscritti entro gennaio-febbraio 2027; oltre 100 iscritti e 1.500 € al mese entro giugno 2027; 5.000 € al mese entro fine 2027. Prezzo da validare con il test di «A Corpo Libero»"]
-  ],
-  subito: [
-    "Costruire il meccanismo del passaparola",
-    "Produrre contenuti dalle testimonianze dei feedback",
-    "Impostare le sponsorizzate sui comuni già individuati",
-    "Preparare il materiale di lancio di «A Corpo Libero»",
-    "Preparare ora la campagna locale e di passaparola, per averla pronta a gennaio"
-  ],
-  accessi: [
-    ["Meta Business Manager", "manca"],
-    ["Insights Instagram e Facebook", "dato, in attesa di autenticazione"],
-    ["Mailchimp", "dato, in attesa di autenticazione"],
-    ["Fogli «Modello di fruizione» e «Listino»", "manca"],
-    ["Foglio «Staff e ruoli»", "dato"],
-    ["Foglio «Lista soci»", "dato"],
-    ["Foglio «Soddisfazione clienti»", "dato"],
-    ["Ripartizione dei costi", "manca"],
-    ["Gestionale degli iscritti", "manca"]
-  ]
-};
-/* Punti dove la proposta delle Chiare e il piano non dicono la stessa cosa: da decidere insieme */
-const ST_ALL = [
-  { t: "Che cosa vuol dire «Academy»",
-    ch: "Academy online di infoprodotti: si parte da «A Corpo Libero». 30 iscritti entro febbraio 2027, 1.500 € al mese entro giugno 2027, 5.000 € al mese a fine 2027.",
-    pi: "Formazione nel metodo per bambini (diploma più licenza alle insegnanti), primo corso con 10 iscritte nel 2026/27, solo dopo l'affiliazione CSEN e la scelta del nome.",
-    q: "Sono due progetti diversi con lo stesso nome. Teniamo tutti e due? Con quale nome ciascuno, e quale parte prima?" },
-  { t: "L'ordine delle priorità",
-    ch: "Hub fisici, poi ritiri, poi Yuppi Yoga, per ultima l'Academy.",
-    pi: "Rinnovi e dormienti prima di tutto; strutture di alto livello per riempire i mesi estivi; Academy del metodo indicata come il modo più veloce per guadagnare senza aggiungere ore a Francesca.",
-    q: "Quale classifica adottiamo per la stagione?" },
-  { t: "Quanto spendere in sponsorizzate",
-    ch: "Meta più Google in test: 15-22,5 € al giorno, cioè circa 450-680 € al mese.",
-    pi: "250 € al mese di base su Meta, più 100-150 € per ogni lancio.",
-    q: "Budget mensile, canali e chi decide quando spegnere quello che rende meno." },
-  { t: "Da quale numero si parte",
-    ch: "55 abbonati oggi, obiettivo 65 entro aprile; 20 inattivi da recuperare.",
-    pi: "Il cruscotto conta le persone attive e le dormienti in modo diverso: vedi i numeri qui sotto, aggiornati all'ultimo calcolo.",
-    q: "Usiamo tutti la stessa definizione di «abbonata», «attiva» e «inattiva», presa dal cruscotto?", live: true },
-  { t: "Il premio del passaparola",
-    ch: "Una lezione omaggio o uno sconto sul rinnovo a chi porta; prima lezione gratis all'amica; legato ai nuovi orari serali.",
-    pi: "«Porta la tua Tribe»: due lezioni a chi porta un'amica che si abbona, e due all'amica.",
-    q: "Stessa idea, premio diverso: quale teniamo?" },
-  { t: "Gli obiettivi dei social e della newsletter",
-    ch: "Instagram +20% follower tra gennaio e aprile; numero di iscritti alla newsletter ancora da fissare.",
-    pi: "Condivisioni dei reel dallo 0,5% all'1%; 40 nuovi iscritti al mese dal link in bio; aperture della newsletter al 25%.",
-    q: "Quali due o tre numeri guardiamo ogni mese?" }
-];
-
-function vStrategia() {
-  const s = D.snapshot || {};
-  const li = a => `<ul style="margin:8px 0 0;padding-left:18px">${a.map(x => `<li style="margin-bottom:6px">${esc(x)}</li>`).join("")}</ul>`;
-  const tab = (rows, h1, h2) => `<div class="tbox"><table><thead><tr><th>${h1}</th><th>${h2}</th></tr></thead><tbody>${rows.map(([a, b]) => `<tr><td style="white-space:nowrap"><strong>${esc(a)}</strong></td><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div>`;
-  const live = `<div class="grid g4" style="margin-top:12px">
-    ${kpi("Persone attive", fmt(s.attivi ?? 0), "Nel cruscotto, con crediti o abbonamento in corso")}
-    ${kpi("Dormienti", fmt(s.dormienti ?? 0), "Senza presenze da oltre 30 giorni")}
-    ${kpi("In sala negli ultimi 30 giorni", fmt(s.presenti30 ?? 0), "")}
-    ${kpi("In anagrafica", fmt(s.anagrafica ?? 0), "")}
-  </div><p class="sub" style="margin-top:8px">Numeri al ${TODAY.toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}.</p>`;
-  return head("La strategia", "Strategia da definire",
-      "La proposta di comunicazione e marketing di Chiara Tolu e Chiara Ziveri, riportata così com'è. È la base da discutere e decidere insieme.")
-    + `<div class="note n-sand" style="margin-bottom:18px"><strong>Da definire.</strong> Niente di questa pagina è ancora deciso. Fonte: ${esc(ST_CH.fonte)}.</div>`
-
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Le priorità, nell'ordine delle Chiare</h2>
-        <p class="sub">Cosa comunicare per ogni linea di Yoga Tribe.</p></div></div>
-      <div class="grid g4">${ST_CH.verticali.map(([n, t, d]) => `<div class="card pad"><div class="kpi"><div class="v" style="font-size:28px">${n}</div></div>
-        <h3 style="font-family:var(--f-disp);font-size:17px;font-weight:600;margin-top:8px">${esc(t)}</h3><p class="sub" style="margin-top:6px">${esc(d)}</p></div>`).join("")}</div></div>`
-
-    + `<div class="sec"><div class="row">
-        <div class="card pad"><h2 class="s">Identità</h2>${li(ST_CH.posizionamento)}</div>
-        <div class="card pad"><h2 class="s">Cosa si può avviare subito</h2>${li(ST_CH.subito)}</div>
-      </div></div>`
-
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">I numeri da cui partono</h2>
-        <p class="sub">Dai fogli soci e soddisfazione clienti che hanno ricevuto.</p></div></div>${tab(ST_CH.dati, "Dato", "Cosa dice")}</div>`
-
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">I canali</h2></div></div>${tab(ST_CH.canali, "Canale", "Proposta")}</div>`
-
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Il passaparola</h2></div></div><div class="card pad"><p>${esc(ST_CH.referral)}</p></div></div>`
-
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Obiettivi e budget proposti</h2>
-        <p class="sub">Da ricalibrare, dicono loro, appena c'è il costo per contatto reale da Meta.</p></div></div>${tab(ST_CH.numeri, "Voce", "Proposta")}</div>`
-
-    + `<div class="sec"><div class="sec-h"><div><h2 class="s">Gli accessi che chiedono</h2>
-        <p class="sub">Quattro mancano ancora. Listino, corsi, sale e spese sono già nel cruscotto, sezione Impostazioni; gli iscritti sono in BookyWay.</p></div></div>
-      <div class="tbox"><table><thead><tr><th>Cosa</th><th>Stato</th></tr></thead><tbody>${ST_CH.accessi.map(([a, b]) =>
-        `<tr><td>${esc(a)}</td><td><span class="chip ${b === "manca" ? "c-bad" : b === "dato" ? "c-ok" : "c-warn"}">${esc(b)}</span></td></tr>`).join("")}</tbody></table></div></div>`;
-}
-
-
 /* ============================================================ ANDAMENTO (settimana per settimana) */
 const AN_C1 = "#148D81", AN_C2 = "#C9BDEB";            // questa stagione / stagione scorsa (palette validata)
 const anD = s => new Date(s + "T12:00:00");
@@ -3043,7 +2916,7 @@ const IS_INFO = {
   "soc.contenuti": { t: "I contenuti, uno per uno", f: ["ig"], c: "Ogni contenuto con i suoi numeri, ordinati secondo l'obiettivo scelto. Brand = raggiunti che non ci seguivano. Engagement = interazioni su raggiunti. Persone = visite al profilo + 3 × tocchi sul link + 5 × follow." },
   "soc.evento": { t: "Da evento ad abbonamento", f: ["evento", "contatti"], c: "Il percorso dell'evento: visite alla pagina, prenotazioni (percentuale sulle visite), presenti, nuovi iscritti alla newsletter, persone diventate abbonate dopo. L'ultimo dato va segnato a mano in Percorsi." },
   "soc.prenotazioni": { t: "Da dove arrivano le prenotazioni", f: ["evento"], c: "Prenotazioni dell'evento divise per provenienza, e i clic sul link in bio nel periodo indicato." },
-  "strat.testo": { t: "Strategia", f: ["piano"], c: "Testo della proposta di strategia, non numeri calcolati. I numeri grandi sono l'ordine di priorità." },
+  "strat.testo": { t: "Strategia", f: ["piano"], c: "Strategia preparata dal team e dal council. I numeri misurati hanno la data, le stime sono segnate come stime." },
   "strat.live": { t: "Numeri attuali", f: ["bk"], c: "Numeri presi dall'ultima estrazione di BookyWay, gli stessi della pagina Oggi." },
   "prez.tot": { t: "Prezzo × persone", f: ["bk", "sib", "listino"], c: () => `Confronta l'incasso delle due stagioni scelte nello stesso periodo e lo divide in due parti.<br>Effetto persone = (persone nuove − persone prima) × prezzo medio di prima.<br>Effetto prezzo = (prezzo medio nuovo − prezzo medio di prima) × persone nuove.<br>Le due parti sommate danno la differenza totale.<br>«Per tornare in pari» = incasso di prima diviso il prezzo medio nuovo.` },
   "prez.gruppo": { t: "Una sede, sala o abbonamento", f: ["bk", "sib", "listino"], c: "Lo stesso calcolo del riquadro grande, solo per questo gruppo. Gli acquisti senza sede sono attribuiti alla sala dove la persona fa più lezioni." },
@@ -4855,10 +4728,6 @@ VIEWS.sort((a, b) => NV_ORD.indexOf(a[0]) - NV_ORD.indexOf(b[0])); VIEWS.find(v 
 Object.keys(GRUPPI).forEach(k => delete GRUPPI[k]); GRUPPI.cassa = "Altre pagine";
 MB.splice(0, MB.length, ["oggi", "Oggi"], ["incassi", "Incassi"], ["segna", "Segna"], ["pianifica", "Pianifica"]);
 { const h = (location.hash || "").slice(1); if (["pianifica", "classi", "segna"].includes(h)) VIEW = h; }
-const nvRen0 = render;
-render = function () {
-  nvRen0(); const m = $("menu"), g = m.querySelector(".grp"); if (!g) return; const d = document.createElement("details"), s = document.createElement("summary"); d.className = "nv-alt"; s.textContent = "Altre pagine"; d.append(s); let x = g.nextSibling; while (x) { const n = x.nextSibling; d.append(x); x = n; } g.replaceWith(d); d.open = NV.alt || !!d.querySelector("[aria-current]"); s.onclick = () => { NV.alt = !d.open; };
-};
 (function () {
   const st = document.createElement("style"); st.textContent = `
   :root{--ground:#F5F9F9;--soft:#F5F9F9;--line:#D9E6E6;--line-2:#E7F3F2;--ink:#12363B;--muted:#475F66;--nav:#12363B;--nav-ink:#D3E3E4;--nav-dim:#A9C2C4;--nav-hi:#1E4A50;--petrol:#0F7A70;--petrol-dk:#0F665C;--petrol-soft:#DDF5F1;--coral:#6A4FC0;--coral-dk:#C9BDEB;--coral-ink:#5B3FA6;--sand:#C9BDEB;--sand-soft:#EEE9FB;--sand-ink:#4B3A86;--taupe:#A594E0;--ok:#0F665C;--ok-soft:#DDF5F1;--warn:#7A5200;--warn-soft:#FFF3D1;--bad:#8A2F6B;--bad-soft:#F9E6F2}
@@ -5159,7 +5028,7 @@ if ((location.hash || "").slice(1) === "conti") VIEW = "conti";
 
 /* ============================================================ GUIDA: COME SI FA E COME FUNZIONA
    t: la domanda come la farebbe chi la cerca. k: altre parole con cui si può cercare. p: i passi. n: da sapere. v: la pagina */
-const GU_G = ["Ogni settimana", "Incassi e soldi", "Fine mese", "Persone", "Classi e compensi", "Doposcuola", "Decidere una spesa", "Come funziona", "Se qualcosa non torna"];
+const GU_G = ["Ogni settimana", "Incassi e soldi", "Fine mese", "Persone", "Classi e compensi", "Doposcuola", "Decidere", "Come funziona", "Se qualcosa non torna"];
 const GU = [
   [0, "Da dove comincio il lunedì?", "giro routine settimana inizio cosa devo fare", ["Apri <b>Giro del lunedì</b>.", "Fai i quattro passi in fila: carica i file, scrivi a cinque persone, sistema i soldi, scegli la cosa più importante.", "Premi <b>Chiudi il giro</b>."], "I passi restano segnati: puoi smettere e riprendere più tardi, anche dal telefono.", "lunedi"],
   [0, "Come aggiorno i dati?", "file bookyway sibill caricare scaricare excel importare password aggiornare", ["Apri <b>Aggiorna i dati</b> ed entra con la password: vale 12 ore.", "Tocca la <b>i</b> accanto a ogni file: ti dice dove premere sul sito per scaricarlo.", "Trascina qui i file, anche tutti insieme, oppure premi <b>Scegli i file</b>.", "Premi <b>Controlla che cosa cambia</b> e guarda le differenze.", "Se ti torna, premi <b>Salva e aggiorna il cruscotto</b>."], "Ogni settimana: i quattro file di BookyWay e quello di Sibill. Il primo lunedì del mese anche il registro del doposcuola e i numeri dei social. Puoi salvare quante volte vuoi al giorno.", "aggiorna"],
@@ -5189,6 +5058,7 @@ const GU = [
   [4, "Quali classi rendono e quali no?", "margine conviene guadagno perdita classe", ["Apri <b>Classi e compensi</b> e guarda la colonna «Resta a lezione».", "Se è sotto zero, la classe costa più di quello che incassa."], "Quello che resta serve ancora per la gestione e le spese generali.", "classi"],
   [5, "Come segno una quota del doposcuola?", "quota bambino mese pagata genitore bonifico", ["Se è un bonifico con il nome del bambino, il cruscotto la trova da solo quando carichi Sibill.", "Se ha pagato in altro modo, apri <b>Doposcuola</b>, scendi a «Quote da incassare» e premi <b>Ha pagato</b>."], "Segnala in verde anche nel registro su Drive: per iscrizioni e compensi fa fede quello.", "doposcuola"],
   [5, "Un bambino si è iscritto o si è ritirato", "iscrizione ritiro bambino registro", ["Aggiorna il foglio <b>Yoga nelle scuole</b> su Drive: chi si ritira va in rosso.", "Scaricalo in Excel e caricalo in <b>Aggiorna i dati</b>."], "Basta il primo lunedì del mese, oppure subito se ti serve il conto giusto.", "aggiorna"],
+  [6, "Su che cosa lavoriamo adesso?", "strategia priorità progetti breve medio lungo retreat estate agriturismo obiettivi", ["Apri <b>Strategia e priorità</b>, nell'area Futuro.", "Guarda le tre priorità del periodo: tocca una voce per vedere obiettivo, limiti e primi passi.", "Rispondi Sì, Parliamone o No: la vede anche l'altro."], "Con «Quando» sposti un progetto in un altro periodo, con «Più importante» lo fai salire. Più di tre per periodo sono troppe.", "strategia"],
   [6, "Posso permettermi questa spesa?", "marketing ads budget corso attrezzatura comprare", ["Apri <b>Pianifica</b>.", "Scrivi che cos'è, quanto costa e quando si paga.", "Leggi la risposta: dice anche quanti posti servono per ripagarla.", "Se va bene premi <b>Mettila in piano</b>."], "Finché non è in piano è solo una prova.", "pianifica"],
   [6, "Che prezzo metto a un retreat?", "ritiro maree solstizio prezzo quota evento iscritte", ["Apri <b>Pianifica</b> e scendi a «Il prezzo di un retreat».", "Metti costi, iscritte minime e posti: esce il prezzo minimo.", "Se si fa, scrivi nome e mese e premi <b>Metti il retreat in piano</b>."], "Un evento conta nella previsione solo se è in piano. Sotto le iscritte minime si annulla prima di pagare il saldo della struttura.", "pianifica"],
   [6, "Perché mi dice «Per ora no»?", "scorta sicurezza negativo conto sotto", ["Vuol dire che in un mese dell'anno il conto scenderebbe sotto la scorta di sicurezza.", "In <b>Pianifica</b> prova a spostare la spesa più avanti o ad aumentare i posti con il cursore."], () => `La scorta è ${nvE(S.par.cassaMin)}. Si cambia in Impostazioni, Parametri.`, "pianifica"],
@@ -5241,6 +5111,89 @@ if ((location.hash || "").slice(1) === "guida") VIEW = "guida";
   .gu-v{border-bottom:1px solid #E7F3F2}.gu-v:last-of-type{border-bottom:0}.gu-v summary{cursor:pointer;list-style:none;font-weight:700;font-size:17px;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}.gu-v summary::-webkit-details-marker{display:none}.gu-v summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin-right:6px}.gu-v[open] summary::after{transform:rotate(225deg)}
   .gu-v>div{padding:2px 0 22px;max-width:70ch}.gu-v ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:g;display:grid;gap:10px}.gu-v li{counter-increment:g;position:relative;padding-left:42px;line-height:1.5;min-height:28px}.gu-v li::before{content:counter(g);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:#C9F1EB;display:grid;place-items:center;font-weight:700;font-size:14px}.gu-v p{background:#EEE9FB;border-radius:16px;padding:12px 16px;margin:0 0 14px;line-height:1.5}
   .gu-b{min-height:44px;background:#fff!important;border:1.5px solid #8FAEAD!important}@media (max-width:760px){.gu-g{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.gu-g .nv-p{flex:none}}`; document.body.appendChild(st); })();
+
+
+/* ============================================================ STRATEGIA E PRIORITÀ
+   Il testo sta su Supabase (strat/doc/…): il codice è pubblico e qui c'è solo la forma. Le scelte di Roberto e Francesca sono righe strat/s/… : vale l'ultima */
+const ST = { doc: null, s: [], ok: false, err: null, lav: false, ap: "" }, ST_P = [["b", "Breve"], ["m", "Medio"], ["l", "Lungo"]], ST_V = [["si", "Sì"], ["par", "Parliamone"], ["no", "No"]];
+async function stCarica() {
+  if (!window.YTSB) { ST.ok = true; return; }
+  try { const r = await window.YTSB.from("documenti").select("path,data").like("path", "strat/%").order("path").limit(1000); if (r.error) throw r.error; const L = r.data || []; ST.doc = (L.filter(x => x.path.startsWith("strat/doc/")).pop() || {}).data || null; ST.s = L.filter(x => x.path.startsWith("strat/s/")).map(x => x.data); ST.err = null; } catch (e) { ST.err = String(e.message || e); }
+  ST.ok = true; if (VIEW === "strategia") render();
+}
+const stUlt = (id, campo, chi) => ST.s.filter(x => x.p === id && x.campo === campo && (!chi || x.chi === chi)).sort((a, b) => a.quando < b.quando ? -1 : 1).pop();
+const stIo = () => (window.YT_ME && window.YT_ME.nome) || "Roberto";
+const stPer = p => (stUlt(p.id, "per") || {}).val || p.per;
+const stOrd = p => { const x = stUlt(p.id, "ord"); return x ? +x.val : p.ord; };
+const stLista = per => ST.doc.progetti.filter(p => stPer(p) === per).sort((a, b) => stOrd(a) - stOrd(b));
+async function stSalva(righe) {
+  if (ST.lav) return; ST.lav = true;
+  try { for (const [p, campo, val] of righe) { const d = { p, campo, val, chi: stIo(), quando: new Date().toISOString() }; if (window.YTSB) { const r = await window.YTSB.from("documenti").insert({ path: "strat/s/" + d.quando.replace(/\D/g, "") + "-" + Math.random().toString(36).slice(2, 7), data: d }); if (r.error) throw new Error(r.error.message); } ST.s.push(d); } toast("Salvato"); } catch (e) { toast("Non salvato: " + (e.message || e)); }
+  ST.lav = false; const y = window.scrollY; render(); window.scrollTo(0, y);
+}
+function stCard(p, n, attiva) {
+  const v = c => stUlt(p.id, "voto", c), io = (v(stIo()) || {}).val, riga = (t, x) => x ? `<div><dt>${t}</dt><dd>${esc(x)}</dd></div>` : "", altri = ["Roberto", "Francesca"].map(c => [c, v(c)]).filter(x => x[1]);
+  return `<details class="st-c" data-st="${p.id}" ${ST.ap === p.id ? "open" : ""}><summary>${attiva ? `<b class="st-n">${n}</b>` : ""}<span><strong>${esc(p.nome)}</strong><small>${esc(p.perche)}</small>${altri.length ? `<em>${altri.map(([c, x]) => `${c}: ${ST_V.find(y => y[0] === x.val)[1].toLowerCase()}`).join(" · ")}</em>` : ""}</span></summary><div class="st-d">
+    <dl>${riga("Oggi", p.oggi)}${riga("Obiettivo", p.meta)}${riga("Si va avanti se", p.cancello)}${riga("Soldi", p.soldi)}${riga("Chi", p.chi)}${riga("Rischio", p.rischio)}</dl>
+    ${(p.passi || []).length ? `<h3>I primi passi</h3><ol>${p.passi.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    <div class="st-v" role="group" aria-label="La tua risposta su ${esc(p.nome)}"><span>${stIo()}, lo facciamo?</span>${ST_V.map(([k, l]) => `<button type="button" class="nv-p" aria-pressed="${io === k}" data-a="stVoto" data-v="${p.id}|${k}">${l}</button>`).join("")}</div>
+    <div class="st-v"><label for="st-p-${p.id}">Quando</label><select id="st-p-${p.id}" data-i="stPer" data-k="${p.id}">${ST_P.concat([["f", "Fermo"]]).map(([k, l]) => `<option value="${k}" ${stPer(p) === k ? "selected" : ""}>${l}</option>`).join("")}</select>${attiva ? `<button type="button" class="btn sm" data-a="stSu" data-v="${p.id}" ${n === 1 ? "disabled" : ""}>Più importante</button>` : ""}</div></div></details>`;
+}
+function vStrategia() {
+  const T = nvTit("Strategia e priorità", "Che cosa facciamo prima, che cosa prepariamo e che cosa lasciamo fermo.");
+  if (!ST.ok) return T + `<section class="nv-c"><p>Carico la strategia…</p></section>`;
+  if (ST.err || !ST.doc) return T + `<section class="nv-c"><h2>${ST.err ? "Non riesco a leggere la strategia" : "La strategia non è ancora stata scritta"}</h2><p>${ST.err ? "Ricarica la pagina tra poco." : ""}</p></section>`;
+  const d = ST.doc, F = stLista("f");
+  return T + `<section class="st-t"><p>${esc(d.tesi)}</p><small>${esc(d.sotto)}</small></section>
+    <div class="st-g">${ST_P.map(([k, l], i) => { const L = stLista(k), r = d.rotta[i]; return `<section class="nv-c st-l st-${k}"><header><h2>${l} periodo</h2><span>${esc(r.quando)}</span><p>${esc(r.frase)}</p></header>${L.length > 3 ? `<p class="st-tr">Sono ${L.length}: oltre tre priorità insieme non si portano avanti. Spostane una.</p>` : ""}${L.map((p, n) => stCard(p, n + 1, true)).join("") || "<p>Niente in questo periodo.</p>"}</section>`; }).join("")}</div>
+    <div class="nv-2"><section class="nv-c"><h2>Da decidere adesso</h2><ol class="st-dec">${d.decisioni.map(x => `<li><strong>${esc(x.t)}</strong><small>${esc(x.chi)}, entro il ${esc(x.entro)}. ${esc(x.perche)}</small></li>`).join("")}</ol></section>
+    <section class="nv-c"><h2>Fermo per ora</h2>${F.map(p => stCard(p, 0, false)).join("")}</section></div>
+    <section class="nv-c"><h2>Com'è nata</h2><p class="st-p">${esc(d.metodo)}</p><details class="nv-d"><summary>Che cosa ha detto ognuno</summary><dl class="st-a">${d.accordo.map(x => `<div><dt>${esc(x.chi)}</dt><dd>${esc(x.tx)}</dd></div>`).join("")}</dl></details>${(d.dubbi || []).length ? `<details class="nv-d"><summary>Dove il team non è d'accordo o non è sicuro</summary><ul class="st-u">${d.dubbi.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}${(d.fonti || []).length ? `<details class="nv-d"><summary>Fonti</summary><ul class="st-u">${d.fonti.map(([t, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul></details>` : ""}</section>`;
+}
+Object.assign(ACT, {
+  stVoto: v => { const [p, k] = v.split("|"); ST.ap = p; stSalva([[p, "voto", k]]); },
+  stSu: v => { const p = ST.doc.progetti.find(x => x.id === v), L = stLista(stPer(p)), i = L.indexOf(p); if (i < 1) return; ST.ap = v; const N = L.slice(); N.splice(i, 1); N.splice(i - 1, 0, p); stSalva(N.map((x, n) => [x, n + 1]).filter(([x, n]) => stOrd(x) !== n).map(([x, n]) => [x.id, "ord", n])); }
+});
+Object.assign(INP, { stPer: (v, el) => { const p = el.dataset.k; ST.ap = p; stSalva([[p, "per", v], [p, "ord", v === "f" ? 99 : stLista(v).length + 1]]); } });
+document.addEventListener("toggle", e => { const c = e.target.dataset && e.target.dataset.st; if (c) { if (e.target.open) ST.ap = c; else if (ST.ap === c) ST.ap = ""; } }, true);
+XL_VISTE.strategia = () => ST.doc ? [{ n: "Priorità", h: ["Periodo", "Ordine", "Progetto", "Perché", "Oggi", "Obiettivo", "Si va avanti se", "Soldi", "Chi", "Rischio", "Primi passi", "Roberto", "Francesca"], r: ST_P.concat([["f", "Fermo"]]).flatMap(([k, l]) => stLista(k).map((p, i) => [l, k === "f" ? "" : i + 1, p.nome, p.perche, p.oggi || "", p.meta || "", p.cancello || "", p.soldi || "", p.chi || "", p.rischio || "", (p.passi || []).join("\n"), ...["Roberto", "Francesca"].map(c => { const v = stUlt(p.id, "voto", c); return v ? ST_V.find(y => y[0] === v.val)[1] : ""; })])) }, { n: "Da decidere", h: ["Decisione", "Chi", "Entro", "Perché"], r: ST.doc.decisioni.map(x => [x.t, x.chi, x.entro, x.perche]) }] : [];
+stCarica();
+(function () { const st = document.createElement("style"); st.textContent = `
+  .st-t{background:#12363B;color:#fff;border-radius:22px;padding:20px 24px;margin-bottom:14px}.st-t p{font-family:var(--f-disp);font-size:clamp(19px,2.1vw,25px);line-height:1.3;max-width:52ch;font-weight:600}.st-t small{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#D3E3E4;max-width:80ch}
+  .st-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.st-l header{padding-bottom:12px;border-bottom:3px solid #12363B;margin-bottom:4px}.st-l header h2{display:inline}.st-l header span{float:right;font-size:13px;font-weight:700;padding-top:4px}.st-l header p{margin-top:6px;font-size:14px;line-height:1.45;color:#475F66}.st-m header{border-color:#1E9E90}.st-l.st-l header{border-bottom-width:3px}
+  .st-c{border-bottom:1px solid #E7F3F2}.st-c:last-of-type{border-bottom:0}.st-c>summary{list-style:none;cursor:pointer;display:flex;gap:12px;padding:13px 0;align-items:flex-start}.st-c>summary::-webkit-details-marker{display:none}.st-c>summary>span{flex:1;min-width:0}.st-c>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:5px 4px 0 0}.st-c[open]>summary::after{transform:rotate(225deg);margin-top:9px}.st-c strong{display:block;font-size:15px;line-height:1.35}.st-c small{display:block;font-size:13.5px;line-height:1.45;color:#475F66;margin-top:3px}.st-c em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;background:#DDF5F1;border-radius:99px;padding:2px 10px;margin-top:7px}
+  .st-n{flex:none;width:28px;height:28px;border-radius:50%;background:#12363B;color:#fff;display:grid;place-items:center;font-size:14px}.st-m .st-n{background:#0F7A70}.st-d{padding:0 0 16px}.st-d dl div,.st-a div{padding:7px 0;border-top:1px solid #EEF6F5}.st-d dt,.st-a dt{font-size:12.5px;font-weight:700}.st-d dd,.st-a dd{margin:2px 0 0;font-size:14px;line-height:1.5}.st-d h3{font-size:12.5px;margin:10px 0 4px}.st-d ol{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.st-d li{margin-bottom:5px}.st-v{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13.5px;font-weight:700}.st-v>span{flex:1 1 100%}.st-v select{min-height:40px;width:auto}
+  .st-tr{background:#FFF3D1;border-radius:12px;padding:9px 12px;font-size:13.5px;margin-top:10px}.st-dec{margin:6px 0 0;padding-left:22px}.st-dec li{padding:8px 0}.st-dec small{display:block;color:#475F66;font-size:13.5px;line-height:1.45;margin-top:2px}.st-p{max-width:80ch;margin:6px 0 10px;line-height:1.5}.st-u{padding-left:20px;font-size:14px;line-height:1.5}.st-u li{margin:5px 0}
+  @media (max-width:1180px){.st-g{grid-template-columns:1fr;gap:0}}`; document.body.appendChild(st); })();
+
+
+/* ============================================================ MENU: sei aree, dentro ognuna le sue pagine */
+const MN_A = [
+  ["Ogni settimana", "lunedi", ["lunedi", "aggiorna", "settimana"]],
+  ["Soldi", "conti", ["incassi", "segna", "conti", "cassa", "pagamenti", "chiusura", "soldi"]],
+  ["Persone", "persone", ["persone", "percorsi", "doposcuola"]],
+  ["Classi", "classi", ["classi", "attivita", "prezzi", "compensi"]],
+  ["Futuro", "strategia", ["strategia", "pianifica", "social", "andamento"]],
+  ["Aiuto", "guida", ["guida", "segnalazioni", "impostazioni"]]
+];
+const mnNome = k => (VIEWS.find(v => v[0] === k) || [])[1], mnDove = k => MN_A.find(a => a[2].includes(k));
+{ const o = ["oggi"].concat(...MN_A.map(a => a[2])); VIEWS.sort((a, b) => (o.indexOf(a[0]) + 1 || 99) - (o.indexOf(b[0]) + 1 || 99)); Object.keys(GRUPPI).forEach(k => delete GRUPPI[k]); MN_A.forEach(a => { GRUPPI[a[2][0]] = a[0]; }); }
+const mnRen0 = render;
+render = function () {
+  mnRen0(); const m = $("menu"), qui = k => VIEW === k ? 'aria-current="page"' : "";
+  m.innerHTML = `<button type="button" class="nav" data-go="oggi" ${qui("oggi")}>${mbIco("oggi")}<span>Oggi</span></button>` + MN_A.map(([n, ic, P]) => `<details class="mn" name="mn" ${P.includes(VIEW) ? "open" : ""}><summary>${mbIco(ic)}<span>${n}</span></summary><div>${P.filter(mnNome).map(k => `<button type="button" class="nav mn-s" data-go="${k}" ${qui(k)}>${mnNome(k)}</button>`).join("")}</div></details>`).join("");
+};
+(function () { const st = document.createElement("style"); st.textContent = `
+  .mn{margin:2px 0}.mn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 11px;border-radius:14px;font-weight:700;font-size:14px;color:var(--ink)}.mn>summary::-webkit-details-marker{display:none}.mn>summary svg{width:19px;height:19px;flex:none}.mn>summary span{flex:1}.mn>summary::after{content:"";width:7px;height:7px;border-right:2px solid #475F66;border-bottom:2px solid #475F66;transform:rotate(45deg);margin:-4px 4px 0 0}.mn[open]>summary::after{transform:rotate(225deg);margin-top:4px}.mn>summary:hover{background:#EEF6F5}.mn>summary:focus-visible{outline:3px solid #6A4FC0;outline-offset:-3px}
+  .mn>div{margin:2px 0 8px 20px;padding-left:10px;border-left:2px solid #D9E6E6}#menu .mn-s{width:100%;text-align:left;font-weight:600;min-height:34px;padding:5px 11px}
+  #menu>.nav{font-weight:700}
+  /* sul lilla: cifre in Montserrat, quasi nere */
+  .nv-s div>strong,.nv-vt,.nv-pz,.ct-c strong,.nv-ms strong{font-family:var(--f-ui)!important;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.nv-s div>strong,.ct-c strong{color:#061F23}.nv-s p{color:#12363B!important;font-weight:600}.nv-s small,.nv-s .lnk{color:#23464C!important}
+  @media (pointer:coarse){.mn>summary,#menu .mn-s{min-height:44px}}`; document.body.appendChild(st); })();
+/* telefono: le stesse aree, si aprono una alla volta */
+const mnAltro0 = ACT.mbAltro;
+ACT.mbAltro = () => { mnAltro0(); const g = document.querySelector("#mb-dlg .mb-g"); if (!g) return; g.className = "mn-tel"; g.innerHTML = MN_A.map(([n, ic, P]) => `<details class="mn" name="mnt" ${P.includes(VIEW) ? "open" : ""}><summary>${mbIco(ic)}<span>${n}</span></summary><div>${P.filter(mnNome).map(k => `<button type="button" data-go="${k}" ${VIEW === k ? 'aria-current="page"' : ""}>${mnNome(k)}</button>`).join("")}</div></details>`).join(""); };
+(function () { const st = document.createElement("style"); st.textContent = `#menu>.nav svg{width:19px;height:19px}.mn-tel{margin-top:8px}.mn-tel .mn{border-bottom:1px solid #E7F3F2}.mn-tel .mn>summary{min-height:52px;font-size:16px}.mn-tel .mn>div{margin-left:20px}.mn-tel .mn button{display:block;width:100%;text-align:left;min-height:46px;border:0;background:none;border-radius:12px;padding:8px 12px;font:600 15px/1.3 var(--f-ui);color:var(--ink);cursor:pointer}.mn-tel .mn button[aria-current]{background:#C9F1EB}`; document.body.appendChild(st); })();
 
 
 /* ============================================================ MISURE: una scala sola per telefono, tablet, portatile e schermo grande
@@ -5408,7 +5361,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2026-12-31T14:45:58";
+  window.YT_BUILD = "2027-01-01T14:53:03";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
