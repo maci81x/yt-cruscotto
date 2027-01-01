@@ -4436,7 +4436,7 @@ function nvOcc(ym) {
 }
 const nvCorsi0 = contiCorsi;
 contiCorsi = function () {
-  const L = nvCorsi0(), g = nvRegola(nvOra()), fisso = nvGest(g, nvOccOggi()) * 12 / Math.max(1, L.length * SETT * S.par.mesiAttivi), fr = L.some(c => nvFra(c.insegnante));
+  const L = nvCorsi0(), g = nvRegola(nvOra()), fisso = nvGest(g, nvOccOggi()) * 12 / Math.max(1, L.length * nvSettAnno()), fr = L.some(c => nvFra(c.insegnante));
   L.forEach(c => { if (nvFra(c.insegnante)) c.docente = g.lez; if (fr) c.over += fisso; c.costo = c.docente + c.affSess + c.over; c.margine = c.ricavo - c.costo; c.pareggio = Math.ceil(c.costo / S.par.credito); });
   return L;
 };
@@ -4467,7 +4467,7 @@ function nvFuori() {
 /* se nel mese di riferimento il calendario non c'era ancora, le individuali di oggi portano anche il loro incasso, tolto quello già riconosciuto in banca */
 const nvIncInd = (q, F) => !q || q + "-01" >= ((D.calendari || {}).dal || "9999") || !nvLez(+q.slice(5) - 1) ? 0 : Math.max(0, F.n * (S.par.individuale || 0) - (D.pagamenti_individuali || []).reduce((t, x) => t + (x.d.slice(0, 7) === q && /individual|accompagno/i.test(x.voce) ? x.importo : 0), 0));
 function nvPaga(ym, posti = 0, F = nvFuori()) {
-  const r = nvRegola(ym), lez = nvLez(+ym.slice(5) - 1), n = nvClassi().filter(x => nvFra(x.c.insegnante)).length * SETT, o = { cl: lez ? n * r.lez : 0, ind: lez ? F.ind * r.ind : 0, alt: lez ? F.grav * (+r.grav || 0) + F.dop * (+r.dop || 0) + (F.eve + (F.prova[+ym.slice(5)] || 0)) * (+r.eve || 0) : 0, gest: nvGest(r, nvOccOggi(posti)) };
+  const r = nvRegola(ym), lez = nvLez(+ym.slice(5) - 1), n = nvClassi().filter(x => nvFra(x.c.insegnante)).length * nvSett(ym), o = { cl: n * r.lez, ind: lez ? F.ind * r.ind : 0, alt: lez ? F.grav * (+r.grav || 0) + F.dop * (+r.dop || 0) + (F.eve + (F.prova[+ym.slice(5)] || 0)) * (+r.eve || 0) : 0, gest: nvGest(r, nvOccOggi(posti)) };
   o.tot = o.cl + o.ind + o.alt + o.gest; return o;
 }
 const nvComp0 = compensi;
@@ -4528,10 +4528,10 @@ function nvConto(piu = [], posti = 0) {
   const gen = D.generato, ym0 = gen.slice(0, 7), B = nvBanca(), rif = {}, liq = nvLiq(), R0 = nvClassi(), RP = posti ? nvClassi(posti) : R0;
   B.forEach(m => { const k = m[0].slice(0, 7), o = rif[k] = rif[k] || { i: 0, o: 0, d: 0, a: 0 }; if (NV.non[nvK(m)] || nvEvt(m)) return; if (nvDop(m)) o.d += m[1]; if (!/finanziamento soci/i.test(m[3])) o.i += m[1]; if (m[2] && !/\bbuffa\b/i.test(m[4] || "") && !/finanziamento soci/i.test(m[3])) { if (spFuori(m)) return; o.o += m[2]; if (nvAps(m)) o.a += m[2]; } });
   const cerca = k => { for (let y = +gen.slice(0, 4); y > 2023; y--) { const q = y + "-" + String(k + 1).padStart(2, "0"); if (rif[q] && q + "-" + nvUlt(q) <= gen) return { q, ...rif[q] }; } return { q: "", i: 0, o: 0, d: 0, a: 0 }; };
-  const resto = (nvUlt(ym0) - +gen.slice(8)) / nvUlt(ym0), L = (resto > 0 ? [[ym0, resto]] : []).concat(Array.from({ length: 12 }, (_, i) => [nvDopo(ym0, i + 1), i === 11 && resto > 0 ? 1 - resto : 1])).filter(x => x[1] > 0), dInc = (nvSom(RP, "inc") - nvSom(R0, "inc")) * SETT, FU = nvFuori(), P = nvPiano().concat(piu);
+  const resto = (nvUlt(ym0) - +gen.slice(8)) / nvUlt(ym0), L = (resto > 0 ? [[ym0, resto]] : []).concat(Array.from({ length: 12 }, (_, i) => [nvDopo(ym0, i + 1), i === 11 && resto > 0 ? 1 - resto : 1])).filter(x => x[1] > 0), dInc = nvSom(RP, "inc") - nvSom(R0, "inc"), FU = nvFuori(), P = nvPiano().concat(piu);
   let c = liq ? liq.tot : 0, min = c, minM = null, ent = 0;
   const mesi = L.map(([ym, q], ix) => {
-    const k = +ym.slice(5) - 1, r = cerca(k), lez = nvLez(k), dr = nvDopReg(ym), uo = r.o + spMese(ym) + (dr === null ? 0 : nvComReg(ym) - r.a), i = (r.i + (dr === null ? 0 : dr - r.d) + (lez ? dInc : 0) + nvIncInd(r.q, FU)) * q, fr = ym < NV_REG.slice(0, 7) ? 0 : nvPaga(ym, posti, FU).tot * q;
+    const k = +ym.slice(5) - 1, r = cerca(k), lez = nvLez(k), dr = nvDopReg(ym), uo = r.o + spMese(ym) + (dr === null ? 0 : nvComReg(ym) - r.a), i = (r.i + (dr === null ? 0 : dr - r.d) + dInc * nvSett(ym) + nvIncInd(r.q, FU)) * q, fr = ym < NV_REG.slice(0, 7) ? 0 : nvPaga(ym, posti, FU).tot * q;
     const pi = P.reduce((t, p) => t + ((p.tipo === "m" ? ym >= p.da : ym === p.da || (ix === 0 && p.da < ym && p.da >= ym0)) ? (p.verso === "e" ? 1 : -1) * p.importo * (p.tipo === "m" && ix > 0 ? q : 1) : 0), 0), net = i - uo * q - fr + pi;
     c += net; ent += i; if (c < min) { min = c; minM = ym; } return { ym, q, i, o: uo * q, fr, pi, net, c, rif: r.q };
   });
@@ -5065,7 +5065,7 @@ const GU = [
   [6, "Che prezzo metto a un retreat?", "ritiro maree solstizio prezzo quota evento iscritte", ["Apri <b>Pianifica</b> e scendi a «Il prezzo di un retreat».", "Metti costi, iscritte minime e posti: esce il prezzo minimo.", "Se si fa, scrivi nome e mese e premi <b>Metti il retreat in piano</b>."], "Un evento conta nella previsione solo se è in piano. Sotto le iscritte minime si annulla prima di pagare il saldo della struttura.", "pianifica"],
   [6, "Perché mi dice «Per ora no»?", "scorta sicurezza negativo conto sotto", ["Vuol dire che in un mese dell'anno il conto scenderebbe sotto la scorta di sicurezza.", "In <b>Pianifica</b> prova a spostare la spesa più avanti o ad aumentare i posti con il cursore."], () => `La scorta è ${nvE(S.par.cassaMin)}. Si cambia in Impostazioni, Parametri.`, "pianifica"],
   [7, "Da dove arrivano i numeri?", "fonti calcolo origine dati bookyway sibill calendario", ["<b>BookyWay</b>: presenze, crediti, scadenze e anagrafiche.", "<b>Sibill</b>: banca e PayPal.", "<b>Registro su Drive</b>: iscritti, quote e compensi del doposcuola.", "<b>Quello che scrivi qui</b>: contanti, Satispay, spese previste, compensi."], "I calendari Google li aggiorna Roberto: servono per individuali, eventi e corso gravidanza. Tocca la <b>i</b> su una card per sapere come è calcolato quel numero.", "aggiorna"],
-  [7, "Come nasce la previsione dei prossimi mesi?", "previsione futuro forecast affidabile sbaglia mesi vuoti", ["Entrate e spese normali: come nello stesso mese dell'ultimo anno.", "Doposcuola: quote e compensi del registro di quest'anno.", "Compenso di Francesca: la regola salvata.", "Eventi e retreat: solo quelli in piano."], () => { const v = nvProva(); return `Serve per capire la direzione dell'anno, non il singolo mese.${v ? ` Provata sui mesi passati, sbaglia in media di ${nvE(v.medio)} al mese, ma di ${nvE(Math.abs(v.somma))} su ${v.L.length} mesi insieme: molti incassi slittano da un mese all'altro.` : ""}`; }, "pianifica"],
+  [7, "Come nasce la previsione dei prossimi mesi?", "previsione futuro forecast affidabile sbaglia mesi vuoti", ["Entrate e spese normali: come nello stesso mese dell'ultimo anno.", "Doposcuola: quote e compensi del registro di quest'anno.", "Compenso di Francesca: la regola salvata, per le settimane vere di lezione. Le date si cambiano in «Le spese del 2027».", "Eventi e retreat: solo quelli in piano."], () => { const v = nvProva(); return `Serve per capire la direzione dell'anno, non il singolo mese.${v ? ` Provata sui mesi passati, sbaglia in media di ${nvE(v.medio)} al mese, ma di ${nvE(Math.abs(v.somma))} su ${v.L.length} mesi insieme: molti incassi slittano da un mese all'altro.` : ""}`; }, "pianifica"],
   [7, "Che differenza c'è tra «sul conto» e «libero»?", "libero impegnato saldo conto differenza", ["<b>Sul conto</b> è quello che c'è in banca e su PayPal.", "<b>Libero</b> è quello che resta dopo compensi, spese del mese dopo, quota di Yoga Tribe e mesi vuoti."], "Prima di spendere guarda «libero», non il saldo.", "conti"],
   [7, "Che cosa vogliono dire i colori?", "giallo turchese lilla colori legenda", ["<b>Giallo</b>: qui si preme, oppure è un posto da riempire.", "<b>Turchese</b>: persone, posti occupati e cose che vanno bene.", "<b>Lilla</b>: soldi."], "", "oggi"],
   [7, "Chi vede quello che scrivo?", "privacy accesso link password roberto condiviso", ["Vedete le stesse cose tu e Roberto, da telefono e computer.", "Quello che salvi è subito visibile anche all'altro. Se una pagina è già aperta, va ricaricata."], "Il link privato è personale: chi lo ha entra al posto tuo. Non inoltrarlo.", "oggi"],
@@ -5356,6 +5356,26 @@ VIEWS.push(["spese", "Le spese del 2027", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z
   @media (max-width:899px){.sp-r{grid-template-columns:minmax(0,1fr) auto}.sp-b{grid-column:1/-1}.sp-b .btn{flex:1 1 auto;min-height:44px}}@media (max-width:559px){.sp-t{grid-template-columns:1fr 1fr}.sp-t strong{font-size:22px}}`; document.body.appendChild(s); })();
 
 
+/* ============================================================ QUANDO SI FA LEZIONE: le settimane vere, non nove mesi pieni */
+NV.cal = null;
+const SG_D = { ripresa: "10-05", natale: "12-23", gennaio: "01-11", fine: "05-31" }, sgCal = () => ({ ...SG_D, ...(NV.cal || {}) });
+const sgAperto = (g, c) => g >= c.ripresa ? g < c.natale : g >= c.gennaio && g <= c.fine;
+function nvSett(ym) { const c = sgCal(); let n = 0; for (let g = 1; g <= nvUlt(ym); g++) if (sgAperto(ym.slice(5) + "-" + String(g).padStart(2, "0"), c)) n++; return n / 7; }
+const nvSettAnno = () => Array.from({ length: 12 }, (_, i) => nvSett("2027-" + String(i + 1).padStart(2, "0"))).reduce((t, x) => t + x, 0);
+const SG_L = [["ripresa", "Le classi ripartono il", "Nel 2026: 5 ottobre"], ["natale", "Pausa di Natale dal", "Primo giorno senza lezioni"], ["gennaio", "Si riparte a gennaio il", "Nel 2027: 11 gennaio"], ["fine", "Ultimo giorno di lezione", "Prima dell'estate"]];
+const sgBox = () => { const c = sgCal(), un = n => n.toLocaleString("it-IT", { maximumFractionDigits: 1 }), x = nvSom(nvClassi(1), "inc") - nvSom(nvClassi(), "inc"); return `<section class="nv-c" id="sg"><h2>Quando si fa lezione</h2><p>Con queste date le settimane di lezione in un anno sono <b>${un(nvSettAnno())}</b>. Da qui vengono il compenso a lezione di Francesca e il valore di un posto: circa ${nvE(x * nvSettAnno())} l'anno.</p>
+  <form id="sg-f" class="sg-f">${SG_L.map(([k, t, s]) => `<label class="nv-l"><span>${t}</span><input type="date" name="${k}" required value="${(k === "ripresa" || k === "natale" ? "2027-" : "2027-") + c[k]}" ${CAN_EDIT ? "" : "disabled"}><small>${s}</small></label>`).join("")}${CAN_EDIT ? `<button type="submit" class="btn main">Salva le date</button>` : ""}</form>${NV.cal && NV.cal.chi ? `<p class="sub">Scelte da ${esc(NV.cal.chi)} il ${dIt(NV.cal.quando.slice(0, 10))}.</p>` : `<p class="sub">Date di partenza: quelle di quest'anno. La pausa di Pasqua non è tolta.</p>`}</section>`; };
+const sgSp0 = vSpese; vSpese = function () { const h = sgSp0(), i = h.lastIndexOf('<section class="nv-c"><h2>Che cosa non c\'è qui'); return i < 0 ? h + sgBox() : h.slice(0, i) + sgBox() + h.slice(i); };
+document.addEventListener("submit", async e => {
+  if (e.target.id !== "sg-f") return; e.preventDefault(); if (NV.lav || !CAN_EDIT) return; const f = new FormData(e.target), n = {}; SG_L.forEach(([k]) => { n[k] = String(f.get(k) || "").slice(5); });
+  if (Object.values(n).some(v => !/^\d\d-\d\d$/.test(v)) || n.ripresa < "08-01" || n.natale <= n.ripresa || n.gennaio > "02-28" || n.fine <= n.gennaio || n.fine > "07-31") { toast("Controlla le date: ripresa tra agosto e Natale, ripartenza a gennaio o febbraio, fine entro luglio."); return; }
+  const p = NV.cal; NV.lav = true; NV.cal = { ...n, chi: (window.YT_ME || {}).nome || "", quando: new Date().toISOString() };
+  try { if (window.YT_ANTEPRIMA) throw new Error("anteprima"); await DB.doc("impostazioni/stagione").set(NV.cal); toast("Salvato: la previsione è aggiornata"); } catch (x) { NV.cal = p; toast("Non sono riuscito a salvare. Riprova."); } NV.lav = false; render();
+});
+const sgCs0 = csCarica; csCarica = async function () { await sgCs0(); if (!window.YTSB) return; try { const r = await window.YTSB.from("documenti").select("path,data").in("path", ["impostazioni/stagione"]); if (!r.error && r.data[0]) NV.cal = r.data[0].data; } catch (e) { /* restano le date di partenza */ } };
+(function () { const s = document.createElement("style"); s.textContent = `.sg-f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-top:12px}.sg-f small{font-size:12.5px;color:#3E5257}.sg-f input{width:100%;min-height:44px}@media (max-width:1023px){.sg-f{grid-template-columns:1fr 1fr}}@media (max-width:480px){.sg-f{grid-template-columns:1fr}}`; document.body.appendChild(s); })();
+
+
 /* ============================================================ MENU: sei aree, dentro ognuna le sue pagine */
 const MN_A = [
   ["Ogni settimana", "lunedi", ["lunedi", "aggiorna", "settimana"]],
@@ -5550,7 +5570,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2027-01-01T20:31:39";
+  window.YT_BUILD = "2027-01-01T20:36:15";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
