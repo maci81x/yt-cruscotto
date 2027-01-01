@@ -5146,7 +5146,7 @@ function vStrategia() {
   if (!ST.ok) return T + `<section class="nv-c"><p>Carico la strategia…</p></section>`;
   if (ST.err || !ST.doc) return T + `<section class="nv-c"><h2>${ST.err ? "Non riesco a leggere la strategia" : "La strategia non è ancora stata scritta"}</h2><p>${ST.err ? "Ricarica la pagina tra poco." : ""}</p></section>`;
   const d = ST.doc, F = stLista("f");
-  return T + `<section class="st-t"><p>${esc(d.tesi)}</p><small>${esc(d.sotto)}</small></section>${d.regola ? `<section class="nv-c st-re"><h2>La regola sopra a tutto</h2><p>${esc(d.regola)}</p></section>` : ""}
+  return T + `<section class="st-t"><p>${esc(d.tesi)}</p><small>${esc(d.sotto)}</small></section>${d.regola ? `<section class="nv-c st-re"><h2>La regola sopra a tutto</h2><p>${esc(d.regola)}</p></section>` : ""}${d.base ? `<section class="nv-c st-ba"><h2>${esc(d.base.titolo)}</h2><p>${esc(d.base.testo)}</p><ul class="st-u">${d.base.punti.map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
     <div class="st-g">${ST_P.map(([k, l], i) => { const L = stLista(k), r = d.rotta[i]; return `<section class="nv-c st-l st-${k}"><header><h2>${l} periodo</h2><span>${esc(r.quando)}</span><p>${esc(r.frase)}</p></header>${L.length > 3 ? `<p class="st-tr">Sono ${L.length}: oltre tre priorità insieme non si portano avanti. Spostane una.</p>` : ""}${L.map((p, n) => stCard(p, n + 1, true)).join("") || "<p>Niente in questo periodo.</p>"}</section>`; }).join("")}</div>
     <div class="nv-2"><section class="nv-c"><h2>Da decidere adesso</h2><ol class="st-dec">${d.decisioni.map(x => `<li><strong>${esc(x.t)}</strong><small>${esc(x.chi)}, entro il ${esc(x.entro)}. ${esc(x.perche)}</small></li>`).join("")}</ol></section>
     <section class="nv-c"><h2>Fermo per ora</h2>${F.map(p => stCard(p, 0, false)).join("")}</section></div>
@@ -5162,7 +5162,7 @@ XL_VISTE.strategia = () => ST.doc ? [{ n: "Priorità", h: ["Periodo", "Ordine", 
 stCarica();
 (function () { const st = document.createElement("style"); st.textContent = `
   .st-t{background:#12363B;color:#fff;border-radius:22px;padding:20px 24px;margin-bottom:14px}.st-t p{font-family:var(--f-disp);font-size:clamp(19px,2.1vw,25px);line-height:1.3;max-width:52ch;font-weight:600}.st-t small{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#D3E3E4;max-width:80ch}
-  .st-re{background:#EFEAFB}.st-re p{margin-top:6px;max-width:95ch;line-height:1.55}
+  .st-ba{background:#DDF5F1}.st-ba p{margin:6px 0 8px;max-width:95ch;line-height:1.5}.st-ba .st-u{margin:0;max-width:105ch}.st-re{background:#EFEAFB}.st-re p{margin-top:6px;max-width:95ch;line-height:1.55}
   .st-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.st-l header{padding-bottom:12px;border-bottom:3px solid #12363B;margin-bottom:4px}.st-l header h2{display:inline}.st-l header span{float:right;font-size:13px;font-weight:700;padding-top:4px}.st-l header p{margin-top:6px;font-size:14px;line-height:1.45;color:#475F66}.st-m header{border-color:#1E9E90}.st-l.st-l header{border-bottom-width:3px}
   .st-c{border-bottom:1px solid #E7F3F2}.st-c:last-of-type{border-bottom:0}.st-c>summary{list-style:none;cursor:pointer;display:flex;gap:12px;padding:13px 0;align-items:flex-start}.st-c>summary::-webkit-details-marker{display:none}.st-c>summary>span{flex:1;min-width:0}.st-c>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:5px 4px 0 0}.st-c[open]>summary::after{transform:rotate(225deg);margin-top:9px}.st-c strong{display:block;font-size:15px;line-height:1.35}.st-c small{display:block;font-size:13.5px;line-height:1.45;color:#475F66;margin-top:3px}.st-c em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;background:#DDF5F1;border-radius:99px;padding:2px 10px;margin-top:7px}
   .st-n{flex:none;width:28px;height:28px;border-radius:50%;background:#12363B;color:#fff;display:grid;place-items:center;font-size:14px}.st-m .st-n{background:#0F7A70}.st-d{padding:0 0 16px}.st-d dl div,.st-a div{padding:7px 0;border-top:1px solid #EEF6F5}.st-d dt,.st-a dt{font-size:12.5px;font-weight:700}.st-d dd,.st-a dd{margin:2px 0 0;font-size:14px;line-height:1.5}.st-d h3{font-size:12.5px;margin:10px 0 4px}.st-d ol{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.st-d li{margin-bottom:5px}.st-v{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13.5px;font-weight:700}.st-v>span{flex:1 1 100%}.st-v select{min-height:40px;width:auto}
@@ -5549,7 +5549,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2027-01-01T17:42:37";
+  window.YT_BUILD = "2027-01-01T20:12:41";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
