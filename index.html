@@ -4631,7 +4631,7 @@ function nvDialogoSaldo() {
   d.innerHTML = `<form method="dialog" id="nv-f"><h2 id="cs-h" class="s">Saldo di banca e PayPal</h2><p class="sub">Su Sibill, in Conti, somma solo BPER e PayPal. «Stripe» e «Cassa Contanti» sono elenchi scritti a mano: quei soldi sono già arrivati in banca o sono contanti.</p><div class="cs-2"><label>Quanto c'è<input name="imp" inputmode="decimal" autocomplete="off" required value="${L ? String(L.banca).replace(".", ",") : ""}"></label><label>Fino al giorno<input name="al" type="date" required value="${L ? L.al : D.generato}" max="${agOggi()}"></label></div><p class="sub">Il giorno è quello dell'ultimo movimento già compreso.</p><p id="nv-dif" class="nv-av" hidden></p><p id="cs-e" class="cs-e" role="alert"></p><div class="cs-b"><button type="button" class="btn" data-x>Annulla</button><button type="submit" class="btn main">Salva</button></div></form>`;
   d.querySelector("[data-x]").onclick = () => d.close();
   const f0 = $("nv-f"), dif = () => { const x = $("nv-dif"), n = csNum(f0.imp.value), al = f0.al.value; if (!L || !S.par.bancaAl || !(n >= 0) || !al) { x.hidden = true; return; } const da = String(S.par.bancaAl).replace(/(\d{4})(\d\d)(\d\d)/, "$1-$2-$3"), lo = al < da ? al : da, hi = al < da ? da : al, s = csR2(S.par.banca + (al < da ? -1 : 1) * nvBanca().reduce((t, m) => t + (m[0] > lo && m[0] <= hi ? m[1] - m[2] : 0), 0)), d_ = csR2(n - s); x.hidden = false; x.textContent = Math.abs(d_) < .01 ? "I flussi tornano: è la stessa cifra che risulta dai movimenti." : `Dai movimenti risultano ${eurC(s)}: ${d_ > 0 ? "ne trovi in più" : "ne mancano"} ${eurC(Math.abs(d_))}. Prima di salvare controlla se manca un movimento.`; }; f0.oninput = dif; dif();
-  $("nv-f").onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), n = csNum(f.get("imp")), al = f.get("al"); if (!(n >= 0) || !al) return csErr("Scrivi la cifra, per esempio 5.678,34."); const p = [S.par.banca, S.par.bancaAl]; S.par.banca = n; S.par.bancaAl = +al.replace(/-/g, ""); if (await salva("Saldo salvato")) { d.close(); render(); } else { [S.par.banca, S.par.bancaAl] = p; csErr("Non salvato: riprova."); } };
+  $("nv-f").onsubmit = async e => { e.preventDefault(); const f = new FormData(e.target), n = csNum(f.get("imp")), al = f.get("al"); if (!(n >= 0) || !al) return csErr("Scrivi la cifra, per esempio 1.250,40."); const p = [S.par.banca, S.par.bancaAl]; S.par.banca = n; S.par.bancaAl = +al.replace(/-/g, ""); if (await salva("Saldo salvato")) { d.close(); render(); } else { [S.par.banca, S.par.bancaAl] = p; csErr("Non salvato: riprova."); } };
   if (!d.open) d.showModal();
 }
 /* ============================================================ CLASSI E COMPENSI */
@@ -5494,7 +5494,7 @@ window.go = go;
   var RP = "yt-scegli-password", tipoUrl = (location.hash.match(/type=(invite|recovery)/) || [])[1] || "";
   try { if (tipoUrl) sessionStorage.setItem(RP, tipoUrl); else tipoUrl = sessionStorage.getItem(RP) || ""; } catch (e) { }
   // versione della pagina: se su GitHub ce n'è una più nuova di quella in memoria del browser, la ricarica da sola
-  window.YT_BUILD = "2027-01-01T15:36:37";
+  window.YT_BUILD = "2027-01-01T15:43:15";
   try {
     if (/^https?:/.test(location.protocol) && !tipoUrl) fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/YT_BUILD = "([0-9T:-]+)"/);
