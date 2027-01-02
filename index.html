@@ -5602,7 +5602,7 @@ async function dqRispondi(k, v, x = {}) {
       await dqScrivi(d.id, r); if (d.chiude && v !== "nonso") await piMetti("azione", d.passo, { fatto: true, chi: piChi(), esito: r.label + (r.nota ? ". " + r.nota : "") });
     }
   } catch (e) { ok = false; toast(e.ag ? e.message : "Non sono riuscito a salvare. Riprova."); }
-  UI.dqL = false; if (ok) { UI.dqE = `Salvato: ${v === "nonso" ? "ci pensi con calma, la ritrovi in fondo" : (x.label || d.r && d.r.label || (d.tipo === "spesa" ? { ug: "resta uguale", no: "si ferma", mese: nvE(x.n || 0) + " al mese" }[v] : d.tipo === "entrata" ? (v === "si" ? "torna" : "non torna") : DQ.r[d.id].label)).replace(/\.$/, "")}.` + (e => !e ? "" : d.per === "Francesca" && !["spesa", "entrata"].includes(d.tipo) ? " I conti si sono aggiornati da soli." : e)(dqEffetto(c0, dqConto())); UI.dqS = (UI.dqS || []).filter(q => q !== k); UI.dqA = null; UI.dqF = null; }
+  UI.dqL = false; if (ok) { UI.dqE = `Salvato: ${v === "nonso" ? "ci pensi con calma, la ritrovi in fondo" : (x.label || (d.tipo === "spesa" ? { ug: "resta uguale", no: "si ferma", mese: nvE(x.n || 0) + " al mese" }[v] : d.tipo === "entrata" ? (v === "si" ? "torna" : "non torna") : DQ.r[d.id].label)).replace(/\.$/, "")}.` + (e => !e ? "" : d.per === "Francesca" && !["spesa", "entrata"].includes(d.tipo) ? " I conti si sono aggiornati da soli." : e)(dqEffetto(c0, dqConto())); UI.dqS = (UI.dqS || []).filter(q => q !== k); UI.dqA = null; UI.dqF = null; }
   render(); rvBanner(); const e = $("dq-e"); if (e) e.focus({ preventScroll: true });
 }
 /* ---------- la pagina */
