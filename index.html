@@ -3361,11 +3361,12 @@ async function rvDomInvia(id) {
   toast("Risposta inviata, grazie!"); rvDomande();
 }
 function rvDomandeHTML() {
-  if (!RV.domande.length) return "";
+  /* quelle ancora aperte sono passate nella pagina Le domande */
+  const vecchie = RV.domande.filter(d => d.stato !== "aperta"); if (!vecchie.length) return "";
   const admin = window.YT_ME && window.YT_ME.ruolo === "admin";
   const st = { aperta: ["c-warn", "In attesa di risposta"], risposta: ["c-ok", "Risposta arrivata"], chiusa: ["c-mut", "Chiusa"] };
   return `<section class="sec"><div class="sec-h"><div><h2 class="s">Domande per Francesca</h2><p class="sub">Le vede in cima a ogni pagina finché non risponde. Le risposte arrivano qui.</p></div></div>
-    ${RV.domande.slice().reverse().map(d => `<article class="card pad is-t" style="margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${st[d.stato][0]}">${st[d.stato][1]}</span><span class="t-mut" style="font-size:12.5px">${esc(d.argomento || "")}</span></div>
+    ${vecchie.slice().reverse().map(d => `<article class="card pad is-t" style="margin-bottom:10px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip ${st[d.stato][0]}">${st[d.stato][1]}</span><span class="t-mut" style="font-size:12.5px">${esc(d.argomento || "")}</span></div>
       <p style="margin-top:8px">${esc(d.testo)}</p>
       ${d.risposta ? `<div class="note n-pet" style="margin-top:8px"><strong>${esc(d.risposto_da || "Risposta")}:</strong> ${esc(d.risposta)}${d.risposto_il ? ` <span class="t-mut">(${dIt(d.risposto_il.slice(0, 10))})</span>` : ""}</div>` : ""}
       ${admin && d.stato !== "chiusa" ? `<div class="is-act" style="margin-top:8px">${d.stato === "risposta" ? `<button type="button" class="btn sm" data-a="rvDomStato" data-v="${d.id}|aperta">Richiedi di nuovo</button>` : ""}<button type="button" class="btn sm" data-a="rvDomStato" data-v="${d.id}|chiusa">Chiudi</button></div>` : ""}</article>`).join("")}</section>`;
@@ -5606,12 +5607,12 @@ async function dqRispondi(k, v, x = {}) {
 }
 /* ---------- la pagina */
 function dqForm(d) {
-  const b = (v, t, c = "") => `<button type="button" class="btn dq-b ${c}" data-a="dqR" data-v="${esc(d.k + "¦" + v)}">${esc(t)}</button>`, nota = d.tipo === "spesa" || d.tipo === "entrata" ? "" : `<details class="dq-n"><summary>Aggiungi una nota</summary><label class="sr" for="dq-nota">La tua nota</label><textarea id="dq-nota" rows="2" maxlength="600"></textarea></details>`, ns = `<button type="button" class="btn dq-b dq-ns" data-a="dqR" data-v="${esc(d.k + "¦nonso")}">Non lo so ancora</button>`;
+  const b = (v, t, c = "") => `<button type="button" class="btn dq-b ${c}" data-a="dqR" data-v="${esc(d.k + "¦" + v)}">${esc(t)}</button>`, nota = d.tipo === "spesa" || d.tipo === "entrata" ? "" : `<details class="dq-n" ${d.r && d.r.nota ? "open" : ""}><summary>${d.r && d.r.nota ? "La tua nota" : "Aggiungi una nota"}</summary><label class="sr" for="dq-nota">La tua nota</label><textarea id="dq-nota" rows="2" maxlength="600">${esc((d.r || {}).nota || "")}</textarea></details>`, ns = `<button type="button" class="btn dq-b dq-ns" data-a="dqR" data-v="${esc(d.k + "¦nonso")}">Non lo so ancora</button>`;
   if (UI.dqF === d.k && d.tipo === "spesa") return `<form class="dq-f" data-dq="${esc(d.k)}"><label class="nv-l"><span>Quanto al mese nel 2027?</span><input name="n" inputmode="decimal" required autocomplete="off" placeholder="per esempio ${Math.round(d.x.tot / 12)}"></label><button type="submit" class="btn main">Salva</button><button type="button" class="btn" data-a="dqF" data-v="">Indietro</button></form>`;
   if (UI.dqF === d.k) { const R = nvCorsi0().filter(c => c.cap && c.sala !== "Online" && nvFra(c.insegnante)), v0 = (DQ.r[d.id] || {}).classi || {}; return `<form class="dq-f dq-cl" data-dq="${esc(d.k)}">${R.map(c => `<fieldset><legend>${GG[c.gg]} ${esc(c.ora)}, ${esc(c.disciplina === "Altro" ? corsoNome(c) : c.disciplina)}</legend>${[["io", "La tengo io"], ["altra", "La affido"], ["ferma", "Si ferma"]].map(([v, t]) => `<label><input type="radio" name="${esc(c.id)}" value="${v}" ${(v0[c.id] || "io") === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</fieldset>`).join("")}<button type="submit" class="btn main">Salva</button><button type="button" class="btn" data-a="dqF" data-v="">Indietro</button></form>`; }
   if (d.tipo === "spesa") return `<div class="dq-o">${b("ug", "Resta uguale")}<button type="button" class="btn dq-b" data-a="dqF" data-v="${esc(d.k)}">Cambia cifra</button>${b("no", "Si ferma")}</div>`;
   if (d.tipo === "entrata") return `<div class="dq-o">${b("si", "Sì, torna")}${b("no", "No")}</div>`;
-  if (d.tipo === "testo") return `<form class="dq-f" data-dq="${esc(d.k)}"><label class="nv-l"><span>La tua risposta</span><textarea name="t" rows="3" required maxlength="1000"></textarea></label><button type="submit" class="btn main">Salva</button></form><div class="dq-o">${ns}</div>`;
+  if (d.tipo === "testo") return `<form class="dq-f" data-dq="${esc(d.k)}"><label class="nv-l"><span>La tua risposta</span><textarea name="t" rows="3" required maxlength="1000">${esc(d.r && d.r.val === "testo" ? d.r.label : "")}</textarea></label><button type="submit" class="btn main">Salva</button></form><div class="dq-o">${ns}</div>`;
   if (d.tipo === "numero" || d.tipo === "contanti") return `<form class="dq-f" data-dq="${esc(d.k)}"><label class="nv-l"><span>${esc(d.unita || "Quanto")}</span><input name="n" inputmode="decimal" required autocomplete="off"></label><button type="submit" class="btn main">Salva</button></form>${nota}<div class="dq-o">${ns}</div>`;
   return `<div class="dq-o">${(d.opz || []).map(([v, t]) => v === "alcune" ? `<button type="button" class="btn dq-b" data-a="dqF" data-v="${esc(d.k)}">${esc(t)}</button>` : b(v, t)).join("")}${ns}</div>${nota}`;
 }
@@ -5628,7 +5629,7 @@ function vDomande() {
     (fa.length ? `<section class="nv-c">${piDt("dqf", `<b>Già risposte, ${fa.length}</b>`, `<ul class="dq-l">${fa.map(riga).join("")}</ul>`, 0)}</section>` : "") +
     (c === "Francesca" ? `<details class="nv-c og-n dq-sc"><summary><span><b>Come cambiano i conti</b><small>Se vuoi guardarli: non serve per rispondere</small></span></summary>${nvScala()}</details>` : nvScala());
 }
-const dqNota = () => { const t = $("dq-nota"); return t ? t.value : ""; }, dqNum = s => { const n = +String(s).replace(/\./g, m => /,/.test(s) ? "" : m).replace(",", "."); return isFinite(n) && n >= 0 ? csR2(n) : null; };
+const dqNota = () => { const t = $("dq-nota"); return t ? t.value : ""; }, dqNum = s => { const n = csNum(s); return isFinite(n) && n >= 0 ? n : null; };
 Object.assign(ACT, {
   dqC: v => { UI.dqC = v; UI.dqA = UI.dqF = UI.dqE = null; render(); }, dqF: v => { UI.dqF = v || null; render(); const e = document.querySelector(".dq-f input"); if (e) e.focus(); },
   dqA: v => { UI.dqA = v; UI.dqE = null; UI.dqF = null; render(); const e = document.querySelector(".dq-c"); if (e) e.scrollIntoView({ block: "center" }); },
@@ -5639,7 +5640,7 @@ Object.assign(ACT, {
 document.addEventListener("submit", e => {
   const f = e.target.closest && e.target.closest("form[data-dq]"); if (!f) return; e.preventDefault(); const k = f.dataset.dq, d = dqTutte().find(x => x.k === k), x = Object.fromEntries(new FormData(f)); if (!d) return;
   if (d.tipo === "testo") { const t = String(x.t || "").trim(); if (t) dqRispondi(k, "testo", { label: t }); return; }
-  if (f.classList.contains("dq-cl")) { const n = v => Object.values(x).filter(y => y === v).length, P = [[n("io"), "con Francesca"], [n("altra"), n("altra") === 1 ? "affidata" : "affidate"], [n("ferma"), n("ferma") === 1 ? "ferma" : "ferme"]].filter(q => q[0]).map(q => q.join(" ")); return dqRispondi(k, "alcune", { classi: x, label: P.join(", ") }); }
+  if (f.classList.contains("dq-cl")) { const n = v => Object.values(x).filter(y => y === v).length, P = [[n("io"), "con Francesca"], [n("altra"), n("altra") === 1 ? "affidata" : "affidate"], [n("ferma"), n("ferma") === 1 ? "ferma" : "ferme"]].filter(q => q[0]).map(q => q.join(" ")); return dqRispondi(k, "alcune", { classi: x, label: P.join(", "), nota: (d.r || {}).nota }); }
   const n = dqNum(x.n); if (n === null) return toast("Scrivi un numero, per esempio 120 o 12,50"); dqRispondi(k, d.tipo === "spesa" ? "mese" : "numero", { n, label: d.tipo === "spesa" ? "" : d.tipo === "contanti" ? eurC(n) : piN(n) + (d.dopo ? " " + d.dopo : ""), nota: dqNota() });
 });
 /* in cima a ogni pagina: quante domande aspettano */
